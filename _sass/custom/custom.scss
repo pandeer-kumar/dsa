@@ -7,6 +7,12 @@ $accent-dark: #0f766e;
 $ink:         #0f172a;
 $muted:       #6b7280;
 
+// Dark sidebar
+$sidebar-bg:    #0f172a;   // near-black slate
+$sidebar-line:  #1e293b;   // subtle divider
+$sidebar-txt:   #cbd5e1;   // slate-300
+$sidebar-teal:  #5eead4;   // teal-300 (active, on dark)
+
 // ---------- Global type polish ----------
 body { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; letter-spacing: -0.003em; }
 
@@ -22,33 +28,38 @@ h1 { letter-spacing: -0.03em; }
   &:hover { border-bottom-color: $accent; }
 }
 
-// ---------- Sidebar ----------
-.side-bar { border-right: 1px solid $border-color; }
-.site-header { border-bottom: 1px solid $border-color; }
+// ---------- Sidebar (dark) ----------
+.side-bar { background-color: $sidebar-bg; border-right: 1px solid $sidebar-line; }
+.site-header { border-bottom: 1px solid $sidebar-line; background-color: $sidebar-bg; }
 .site-title {
   font-size: .98rem !important; font-weight: 800; letter-spacing: -0.02em;
-  color: $ink !important; padding: .5rem .7rem; white-space: nowrap;
+  color: #ffffff !important; padding: .5rem .7rem; white-space: nowrap;
 }
 .site-title:hover { background-image: none; background-color: transparent; }
 
-.nav-list .nav-list-item .nav-list-link {
+.site-nav .nav-list .nav-list-item .nav-list-link {
   font-size: .83rem !important; line-height: 1.35; font-weight: 500;
   min-height: 1.95rem; padding-top: .34rem; padding-bottom: .34rem;
   border-radius: 6px; margin: 1px .35rem; padding-left: .6rem;
+  color: $sidebar-txt;
 }
-.nav-list .nav-list-item .nav-list-link:hover { background-image: none; background-color: rgba($accent, 0.07); }
-.nav-list .nav-list-item .nav-list-link.active {
-  background-image: none; background-color: rgba($accent, 0.10); color: $accent-dark; font-weight: 600;
+.site-nav .nav-list .nav-list-item .nav-list-link:hover {
+  background-image: none; background-color: rgba(255, 255, 255, 0.07); color: #ffffff;
 }
-.nav-list .nav-list-item .nav-list-link.active::before {
+.site-nav .nav-list .nav-list-item .nav-list-link.active {
+  background-image: none; background-color: rgba($accent, 0.20); color: $sidebar-teal; font-weight: 600;
+}
+.site-nav .nav-list .nav-list-item .nav-list-link.active::before {
   content: ""; position: absolute; left: 0; top: 18%; bottom: 18%; width: 3px;
   border-radius: 2px; background: $accent;
 }
 .nav-list .nav-list-item { position: relative; }
 .nav-list .nav-list-item .nav-list-expander { padding-top: .34rem; padding-bottom: .34rem; }
+.site-nav .nav-list-expander svg { color: $sidebar-txt; }
+.site-nav .nav-list-item .nav-list-expander:hover svg { color: #ffffff; }
 
-// Nav section labels (category parents) a touch stronger
-.nav-category { color: $muted; font-weight: 700; letter-spacing: .06em; }
+// Nav section labels (category parents)
+.nav-category { color: #7c8aa0; font-weight: 700; letter-spacing: .06em; border-bottom-color: $sidebar-line; }
 
 // ---------- Breadcrumbs ----------
 .breadcrumb-nav-list-item { font-size: .72rem; }
