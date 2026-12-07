@@ -34,12 +34,14 @@ This guide is built around three rules:
 
 | Section | What it's for | When to use it |
 |---|---|---|
+| [The Bar](bar.md) | What "ready" means at today's level: speed targets, contest rating, the knowledge checklist. | Read once now; re-test yourself monthly. |
 | [Focus Protocol](focus.md) | Rebuilding your attention span. The session structure. | **Read first.** Re-read whenever you're slipping. |
 | [How to Read a Problem](framework.md) | The step-by-step method from problem statement to solution. Constraints → complexity. Keywords → pattern. | Before every problem until it's automatic. |
 | [Complexity Cheatsheet](complexity.md) | Big-O of everything, and what fits inside the time limit. | Reference. |
 | [Java Toolkit](java/index.md) | Every built-in you need: Collections, comparators, `TreeMap`, `PriorityQueue`, and the gotchas. | Week 1, then as reference. |
 | [Patterns](patterns/index.md) | The core: each pattern with its recognition signals, template, worked examples and a problem ladder. | Daily. |
-| [Roadmap](roadmap.md) | A 24-week plan from "can't do sorting" to "ready for onsite". | Weekly check-in. |
+| [Level Up (Hard)](advanced/index.md) | Hard-problem techniques, worked walkthroughs of hard problems, Fenwick/segment trees, string algorithms, advanced DP & graphs, contest + OA training. | From week ~15. This is what separates strong candidates. |
+| [Roadmap](roadmap.md) | A 30-week plan from "can't do sorting" to "ready for onsite at today's bar". | Weekly check-in. |
 | [Interview Playbook](playbook/index.md) | How to communicate, plus what each company actually tests (Stripe and the AI labs are *different*). | From week 8 on. |
 | [Tracker](tracker.md) | Spaced repetition log template. | After every problem. |
 

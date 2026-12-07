@@ -3,10 +3,10 @@ title: Roadmap
 nav_order: 7
 ---
 
-# The 24-Week Roadmap
+# The 30-Week Roadmap
 {: .no_toc }
 
-From "my brain won't do sorting" to "ready for a top-tier onsite". The plan assumes about **1.5–2 hours a day, 6 days a week**. If you have more time, compress it; if you have less, stretch it. Just don't skip phases.
+From "my brain won't do sorting" to "ready for a top-tier onsite at today's bar". The plan assumes about **1.5–2 hours a day, 6 days a week**. If you have more time, compress it; if you have less, stretch it. Just don't skip phases.
 {: .fs-6 .fw-300 }
 
 1. TOC
@@ -24,7 +24,7 @@ From "my brain won't do sorting" to "ready for a top-tier onsite". The plan assu
 | Sun | Rest, or one easy problem plus the weekly 3-line reflection |
 
 {: .focus }
-> **Volume target:** about 2 problems a day for 24 weeks ≈ 250–300 problems, *with re-solves*. Quality over count: 250 problems you can re-solve beat 600 you've only seen once.
+> **Volume target:** about 2–3 problems a day for 30 weeks ≈ 400–500 problems *including re-solves*, plus 15+ contests. Quality over count: 400 problems you can re-solve beat 900 you've only seen once.
 
 ---
 
@@ -75,7 +75,9 @@ From "my brain won't do sorting" to "ready for a top-tier onsite". The plan assu
 
 ---
 
-## Phase 3 — Advanced (Weeks 15–19)
+## Phase 3 — Advanced patterns (Weeks 15–19)
+
+**From here on:** one LeetCode contest per week (virtual or live), with a full upsolve. See [Contest Training](advanced/contests.md).
 
 | Week | Pattern | Target |
 |---|---|---|
@@ -89,20 +91,37 @@ From "my brain won't do sorting" to "ready for a top-tier onsite". The plan assu
 
 ---
 
-## Phase 4 — Interview mode (Weeks 20–24)
+## Phase 4 — Level Up: Hards (Weeks 20–25)
+
+**Goal:** get from "I can solve Mediums I've practiced" to "I can attack Hards I've never seen". This is what the current bar requires (see [The Bar](bar.md)).
+
+| Week | Focus | Target |
+|---|---|---|
+| 20 | [Hard-Problem Techniques](advanced/techniques.md): techniques 1–10 + the first 4 [Walkthroughs](advanced/walkthroughs.md) | 8 Hards |
+| 21 | Techniques 11–20 + the remaining walkthroughs | 8 Hards |
+| 22 | [Advanced Data Structures](advanced/data-structures.md): Fenwick, segment tree, sparse table | 6 + write each template 3× |
+| 23 | [Advanced DP](advanced/dp-advanced.md): bitmask, digit, tree/rerooting | 8 |
+| 24 | [String Algorithms](advanced/strings.md) + [Graph Techniques](advanced/graph-techniques.md) | 8 |
+| 25 | **Review week:** redo every 🔴 Hard, 2 contests | redo |
+
+**Exit check:** contest rating 1800+, and about 50% of unseen Hards solved within 45 minutes.
+
+---
+
+## Phase 5 — Interview mode (Weeks 26–30)
 
 **Goal:** perform under pressure. New material stops here.
 
 | Week | Focus |
 |---|---|
-| 20 | **Random mixed Mediums**, timed at 30 min, talking out loud the whole time. 2 mock interviews (peer or platform) |
-| 21 | Hards from the 🔴 lists. One [Design](patterns/design.md) build-from-scratch exercise every other day |
-| 22 | **Company-specific prep:** see the [Playbook](playbook/companies.md) |
-| 23 | Mocks: 3+ this week. Redo every 🔴 in the tracker |
-| 24 | Taper: light review of templates, [Communication](playbook/communication.md), sleep well, apply |
+| 26 | **Random mixed Mediums + Hards**, timed (25 / 40 min), talking out loud the whole time. 2 mock interviews |
+| 27 | One [Design](patterns/design.md) build-from-scratch exercise every other day, with a 45-minute timer and multi-part extensions |
+| 28 | **Company-specific prep:** see the [Playbook](playbook/companies.md). Company-tagged problems |
+| 29 | Mocks: 3+ this week. Redo every 🔴 in the tracker |
+| 30 | Taper: light review of templates, [Communication](playbook/communication.md), sleep well |
 
 {: .tip }
-> Start applying around **week 16–18**. Recruiter screens and online assessments take weeks to schedule, so by the time onsites arrive you'll be in Phase 4.
+> Start applying around **week 20–22**. Recruiter screens and online assessments take weeks to schedule, so by the time onsites arrive you'll be in Phase 5.
 
 ---
 
@@ -114,7 +133,8 @@ From "my brain won't do sorting" to "ready for a top-tier onsite". The plan assu
 | End of week 8 | Solve most "array/string" Mediums; know which pattern within 5 minutes |
 | End of week 14 | Solve tree/graph Mediums; recursion doesn't scare you |
 | End of week 19 | Attempt any Medium with a plan; solve some Hards |
-| End of week 24 | Pass mock interviews consistently: 2 Mediums in 45 min, or 1 Hard with hints |
+| End of week 25 | Contest rating ~1800+; can write Fenwick/segment tree, bitmask DP, KMP from memory |
+| End of week 30 | Pass mocks consistently: 2 Mediums in 40 min, or 1 unseen Hard in 45 min |
 
 ---
 
