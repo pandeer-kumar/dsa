@@ -2,3 +2,11 @@
 .site-title { font-size: 1.15rem !important; padding-top: .5rem; padding-bottom: .5rem; }
 .nav-list .nav-list-item .nav-list-link { font-size: .82rem !important; line-height: 1.35; min-height: 1.9rem; padding-top: .3rem; padding-bottom: .3rem; }
 .nav-list .nav-list-item .nav-list-expander { padding-top: .3rem; padding-bottom: .3rem; }
+
+// Wide screens: keep the sidebar a fixed width at the left edge
+// (the theme normally grows it to fill half of the spare width)
+@include mq(lg) {
+  .side-bar { width: $nav-width !important; min-width: 0; }
+  .main { margin-left: $nav-width !important; max-width: none; }
+  .main-content-wrap, .main-header { max-width: $content-width + 6rem; }
+}
