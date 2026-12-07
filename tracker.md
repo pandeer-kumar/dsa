@@ -39,7 +39,7 @@ These one-liners become your personal pattern cheat sheet. Re-read them before i
 
 ## How to track in this repo
 
-Create `tracker/log.md` in the repo root (outside `docs/`) and append rows:
+Create `tracker/log.md` in the repo root (it is excluded from the website) and append rows:
 
 ```markdown
 | Date | Problem | Pattern | Rating | Time | Insight | Next redo |

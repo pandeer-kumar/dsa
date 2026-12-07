@@ -1,8 +1,11 @@
 # DSA Comeback
 
-A focused DSA prep guide (Java) for top-tier interviews, published as a GitHub Pages site from `/docs`.
+A focused DSA prep guide (Java) for top-tier interviews.
 
-- Site source: [`docs/`](docs/)
-- Solutions: put yours in `solutions/<pattern>/ProblemName.java`
+**Live site:** https://pandeer-kumar.github.io/dsa/
 
-Start with [`docs/index.md`](docs/index.md).
+- Site pages: the Markdown files in this repo root, `patterns/`, `java/`, `playbook/`
+- Your solutions: `solutions/<pattern>/ProblemName.java`
+- Your log: `tracker/log.md`
+
+Start with [`index.md`](index.md).

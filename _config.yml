@@ -41,3 +41,9 @@ defaults:
       path: ""
     values:
       layout: default
+exclude:
+  - README.md
+  - solutions/
+  - tracker/
+  - Gemfile
+  - Gemfile.lock
