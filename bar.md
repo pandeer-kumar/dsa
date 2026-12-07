@@ -1,5 +1,5 @@
 ---
-title: The Bar (Read This)
+title: The Bar
 nav_order: 1.5
 ---
 

@@ -1,5 +1,5 @@
 ---
-title: Arrays & Hashing
+title: Hashing
 parent: Patterns
 nav_order: 1
 ---

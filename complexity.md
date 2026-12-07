@@ -1,5 +1,5 @@
 ---
-title: Complexity Cheatsheet
+title: Complexity
 nav_order: 4
 ---
 

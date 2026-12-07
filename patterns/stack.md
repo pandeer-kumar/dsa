@@ -1,5 +1,5 @@
 ---
-title: Stack & Monotonic Stack
+title: Stacks
 parent: Patterns
 nav_order: 6
 ---

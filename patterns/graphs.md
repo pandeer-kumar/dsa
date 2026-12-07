@@ -1,5 +1,5 @@
 ---
-title: "Graphs: BFS, DFS, Topo Sort"
+title: "Graphs"
 parent: Patterns
 nav_order: 13
 ---
