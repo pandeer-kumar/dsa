@@ -71,7 +71,7 @@ Being stuck is where the learning happens. Here is what to do, in order, when yo
 
 1. **Minutes 0–5.** Re-read the problem. Write out 2 to 3 examples by hand and solve them *manually*. Watch what your brain does; that's the algorithm.
 2. **Minutes 5–10.** Write the brute force on paper. Even O(n³). Something correct beats nothing.
-3. **Minutes 10–15.** Go through the [Pattern Recognition table](framework#step-4--match-to-a-pattern). Which keyword matches?
+3. **Minutes 10–15.** Go through the [Pattern Recognition table](framework.md#step-4--match-to-a-pattern). Which keyword matches?
 4. **Minutes 15–25.** Ask: *what work is the brute force repeating?* Can a HashMap, a sort, a pointer or a stack remove it?
 5. **Minute 25.** If still stuck: read **only the first hint** (LeetCode hints, or the pattern page here). Try again for 10 minutes.
 6. **Minute 35.** Read the solution. **Don't copy it.** Understand it, close it, and write it from memory. Then mark it 🔴 in the tracker so you redo it in 3 days.
@@ -96,7 +96,7 @@ You don't have to quit everything. Just:
 
 Your brain wants a reward, so give it one that pays off:
 
-- Tick problems off in the [Tracker](tracker). Seeing the list grow is real dopamine.
+- Tick problems off in the [Tracker](tracker.md). Seeing the list grow is real dopamine.
 - Push your solutions to this repo (`solutions/<pattern>/ProblemName.java`). Your GitHub contribution graph turning green is real feedback.
 - Every Sunday, write 3 lines: *what patterns clicked, what's still shaky, what's next week.*
 
