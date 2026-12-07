@@ -1,5 +1,5 @@
 ---
-title: Hard Walkthroughs
+title: Walkthroughs
 parent: Level Up (Hard)
 nav_order: 2
 ---

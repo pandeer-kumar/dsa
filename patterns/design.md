@@ -1,5 +1,5 @@
 ---
-title: Design & Implementation
+title: Design
 parent: Patterns
 nav_order: 19
 ---

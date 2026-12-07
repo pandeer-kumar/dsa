@@ -1,5 +1,5 @@
 ---
-title: Collections Cheatsheet
+title: Collections
 parent: Java Toolkit
 nav_order: 1
 ---

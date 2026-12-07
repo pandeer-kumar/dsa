@@ -1,5 +1,5 @@
 ---
-title: Arrays, Strings & Sorting
+title: Arrays & Strings
 parent: Java Toolkit
 nav_order: 2
 ---

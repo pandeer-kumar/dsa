@@ -1,5 +1,5 @@
 ---
-title: Dynamic Programming
+title: DP
 parent: Patterns
 nav_order: 15
 ---

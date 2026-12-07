@@ -26,8 +26,8 @@ h1 { letter-spacing: -0.03em; }
 .side-bar { border-right: 1px solid $border-color; }
 .site-header { border-bottom: 1px solid $border-color; }
 .site-title {
-  font-size: 1.1rem !important; font-weight: 800; letter-spacing: -0.02em;
-  color: $ink !important; padding-top: .55rem; padding-bottom: .55rem;
+  font-size: .98rem !important; font-weight: 800; letter-spacing: -0.02em;
+  color: $ink !important; padding: .5rem .7rem; white-space: nowrap;
 }
 .site-title:hover { background-image: none; background-color: transparent; }
 

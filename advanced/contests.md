@@ -1,5 +1,5 @@
 ---
-title: Contest & OA Training
+title: Contests & OA
 parent: Level Up (Hard)
 nav_order: 7
 ---

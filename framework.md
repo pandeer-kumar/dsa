@@ -1,5 +1,5 @@
 ---
-title: How to Read a Problem
+title: Read a Problem
 nav_order: 3
 ---
 

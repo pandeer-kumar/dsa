@@ -1,5 +1,5 @@
 ---
-title: String Algorithms
+title: Strings
 parent: Level Up (Hard)
 nav_order: 4
 ---

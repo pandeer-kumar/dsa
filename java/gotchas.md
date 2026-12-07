@@ -1,5 +1,5 @@
 ---
-title: Gotchas & Idioms
+title: Gotchas
 parent: Java Toolkit
 nav_order: 3
 ---

@@ -1,5 +1,5 @@
 ---
-title: Advanced Data Structures
+title: Data Structures
 parent: Level Up (Hard)
 nav_order: 3
 ---

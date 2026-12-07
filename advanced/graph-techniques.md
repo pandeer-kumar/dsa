@@ -1,5 +1,5 @@
 ---
-title: Graph Techniques
+title: Graph Methods
 parent: Level Up (Hard)
 nav_order: 6
 ---

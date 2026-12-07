@@ -1,5 +1,5 @@
 ---
-title: Communication & the 45-Minute Script
+title: Communication
 parent: Interview Playbook
 nav_order: 1
 ---

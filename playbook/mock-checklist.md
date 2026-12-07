@@ -1,5 +1,5 @@
 ---
-title: Mock Interview Checklist
+title: Mock Checklist
 parent: Interview Playbook
 nav_order: 3
 ---

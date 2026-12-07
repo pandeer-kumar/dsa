@@ -1,5 +1,5 @@
 ---
-title: Hard-Problem Techniques
+title: Techniques
 parent: Level Up (Hard)
 nav_order: 1
 ---
