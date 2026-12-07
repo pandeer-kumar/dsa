@@ -1,5 +1,7 @@
 title: DSA Comeback
 description: A focused, no-fluff DSA guide for FAANG / OpenAI / Anthropic / Stripe-level interviews — in Java.
+baseurl: "/dsa"
+url: "https://pandeer-kumar.github.io"
 remote_theme: just-the-docs/just-the-docs@v0.10.0
 plugins:
   - jekyll-remote-theme
@@ -34,3 +36,8 @@ kramdown:
   syntax_highlighter_opts:
     block:
       line_numbers: false
+defaults:
+  - scope:
+      path: ""
+    values:
+      layout: default

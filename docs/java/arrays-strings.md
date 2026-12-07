@@ -3,6 +3,7 @@ title: Arrays, Strings & Sorting
 parent: Java Toolkit
 nav_order: 2
 ---
+{% raw %}
 
 # Arrays, Strings & Sorting in Java
 {: .no_toc }
@@ -171,3 +172,4 @@ for (int[] d : DIRS) {
 // Encode cell as single int (for visited sets / union-find)
 int id = r * n + c;   int r2 = id / n, c2 = id % n;
 ```
+{% endraw %}

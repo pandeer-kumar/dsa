@@ -3,6 +3,7 @@ title: "Graphs: BFS, DFS, Topo Sort"
 parent: Patterns
 nav_order: 13
 ---
+{% raw %}
 
 # Graphs: BFS, DFS, Topological Sort
 {: .no_toc }
@@ -130,7 +131,9 @@ public int orangesRotting(int[][] grid) {
 
 ```java
 public int countComponents(int n, int[][] edges) {
-    List<List<Integer>> adj = buildGraph(n, edges);
+    List<List<Integer>> adj = new ArrayList<>();          // build as shown above
+    for (int i = 0; i < n; i++) adj.add(new ArrayList<>());
+    for (int[] e : edges) { adj.get(e[0]).add(e[1]); adj.get(e[1]).add(e[0]); }
     boolean[] seen = new boolean[n];
     int count = 0;
     for (int i = 0; i < n; i++) if (!seen[i]) { count++; dfs(i, adj, seen); }
@@ -264,3 +267,4 @@ public int ladderLength(String begin, String end, List<String> wordList) {
 - [Shortest Path in a Grid with Obstacles Elimination](https://leetcode.com/problems/shortest-path-in-a-grid-with-obstacles-elimination/): BFS over (r, c, k) states
 - [Bus Routes](https://leetcode.com/problems/bus-routes/)
 - [Sliding Puzzle](https://leetcode.com/problems/sliding-puzzle/)
+{% endraw %}

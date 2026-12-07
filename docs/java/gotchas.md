@@ -3,6 +3,7 @@ title: Gotchas & Idioms
 parent: Java Toolkit
 nav_order: 3
 ---
+{% raw %}
 
 # Java Gotchas & Idioms
 {: .no_toc }
@@ -166,3 +167,4 @@ public class Main {
 }
 class Solution { int solve(int[] a) { return a.length; } }
 ```
+{% endraw %}
