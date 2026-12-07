@@ -2,9 +2,9 @@
 //  DSA Comeback — visual identity layered on Just the Docs
 // =====================================================================
 
-$accent:      #2563eb;
-$accent-dark: #1d4ed8;
-$ink:         #0d1117;
+$accent:      #0d9488;
+$accent-dark: #0f766e;
+$ink:         #0f172a;
 $muted:       #6b7280;
 
 // ---------- Global type polish ----------
@@ -73,7 +73,7 @@ h1 { letter-spacing: -0.03em; }
 
 // ---------- Inline code ----------
 code.language-plaintext, code.highlighter-rouge {
-  background-color: rgba($accent, 0.08); color: #1f2a44;
+  background-color: rgba($accent, 0.09); color: #134e4a;
   padding: .12em .4em; border-radius: 5px; font-size: .86em;
   border: 1px solid rgba($accent, 0.12);
 }
