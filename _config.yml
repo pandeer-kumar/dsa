@@ -10,7 +10,7 @@ plugins:
 relative_links:
   enabled: true
   collections: false
-color_scheme: light
+color_scheme: comeback
 search_enabled: true
 heading_anchors: true
 back_to_top: true

@@ -1,4 +1,11 @@
-// Layout overrides for Just the Docs
-$nav-width: 13.5rem;      // sidebar (default 16.5rem)
-$nav-width-md: 12.5rem; // sidebar on medium screens (default 15.5rem)
-$content-width: 62rem;  // main column (default 50rem)
+// ---- Typography ----
+$body-font-family:   "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+$mono-font-family:   "JetBrains Mono", "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+$root-font-size:     16px;
+$body-line-height:   1.6;
+$content-line-height: 1.65;
+
+// ---- Layout ----
+$nav-width:       14rem;    // sidebar (default 16.5rem)
+$nav-width-md:    13rem;    // sidebar on medium screens
+$content-width:   58rem;    // main reading column

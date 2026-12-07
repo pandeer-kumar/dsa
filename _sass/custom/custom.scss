@@ -1,10 +1,134 @@
-// Compact sidebar
-.site-title { font-size: 1.15rem !important; padding-top: .5rem; padding-bottom: .5rem; }
-.nav-list .nav-list-item .nav-list-link { font-size: .82rem !important; line-height: 1.35; min-height: 1.9rem; padding-top: .3rem; padding-bottom: .3rem; }
-.nav-list .nav-list-item .nav-list-expander { padding-top: .3rem; padding-bottom: .3rem; }
+// =====================================================================
+//  DSA Comeback — visual identity layered on Just the Docs
+// =====================================================================
 
-// Wide screens: keep the sidebar a fixed width at the left edge
-// (the theme normally grows it to fill half of the spare width)
+$accent:      #2563eb;
+$accent-dark: #1d4ed8;
+$ink:         #0d1117;
+$muted:       #6b7280;
+
+// ---------- Global type polish ----------
+body { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; letter-spacing: -0.003em; }
+
+h1, h2, h3, h4, h5 { font-weight: 700; letter-spacing: -0.02em; }
+h1 { letter-spacing: -0.03em; }
+
+// Links: no permanent underline, weight + underline on hover
+.main-content a:not(.btn):not(.anchor-heading) {
+  text-decoration: none;
+  font-weight: 500;
+  border-bottom: 1px solid rgba($accent, 0.28);
+  transition: border-color .12s ease, color .12s ease;
+  &:hover { border-bottom-color: $accent; }
+}
+
+// ---------- Sidebar ----------
+.side-bar { border-right: 1px solid $border-color; }
+.site-header { border-bottom: 1px solid $border-color; }
+.site-title {
+  font-size: 1.1rem !important; font-weight: 800; letter-spacing: -0.02em;
+  color: $ink !important; padding-top: .55rem; padding-bottom: .55rem;
+}
+.site-title:hover { background-image: none; background-color: transparent; }
+
+.nav-list .nav-list-item .nav-list-link {
+  font-size: .83rem !important; line-height: 1.35; font-weight: 500;
+  min-height: 1.95rem; padding-top: .34rem; padding-bottom: .34rem;
+  border-radius: 6px; margin: 1px .35rem; padding-left: .6rem;
+}
+.nav-list .nav-list-item .nav-list-link:hover { background-image: none; background-color: rgba($accent, 0.07); }
+.nav-list .nav-list-item .nav-list-link.active {
+  background-image: none; background-color: rgba($accent, 0.10); color: $accent-dark; font-weight: 600;
+}
+.nav-list .nav-list-item .nav-list-link.active::before {
+  content: ""; position: absolute; left: 0; top: 18%; bottom: 18%; width: 3px;
+  border-radius: 2px; background: $accent;
+}
+.nav-list .nav-list-item { position: relative; }
+.nav-list .nav-list-item .nav-list-expander { padding-top: .34rem; padding-bottom: .34rem; }
+
+// Nav section labels (category parents) a touch stronger
+.nav-category { color: $muted; font-weight: 700; letter-spacing: .06em; }
+
+// ---------- Breadcrumbs ----------
+.breadcrumb-nav-list-item { font-size: .72rem; }
+
+// ---------- Buttons ----------
+.btn {
+  border-radius: 8px; font-weight: 600; letter-spacing: -0.01em;
+  box-shadow: none; transition: transform .06s ease, box-shadow .12s ease, background-color .12s ease;
+  padding: .5rem 1rem;
+}
+.btn:hover { box-shadow: 0 2px 8px rgba($ink, 0.10); transform: translateY(-1px); }
+.btn-primary { background-color: $accent !important; background-image: none !important; }
+.btn-primary:hover { background-color: $accent-dark !important; }
+
+// ---------- Home hero ----------
+.main-content h1:first-of-type {
+  font-size: 2.6rem; line-height: 1.08; margin-bottom: .2rem;
+}
+// the tagline paragraph right under the hero (.fs-6)
+.main-content > p.fs-6:first-of-type,
+.main-content .fs-6.fw-300 { color: #556070; }
+
+// ---------- Inline code ----------
+code.language-plaintext, code.highlighter-rouge {
+  background-color: rgba($accent, 0.08); color: #1f2a44;
+  padding: .12em .4em; border-radius: 5px; font-size: .86em;
+  border: 1px solid rgba($accent, 0.12);
+}
+
+// ---------- Code blocks ----------
+.main-content div.highlighter-rouge,
+.main-content figure.highlight,
+.main-content pre.highlight {
+  border-radius: 10px;
+}
+.main-content div.highlighter-rouge {
+  border: 1px solid $border-color;
+  box-shadow: 0 1px 2px rgba($ink, 0.04);
+  background-color: #fbfcfd;
+  margin: 1rem 0 1.4rem;
+}
+.main-content div.highlighter-rouge .highlight,
+.main-content pre.highlight {
+  background-color: transparent; padding: .9rem 1rem; font-size: .82rem; line-height: 1.6;
+}
+.main-content .highlight { font-family: $mono-font-family; }
+
+// ---------- Callouts ----------
+.callout {
+  border-radius: 10px; border: 1px solid $border-color;
+  border-left-width: 4px; padding: .8rem 1rem; margin: 1.1rem 0;
+  background-color: #fbfcfd;
+}
+.callout .callout-title, .callout-title {
+  text-transform: uppercase; font-size: .7rem; letter-spacing: .08em; font-weight: 700;
+  opacity: .9; margin-bottom: .2rem;
+}
+
+// ---------- Tables ----------
+.main-content table {
+  border-collapse: separate; border-spacing: 0; border: 1px solid $border-color;
+  border-radius: 10px; overflow: hidden; box-shadow: 0 1px 2px rgba($ink, 0.04);
+  display: table; width: 100%; margin: 1rem 0 1.4rem;
+}
+.main-content table thead th {
+  background-color: #f3f5f8; color: $ink; font-weight: 700; font-size: .82rem;
+  border-bottom: 1px solid $border-color;
+}
+.main-content table th, .main-content table td {
+  border: none; border-bottom: 1px solid $border-color; padding: .55rem .8rem; font-size: .9rem;
+}
+.main-content table tbody tr:last-child td { border-bottom: none; }
+.main-content table tbody tr:nth-child(even) { background-color: #fafbfc; }
+
+// ---------- Horizontal rule ----------
+.main-content hr { border: none; border-top: 1px solid $border-color; margin: 1.8rem 0; }
+
+// =====================================================================
+//  Wide screens: pin the sidebar to a fixed width at the left edge
+// =====================================================================
 @include mq(lg) {
   .side-bar { width: $nav-width !important; min-width: 0; }
   .main { margin-left: $nav-width !important; max-width: none; }
