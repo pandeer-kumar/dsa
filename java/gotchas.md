@@ -1,18 +1,6 @@
----
-title: Gotchas
-parent: Java Toolkit
-nav_order: 3
----
-{% raw %}
-
 # Java Gotchas & Idioms
-{: .no_toc }
 
 The bugs that cost people offers. Each one has happened in a real interview.
-{: .fs-6 .fw-300 }
-
-1. TOC
-{:toc}
 
 ---
 
@@ -167,4 +155,3 @@ public class Main {
 }
 class Solution { int solve(int[] a) { return a.length; } }
 ```
-{% endraw %}

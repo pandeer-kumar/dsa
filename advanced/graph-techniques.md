@@ -1,18 +1,6 @@
----
-title: Graph Methods
-parent: Level Up (Hard)
-nav_order: 6
----
-{% raw %}
-
 # Advanced Graph Techniques
-{: .no_toc }
 
 Beyond BFS/DFS/Dijkstra: the graph tools that appear in Hard problems.
-{: .fs-6 .fw-300 }
-
-1. TOC
-{:toc}
 
 ---
 
@@ -227,4 +215,3 @@ public List<String> findItinerary(List<List<String>> tickets) {
 - [Maximum Employees to Be Invited to a Meeting](https://leetcode.com/problems/maximum-employees-to-be-invited-to-a-meeting/): functional graph cycles
 - [Second Minimum Time to Reach Destination](https://leetcode.com/problems/second-minimum-time-to-reach-destination/)
 - [Checking Existence of Edge Length Limited Paths](https://leetcode.com/problems/checking-existence-of-edge-length-limited-paths/): offline + DSU
-{% endraw %}

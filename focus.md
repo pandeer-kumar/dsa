@@ -1,16 +1,6 @@
----
-title: Focus Protocol
-nav_order: 2
----
-
 # Focus Protocol
-{: .no_toc }
 
 How to rebuild the attention span DSA needs.
-{: .fs-6 .fw-300 }
-
-1. TOC
-{:toc}
 
 ---
 
@@ -60,8 +50,8 @@ Use this structure for every session:
 | 3–4 | 45 min | 2 | Mediums. |
 | 5+ | 50–90 min | 2–3 | Mediums plus Hards. Mock interviews. |
 
-{: .focus }
-> If you miss a day, the rule is **never miss twice**. One missed day is noise. Two is the start of a new habit.
+!!! focus "Focus rule"
+    If you miss a day, the rule is **never miss twice**. One missed day is noise. Two is the start of a new habit.
 
 ---
 
@@ -71,13 +61,13 @@ Being stuck is where the learning happens. Here is what to do, in order, when yo
 
 1. **Minutes 0–5.** Re-read the problem. Write out 2 to 3 examples by hand and solve them *manually*. Watch what your brain does; that's the algorithm.
 2. **Minutes 5–10.** Write the brute force on paper. Even O(n³). Something correct beats nothing.
-3. **Minutes 10–15.** Go through the [Pattern Recognition table](framework.md#step-4--match-to-a-pattern). Which keyword matches?
+3. **Minutes 10–15.** Go through the [Pattern Recognition table](framework.md#step-4-match-to-a-pattern). Which keyword matches?
 4. **Minutes 15–25.** Ask: *what work is the brute force repeating?* Can a HashMap, a sort, a pointer or a stack remove it?
 5. **Minute 25.** If still stuck: read **only the first hint** (LeetCode hints, or the pattern page here). Try again for 10 minutes.
 6. **Minute 35.** Read the solution. **Don't copy it.** Understand it, close it, and write it from memory. Then mark it 🔴 in the tracker so you redo it in 3 days.
 
-{: .warning }
-> Reading solutions after 2 minutes teaches you nothing. Fighting for 3 hours teaches you very little more than fighting for 35. The 25 to 35 minute window is the sweet spot.
+!!! warning "Trap"
+    Reading solutions after 2 minutes teaches you nothing. Fighting for 3 hours teaches you very little more than fighting for 35. The 25 to 35 minute window is the sweet spot.
 
 ---
 
@@ -100,5 +90,5 @@ Your brain wants a reward, so give it one that pays off:
 - Push your solutions to this repo (`solutions/<pattern>/ProblemName.java`). Your GitHub contribution graph turning green is real feedback.
 - Every Sunday, write 3 lines: *what patterns clicked, what's still shaky, what's next week.*
 
-{: .tip }
-> Motivation follows action, not the other way around. Starting the first problem is the hardest part of the day. The second one is easier.
+!!! tip
+    Motivation follows action, not the other way around. Starting the first problem is the hardest part of the day. The second one is easier.

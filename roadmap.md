@@ -1,16 +1,6 @@
----
-title: Roadmap
-nav_order: 7
----
-
 # The 30-Week Roadmap
-{: .no_toc }
 
 From "my brain won't do sorting" to "ready for a top-tier onsite at today's bar". The plan assumes about **1.5–2 hours a day, 6 days a week**. If you have more time, compress it; if you have less, stretch it. Just don't skip phases.
-{: .fs-6 .fw-300 }
-
-1. TOC
-{:toc}
 
 ---
 
@@ -23,8 +13,8 @@ From "my brain won't do sorting" to "ready for a top-tier onsite at today's bar"
 | Sat | **Redo day:** redo every 🔴 problem from the [Tracker](tracker.md) that's due. Timed. |
 | Sun | Rest, or one easy problem plus the weekly 3-line reflection |
 
-{: .focus }
-> **Volume target:** about 2–3 problems a day for 30 weeks ≈ 400–500 problems *including re-solves*, plus 15+ contests. Quality over count: 400 problems you can re-solve beat 900 you've only seen once.
+!!! focus "Focus rule"
+    **Volume target:** about 2–3 problems a day for 30 weeks ≈ 400–500 problems *including re-solves*, plus 15+ contests. Quality over count: 400 problems you can re-solve beat 900 you've only seen once.
 
 ---
 
@@ -120,8 +110,8 @@ From "my brain won't do sorting" to "ready for a top-tier onsite at today's bar"
 | 29 | Mocks: 3+ this week. Redo every 🔴 in the tracker |
 | 30 | Taper: light review of templates, [Communication](playbook/communication.md), sleep well |
 
-{: .tip }
-> Start applying around **week 20–22**. Recruiter screens and online assessments take weeks to schedule, so by the time onsites arrive you'll be in Phase 5.
+!!! tip
+    Start applying around **week 20–22**. Recruiter screens and online assessments take weeks to schedule, so by the time onsites arrive you'll be in Phase 5.
 
 ---
 
@@ -146,5 +136,5 @@ It will happen. When it does:
 2. Go back to **Phase 0 mode** for 3 days: 25-minute sessions, Easy problems from patterns you already know.
 3. Then resume at the week you left off.
 
-{: .focus }
-> Never miss twice.
+!!! focus "Focus rule"
+    Never miss twice.

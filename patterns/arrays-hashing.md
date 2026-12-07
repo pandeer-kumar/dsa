@@ -1,17 +1,6 @@
----
-title: Hashing
-parent: Patterns
-nav_order: 1
----
-
 # Arrays & Hashing
-{: .no_toc }
 
 The most common first step in interviews: **trade space for time** with a HashMap or HashSet.
-{: .fs-6 .fw-300 }
-
-1. TOC
-{:toc}
 
 ---
 
@@ -139,11 +128,11 @@ public int[] productExceptSelf(int[] nums) {
 
 ## Traps
 
-{: .warning }
-> - Compare `Integer` values from maps with `.equals()`, not `==` (see [Gotchas](../java/gotchas.md)).
-> - In Two Sum, insert **after** checking, or `[3, 3]` with target 6 pairs index 0 with itself.
-> - `HashMap` is O(1) *average*. If the interviewer asks about the worst case: O(n) per operation with adversarial collisions (Java 8+ degrades to O(log n) because of treeified buckets).
-> - Using a `HashMap<Character, Integer>` when an `int[26]` would do is slower and wordier.
+!!! warning "Trap"
+    - Compare `Integer` values from maps with `.equals()`, not `==` (see [Gotchas](../java/gotchas.md)).
+    - In Two Sum, insert **after** checking, or `[3, 3]` with target 6 pairs index 0 with itself.
+    - `HashMap` is O(1) *average*. If the interviewer asks about the worst case: O(n) per operation with adversarial collisions (Java 8+ degrades to O(log n) because of treeified buckets).
+    - Using a `HashMap<Character, Integer>` when an `int[26]` would do is slower and wordier.
 
 ---
 

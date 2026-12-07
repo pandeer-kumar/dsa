@@ -1,17 +1,9 @@
----
-title: Start Here
-layout: home
-nav_order: 1
----
-
 # DSA Comeback
-{: .fs-9 }
 
 A guide for getting your brain back to solving problems and then pushing it to the level FAANG, OpenAI, Anthropic and Stripe expect. Every code sample is in Java.
-{: .fs-6 .fw-300 }
 
-[Do today's session](#your-first-session-today){: .btn .btn-primary .fs-5 .mb-4 .mb-md-0 .mr-2 }
-[See the roadmap](roadmap.md){: .btn .fs-5 .mb-4 .mb-md-0 }
+[Do today's session](#your-first-session-today){ .md-button .md-button--primary }
+[See the roadmap](roadmap.md){ .md-button }
 
 ---
 
@@ -25,8 +17,8 @@ This guide is built around three rules:
 2. **A process, not inspiration.** You'll never sit there waiting for an idea. There is always a next step to take (see [How to Read a Problem](framework.md)).
 3. **Patterns beat problem count.** Roughly 20 patterns cover about 90% of interview questions. Learn the patterns and the problems start to look familiar.
 
-{: .focus }
-> You don't need motivation. You need to start the timer.
+!!! focus "Focus rule"
+    You don't need motivation. You need to start the timer.
 
 ---
 
@@ -56,7 +48,7 @@ Don't read the whole site. Do this, **today**, in 45 minutes:
 3. **25 min.** Solve [Contains Duplicate](https://leetcode.com/problems/contains-duplicate/) **two ways**: by sorting and by `HashSet`. Write both in Java. Say the time complexity of each out loud.
 4. **5 min.** Log it in the [Tracker](tracker.md).
 
-That's it. You're back. Tomorrow, follow [Week 1 of the roadmap](roadmap.md#phase-0--reboot-weeks-12).
+That's it. You're back. Tomorrow, follow [Week 1 of the roadmap](roadmap.md#phase-0-reboot-weeks-12).
 
-{: .tip }
-> Coming back after a break? Skip theory and start with the "Warm-up" problems on any pattern page. Easy wins rebuild momentum.
+!!! tip
+    Coming back after a break? Skip theory and start with the "Warm-up" problems on any pattern page. Easy wins rebuild momentum.

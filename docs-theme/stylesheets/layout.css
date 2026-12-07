@@ -1,0 +1,33 @@
+/* Small tweaks on top of the Material theme's default layout. */
+
+/* Make the page you're on easy to spot in the left table of contents. */
+.md-nav--primary .md-nav__link--active {
+  font-weight: 700;
+}
+
+/* The home page is itself a landing page, so don't repeat its headings
+   under "Start Here" in the sidebar. It is the first nav item; its nested
+   heading list only exists while you're on the home page. */
+.md-nav--primary > .md-nav__list > .md-nav__item:first-child > .md-nav--secondary {
+  display: none;
+}
+
+/* Custom "focus" admonition: the one rule to remember on a page. Teal, to
+   match the brand, with the tip (flame) icon. */
+:root {
+  --md-admonition-icon--focus: var(--md-admonition-icon--tip);
+}
+.md-typeset .admonition.focus,
+.md-typeset details.focus {
+  border-color: #0d9488;
+}
+.md-typeset .focus > .admonition-title,
+.md-typeset .focus > summary {
+  background-color: rgba(13, 148, 136, 0.1);
+}
+.md-typeset .focus > .admonition-title::before,
+.md-typeset .focus > summary::before {
+  background-color: #0d9488;
+  -webkit-mask-image: var(--md-admonition-icon--focus);
+          mask-image: var(--md-admonition-icon--focus);
+}

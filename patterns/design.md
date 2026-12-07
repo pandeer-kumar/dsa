@@ -1,17 +1,6 @@
----
-title: Design
-parent: Patterns
-nav_order: 19
----
-
 # Design & Implementation Problems
-{: .no_toc }
 
 "Implement a class that supports these operations efficiently." This is **the most important format for Stripe, OpenAI and Anthropic**, and it shows up regularly at FAANG too. It tests whether you can write **clean, working, extensible** code, not just a clever algorithm.
-{: .fs-6 .fw-300 }
-
-1. TOC
-{:toc}
 
 ---
 

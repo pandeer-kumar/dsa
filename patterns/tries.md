@@ -1,14 +1,4 @@
----
-title: Tries
-parent: Patterns
-nav_order: 17
----
-
 # Tries (Prefix Trees)
-{: .no_toc }
-
-1. TOC
-{:toc}
 
 ---
 

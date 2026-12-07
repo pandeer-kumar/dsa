@@ -1,14 +1,4 @@
----
-title: Bit Manipulation & Math
-parent: Patterns
-nav_order: 18
----
-
 # Bit Manipulation & Math
-{: .no_toc }
-
-1. TOC
-{:toc}
 
 ---
 

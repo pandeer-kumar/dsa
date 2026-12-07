@@ -1,17 +1,6 @@
----
-title: Linked Lists
-parent: Patterns
-nav_order: 8
----
-
 # Linked Lists
-{: .no_toc }
 
 Linked list problems test **pointer discipline**. Draw boxes and arrows on paper every single time.
-{: .fs-6 .fw-300 }
-
-1. TOC
-{:toc}
 
 ---
 
@@ -190,18 +179,18 @@ class LRUCache {
 }
 ```
 
-{: .tip }
-> Sentinel `head` and `tail` nodes remove every null check. Mention that you're using them on purpose.
+!!! tip
+    Sentinel `head` and `tail` nodes remove every null check. Mention that you're using them on purpose.
 
 ---
 
 ## Traps
 
-{: .warning }
-> - Losing the rest of the list: always save `next` before changing `cur.next`.
-> - Head changes (deleting the first node, reversing) → use a dummy node.
-> - `fast != null && fast.next != null`: check both, in that order.
-> - Forgetting to set the new tail's `next = null` creates a cycle (e.g. in Reorder List).
+!!! warning "Trap"
+    - Losing the rest of the list: always save `next` before changing `cur.next`.
+    - Head changes (deleting the first node, reversing) → use a dummy node.
+    - `fast != null && fast.next != null`: check both, in that order.
+    - Forgetting to set the new tail's `next = null` creates a cycle (e.g. in Reorder List).
 
 ---
 

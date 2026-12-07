@@ -1,17 +1,6 @@
----
-title: Two Pointers
-parent: Patterns
-nav_order: 3
----
-
 # Two Pointers
-{: .no_toc }
 
 Two indices that move **towards each other** or **in the same direction**, removing a whole inner loop.
-{: .fs-6 .fw-300 }
-
-1. TOC
-{:toc}
 
 ---
 
@@ -153,10 +142,10 @@ public int trap(int[] h) {
 
 ## Traps
 
-{: .warning }
-> - `while (l < r)` vs `while (l <= r)`: for pairs you need two *different* elements, so use `<`.
-> - In k-sum, skipping duplicates incorrectly is the #1 bug. Skip duplicate **anchors** (`i`) before the loop, and skip duplicate `l` **after** recording a result.
-> - Two pointers on an **unsorted** array for pair sum doesn't work. Sort first (you lose indices) or use a HashMap.
+!!! warning "Trap"
+    - `while (l < r)` vs `while (l <= r)`: for pairs you need two *different* elements, so use `<`.
+    - In k-sum, skipping duplicates incorrectly is the #1 bug. Skip duplicate **anchors** (`i`) before the loop, and skip duplicate `l` **after** recording a result.
+    - Two pointers on an **unsorted** array for pair sum doesn't work. Sort first (you lose indices) or use a HashMap.
 
 ---
 

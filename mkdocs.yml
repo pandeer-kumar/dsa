@@ -1,0 +1,123 @@
+site_name: DSA Comeback
+site_description: A pattern-based DSA preparation guide for the FAANG / OpenAI / Anthropic / Stripe bar, with every code sample in Java.
+site_url: https://pandeer-kumar.github.io/dsa/
+repo_url: https://github.com/pandeer-kumar/dsa
+repo_name: pandeer-kumar/dsa
+edit_uri: edit/main/
+
+# The guide's markdown lives at the repo root so it reads well on GitHub.
+# scripts/build-site.sh copies it into build/docs before MkDocs runs.
+docs_dir: build/docs
+site_dir: build/site
+
+theme:
+  name: material
+  language: en
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: teal
+      accent: teal
+      toggle:
+        icon: material/brightness-7
+        name: Switch to dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: teal
+      accent: teal
+      toggle:
+        icon: material/brightness-4
+        name: Switch to light mode
+  features:
+    - toc.integrate
+    - navigation.indexes
+    - navigation.path
+    - navigation.top
+    - navigation.footer
+    - navigation.instant
+    - navigation.tracking
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+  icon:
+    repo: fontawesome/brands/github
+
+extra_css:
+  - stylesheets/layout.css
+
+plugins:
+  - search
+
+markdown_extensions:
+  - tables
+  - admonition
+  - attr_list
+  - md_in_html
+  - footnotes
+  - toc:
+      permalink: true
+  - pymdownx.details
+  - pymdownx.superfences
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.inlinehilite
+  - pymdownx.tasklist:
+      custom_checkbox: true
+  - pymdownx.emoji:
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
+
+validation:
+  links:
+    absolute_links: warn
+    unrecognized_links: warn
+    anchors: warn
+
+nav:
+  - Start Here: index.md
+  - The Bar: bar.md
+  - Focus Protocol: focus.md
+  - Read a Problem: framework.md
+  - Complexity: complexity.md
+  - "Java Toolkit":
+    - java/index.md
+    - Collections: java/collections.md
+    - Arrays & Strings: java/arrays-strings.md
+    - Gotchas: java/gotchas.md
+  - "Patterns":
+    - patterns/index.md
+    - Sorting: patterns/sorting.md
+    - Two Pointers: patterns/two-pointers.md
+    - Sliding Window: patterns/sliding-window.md
+    - Prefix Sums: patterns/prefix-sum.md
+    - Stacks: patterns/stack.md
+    - Hashing: patterns/arrays-hashing.md
+    - Binary Search: patterns/binary-search.md
+    - Linked Lists: patterns/linked-list.md
+    - Trees: patterns/trees.md
+    - Heaps & Top-K: patterns/heaps.md
+    - Intervals: patterns/intervals.md
+    - Backtracking: patterns/backtracking.md
+    - Graphs: patterns/graphs.md
+    - Advanced Graphs: patterns/graphs-advanced.md
+    - DP: patterns/dp.md
+    - Greedy: patterns/greedy.md
+    - Tries: patterns/tries.md
+    - Bit Manipulation & Math: patterns/bits-math.md
+    - Design: patterns/design.md
+  - "Level Up (Hard)":
+    - advanced/index.md
+    - Techniques: advanced/techniques.md
+    - Walkthroughs: advanced/walkthroughs.md
+    - Data Structures: advanced/data-structures.md
+    - Strings: advanced/strings.md
+    - Advanced DP: advanced/dp-advanced.md
+    - Graph Methods: advanced/graph-techniques.md
+    - Contests & OA: advanced/contests.md
+  - Roadmap: roadmap.md
+  - "Interview Playbook":
+    - playbook/index.md
+    - Communication: playbook/communication.md
+    - Company Guide: playbook/companies.md
+    - Mock Checklist: playbook/mock-checklist.md
+  - Tracker: tracker.md

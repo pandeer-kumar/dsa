@@ -1,17 +1,6 @@
----
-title: Sliding Window
-parent: Patterns
-nav_order: 4
----
-
 # Sliding Window
-{: .no_toc }
 
 A contiguous range `[l, r]` that **grows on the right** and **shrinks on the left**, so each element enters and leaves once: O(n).
-{: .fs-6 .fw-300 }
-
-1. TOC
-{:toc}
 
 ---
 
@@ -69,8 +58,8 @@ public int minSubArrayLen(int target, int[] nums) {
 }
 ```
 
-{: .note }
-> **Longest:** shrink *while invalid*, record *after* the loop. **Shortest:** shrink *while valid*, record *inside* the loop.
+!!! note
+    **Longest:** shrink *while invalid*, record *after* the loop. **Shortest:** shrink *while valid*, record *inside* the loop.
 
 ### 3. Fixed-size window
 
@@ -173,11 +162,11 @@ Subtle point: `maxFreq` is never decreased when shrinking. That's fine, because 
 
 ## Traps
 
-{: .warning }
-> - Negative numbers break "sum" windows. Use prefix sum + HashMap.
-> - Forgetting to clean up map entries at count 0 when the logic depends on `map.size()`.
-> - Off-by-one in the window length: it's `r - l + 1`.
-> - Comparing `Integer` counts with `==` (see [Gotchas](../java/gotchas.md)).
+!!! warning "Trap"
+    - Negative numbers break "sum" windows. Use prefix sum + HashMap.
+    - Forgetting to clean up map entries at count 0 when the logic depends on `map.size()`.
+    - Off-by-one in the window length: it's `r - l + 1`.
+    - Comparing `Integer` counts with `==` (see [Gotchas](../java/gotchas.md)).
 
 ---
 

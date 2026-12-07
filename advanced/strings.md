@@ -1,17 +1,6 @@
----
-title: Strings
-parent: Level Up (Hard)
-nav_order: 4
----
-
 # String Algorithms
-{: .no_toc }
 
 `indexOf` is O(n·m) in the worst case. When a Hard asks about **repeated patterns, prefixes that are also suffixes, or longest palindromes**, it wants a linear-time string algorithm.
-{: .fs-6 .fw-300 }
-
-1. TOC
-{:toc}
 
 ---
 
@@ -116,8 +105,8 @@ class RollingHash {
 }
 ```
 
-{: .warning }
-> Hash collisions exist. In interviews, mention them and offer either **double hashing** (two different MOD/BASE pairs) or verifying candidate matches directly. A single 64-bit mod with a random base is usually fine in practice.
+!!! warning "Trap"
+    Hash collisions exist. In interviews, mention them and offer either **double hashing** (two different MOD/BASE pairs) or verifying candidate matches directly. A single 64-bit mod with a random base is usually fine in practice.
 
 ### Longest Duplicate Substring (LC 1044): binary search + hashing
 

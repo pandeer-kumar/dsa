@@ -1,16 +1,6 @@
----
-title: The Bar
-nav_order: 1.5
----
-
 # The Bar: what "ready" means today
-{: .no_toc }
 
 The bar has risen a lot. Most candidates have ground through the popular problem lists, so companies now separate people with harder problems, follow-ups, and speed. This page gives you **measurable targets**, so you know whether you're ready instead of guessing.
-{: .fs-6 .fw-300 }
-
-1. TOC
-{:toc}
 
 ---
 
@@ -54,8 +44,8 @@ Test yourself honestly against these. They describe a strong candidate for top-t
 | 1900–2100 | Strong. Comfortable with unseen Mediums and many Hards |
 | 2100+ | Very strong: you'll rarely see a problem you can't attack |
 
-{: .note }
-> Rating isn't required by any company, but it's an unbiased measure of exactly the skill being tested: solving **unseen** problems **under time pressure**. Aim for 1900+ before onsites.
+!!! note
+    Rating isn't required by any company, but it's an unbiased measure of exactly the skill being tested: solving **unseen** problems **under time pressure**. Aim for 1900+ before onsites.
 
 ### Knowledge checklist: can you write each of these from memory in under 10 minutes?
 
@@ -98,5 +88,5 @@ Strong candidates for top-tier roles typically have:
 
 That's a lot. It's also why the [Roadmap](roadmap.md) runs for 24+ weeks and why the [Focus Protocol](focus.md) matters: consistency beats intensity.
 
-{: .focus }
-> Don't let this page scare you into paralysis. It's the destination, not today's task. Today's task is one problem.
+!!! focus "Focus rule"
+    Don't let this page scare you into paralysis. It's the destination, not today's task. Today's task is one problem.

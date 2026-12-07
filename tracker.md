@@ -1,16 +1,6 @@
----
-title: Tracker
-nav_order: 9
----
-
 # Problem Tracker & Spaced Repetition
-{: .no_toc }
 
 Solving a problem once doesn't mean you know it. **Re-solving it from scratch a few days later** is what builds pattern recognition.
-{: .fs-6 .fw-300 }
-
-1. TOC
-{:toc}
 
 ---
 
@@ -73,8 +63,8 @@ Put a comment at the top of each solution:
  */
 ```
 
-{: .tip }
-> Commit after every session. Watching the GitHub contribution graph fill in is a healthy dopamine loop, and it's one that works in your favor.
+!!! tip
+    Commit after every session. Watching the GitHub contribution graph fill in is a healthy dopamine loop, and it's one that works in your favor.
 
 ---
 

@@ -1,17 +1,6 @@
----
-title: Intervals
-parent: Patterns
-nav_order: 11
----
-
 # Intervals
-{: .no_toc }
 
 Almost every interval problem starts with **sort by start** (or by end) and then sweeps left to right.
-{: .fs-6 .fw-300 }
-
-1. TOC
-{:toc}
 
 ---
 
@@ -119,10 +108,10 @@ The TreeMap version handles **online** bookings too (*My Calendar II/III*).
 
 ## Traps
 
-{: .warning }
-> - Are endpoints inclusive? `[1,2]` and `[2,3]`: overlapping or touching? **Ask.**
-> - Sorting with `a[0] - b[0]` can overflow for large coordinates.
-> - When merging, use `Math.max` for the end. A later interval can be fully inside the previous one.
+!!! warning "Trap"
+    - Are endpoints inclusive? `[1,2]` and `[2,3]`: overlapping or touching? **Ask.**
+    - Sorting with `a[0] - b[0]` can overflow for large coordinates.
+    - When merging, use `Math.max` for the end. A later interval can be fully inside the previous one.
 
 ---
 

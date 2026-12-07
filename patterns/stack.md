@@ -1,14 +1,4 @@
----
-title: Stacks
-parent: Patterns
-nav_order: 6
----
-
 # Stack & Monotonic Stack
-{: .no_toc }
-
-1. TOC
-{:toc}
 
 ---
 
@@ -186,11 +176,11 @@ The strict/non-strict asymmetry (`>=` on one side, `>` on the other) prevents do
 
 ## Traps
 
-{: .warning }
-> - Push **indices**, not values, whenever you need distances or widths.
-> - `Stack<Integer>` is legacy; use `ArrayDeque`.
-> - Check `isEmpty()` before `peek()`/`pop()`.
-> - Duplicates in monotonic stack problems: decide strict vs non-strict deliberately.
+!!! warning "Trap"
+    - Push **indices**, not values, whenever you need distances or widths.
+    - `Stack<Integer>` is legacy; use `ArrayDeque`.
+    - Check `isEmpty()` before `peek()`/`pop()`.
+    - Duplicates in monotonic stack problems: decide strict vs non-strict deliberately.
 
 ---
 

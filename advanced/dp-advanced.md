@@ -1,17 +1,6 @@
----
-title: Advanced DP
-parent: Level Up (Hard)
-nav_order: 5
----
-
 # Advanced Dynamic Programming
-{: .no_toc }
 
 Hard DP problems are mostly about choosing a **clever state**. This page covers the state designs that show up again and again in Hard problems and online assessments.
-{: .fs-6 .fw-300 }
-
-1. TOC
-{:toc}
 
 ---
 

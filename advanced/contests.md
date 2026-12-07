@@ -1,17 +1,6 @@
----
-title: Contests & OA
-parent: Level Up (Hard)
-nav_order: 7
----
-
 # Contest & Online Assessment Training
-{: .no_toc }
 
 Contests are the best simulation of a hard interview: **unseen problems, a clock, no hints.** Online assessments (OAs) are usually the first filter at top companies, and they often look like contest problems.
-{: .fs-6 .fw-300 }
-
-1. TOC
-{:toc}
 
 ---
 
@@ -52,15 +41,15 @@ The contest itself is assessment. **Upsolving is training.**
 4. Code it yourself from scratch. Log it as 🔴 in the [Tracker](../tracker.md).
 5. Write one line: *"I didn't see X because I didn't think of Y."*
 
-{: .focus }
-> One contest + full upsolve beats three contests with no upsolve.
+!!! focus "Focus rule"
+    One contest + full upsolve beats three contests with no upsolve.
 
 ---
 
 ## Contest strategy
 
 - Read **all four problems** in the first 2 minutes. Sometimes Q3 is easier for you than Q2.
-- Before coding, check the **constraints** → target complexity ([table](../framework.md#step-2--constraints-tell-you-the-algorithm)).
+- Before coding, check the **constraints** → target complexity ([table](../framework.md#step-2-constraints-tell-you-the-algorithm)).
 - For Q1/Q2: correct > clever. Brute force is often fine, and the constraints tell you when.
 - A wrong answer costs a penalty. **Test edge cases mentally** before submitting: n = 1, all equal values, overflow.
 - Stuck more than 15 minutes on a problem? Move on, then come back.
@@ -112,8 +101,8 @@ public class Main {
 }
 ```
 
-{: .warning }
-> `Scanner` is slow for 10⁵+ numbers and can time out. Use `BufferedReader` + `StringTokenizer`.
+!!! warning "Trap"
+    `Scanner` is slow for 10⁵+ numbers and can time out. Use `BufferedReader` + `StringTokenizer`.
 
 ---
 

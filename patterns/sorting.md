@@ -1,17 +1,6 @@
----
-title: Sorting
-parent: Patterns
-nav_order: 2
----
-
 # Sorting
-{: .no_toc }
 
 Sorting is less about writing sort algorithms and more about **what becomes easy once data is sorted**. Learn both.
-{: .fs-6 .fw-300 }
-
-1. TOC
-{:toc}
 
 ---
 
@@ -24,7 +13,7 @@ Sorting is less about writing sort algorithms and more about **what becomes easy
 > - overlapping intervals become **adjacent**
 > - greedy choices become obvious ("always take the smallest/earliest")
 
-So when you read a problem, ask: **"If this input were sorted, would the problem be easy?"** If yes, and the output doesn't depend on the original order (or you can carry indices along), sort first. The O(n log n) cost is almost always acceptable (see [constraints](../framework.md#step-2--constraints-tell-you-the-algorithm)).
+So when you read a problem, ask: **"If this input were sorted, would the problem be easy?"** If yes, and the output doesn't depend on the original order (or you can carry indices along), sort first. The O(n log n) cost is almost always acceptable (see [constraints](../framework.md#step-2-constraints-tell-you-the-algorithm)).
 
 ### Signals
 
@@ -268,12 +257,12 @@ private void sort(int[] nums, int[] idx, int[] tmp, int[] count, int lo, int hi)
 
 ## Traps
 
-{: .warning }
-> - `(a, b) -> a - b` overflows for large or negative values. Use `Integer.compare`.
-> - Sorting destroys the original indices. If the output needs indices (e.g. Two Sum), sort an index array or store `int[]{value, index}` pairs.
-> - `Arrays.sort(int[])` has no comparator overload. Use `Integer[]` or sort `int[][]`.
-> - Quicksort without a random pivot degrades to O(n²) on sorted input, and some LeetCode tests are built to hit that.
-> - In Dutch flag, after swapping with `hi`, **don't** advance `mid`.
+!!! warning "Trap"
+    - `(a, b) -> a - b` overflows for large or negative values. Use `Integer.compare`.
+    - Sorting destroys the original indices. If the output needs indices (e.g. Two Sum), sort an index array or store `int[]{value, index}` pairs.
+    - `Arrays.sort(int[])` has no comparator overload. Use `Integer[]` or sort `int[][]`.
+    - Quicksort without a random pivot degrades to O(n²) on sorted input, and some LeetCode tests are built to hit that.
+    - In Dutch flag, after swapping with `hi`, **don't** advance `mid`.
 
 ---
 

@@ -1,14 +1,4 @@
----
-title: Heaps & Top-K
-parent: Patterns
-nav_order: 10
----
-
 # Heaps & Top-K
-{: .no_toc }
-
-1. TOC
-{:toc}
 
 ---
 
@@ -131,11 +121,11 @@ public String reorganizeString(String s) {
 
 ## Traps
 
-{: .warning }
-> - Java's `PriorityQueue` is a **min**-heap. For a max-heap use `Collections.reverseOrder()`.
-> - `pq.remove(obj)` is O(n). For lazy deletion, keep a "to-delete" map and skip stale entries on `poll`.
-> - Mutating an object's priority field after inserting it breaks the heap. Remove it and re-insert it instead.
-> - Median with two `int`s: `(a + b) / 2.0` can overflow, so cast to `long` first.
+!!! warning "Trap"
+    - Java's `PriorityQueue` is a **min**-heap. For a max-heap use `Collections.reverseOrder()`.
+    - `pq.remove(obj)` is O(n). For lazy deletion, keep a "to-delete" map and skip stale entries on `poll`.
+    - Mutating an object's priority field after inserting it breaks the heap. Remove it and re-insert it instead.
+    - Median with two `int`s: `(a + b) / 2.0` can overflow, so cast to `long` first.
 
 ---
 

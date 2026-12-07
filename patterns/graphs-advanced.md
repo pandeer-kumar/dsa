@@ -1,14 +1,4 @@
----
-title: "Advanced Graphs"
-parent: Patterns
-nav_order: 14
----
-
 # Advanced Graphs: Union-Find, Dijkstra, MST
-{: .no_toc }
-
-1. TOC
-{:toc}
 
 ---
 

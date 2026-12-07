@@ -1,14 +1,4 @@
----
-title: Collections
-parent: Java Toolkit
-nav_order: 1
----
-
 # Collections Cheatsheet
-{: .no_toc }
-
-1. TOC
-{:toc}
 
 ---
 
@@ -96,8 +86,8 @@ Map<Integer, List<Integer>> graph = new HashMap<>();
 graph.computeIfAbsent(u, x -> new ArrayList<>()).add(v);
 ```
 
-{: .tip }
-> If keys are small ints (0..n-1) or chars, use an **array** instead of a HashMap: `int[] count = new int[26]; count[c - 'a']++;`. It's faster and less code.
+!!! tip
+    If keys are small ints (0..n-1) or chars, use an **array** instead of a HashMap: `int[] count = new int[26]; count[c - 'a']++;`. It's faster and less code.
 
 ---
 
@@ -143,8 +133,8 @@ dq.pollFirst();   dq.pollLast();
 dq.peekFirst();   dq.peekLast();
 ```
 
-{: .warning }
-> `ArrayDeque` does **not** allow `null`. Don't use the legacy `Stack` class (synchronized, slow). Interviewers notice.
+!!! warning "Trap"
+    `ArrayDeque` does **not** allow `null`. Don't use the legacy `Stack` class (synchronized, slow). Interviewers notice.
 
 ---
 
@@ -173,8 +163,8 @@ PriorityQueue<Map.Entry<Integer, Integer>> heap =
     new PriorityQueue<>((a, b) -> a.getValue() - b.getValue());
 ```
 
-{: .warning }
-> Iterating a `PriorityQueue` (for-each, `toString`) is **not** in sorted order. Only `poll()` gives sorted order.
+!!! warning "Trap"
+    Iterating a `PriorityQueue` (for-each, `toString`) is **not** in sorted order. Only `poll()` gives sorted order.
 
 ---
 
@@ -238,8 +228,8 @@ class LRUCache extends LinkedHashMap<Integer, Integer> {
 }
 ```
 
-{: .note }
-> Many interviewers will then say *"now implement it without LinkedHashMap"*. Be ready with the HashMap + doubly linked list version. See [Linked Lists](../patterns/linked-list.md#lru-cache-from-scratch).
+!!! note
+    Many interviewers will then say *"now implement it without LinkedHashMap"*. Be ready with the HashMap + doubly linked list version. See [Linked Lists](../patterns/linked-list.md#lru-cache-from-scratch).
 
 ---
 

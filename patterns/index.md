@@ -1,15 +1,6 @@
----
-title: Patterns
-nav_order: 6
-has_children: true
-permalink: /patterns/
----
-
 # Patterns
-{: .no_toc }
 
 Every page follows the same structure, so your brain knows what to expect:
-{: .fs-6 .fw-300 }
 
 1. **Signals.** How to recognize the pattern from the problem statement.
 2. **Mental model.** The one idea to remember.
@@ -18,8 +9,8 @@ Every page follows the same structure, so your brain knows what to expect:
 5. **Traps.** Where people lose points.
 6. **Problem ladder.** 🟢 Warm-up → 🟡 Core → 🔴 Stretch. Do them in order.
 
-{: .warning }
-> These pages get you to **solid Medium level**. Today's bar at top companies is higher. Once you've done the core ladders, continue to [Level Up (Hard)](../advanced/index.md) and check yourself against [The Bar](../bar.md).
+!!! warning "Trap"
+    These pages get you to **solid Medium level**. Today's bar at top companies is higher. Once you've done the core ladders, continue to [Level Up (Hard)](../advanced/index.md) and check yourself against [The Bar](../bar.md).
 
 ---
 

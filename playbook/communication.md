@@ -1,14 +1,4 @@
----
-title: Communication
-parent: Interview Playbook
-nav_order: 1
----
-
 # Communication & the 45-Minute Script
-{: .no_toc }
-
-1. TOC
-{:toc}
 
 ---
 
@@ -38,8 +28,8 @@ A candidate who explains well and reaches a near-optimal solution often beats a 
 | 35–42 | **Test** | Dry-run your example line by line. Then the edge cases. Fix bugs calmly: *"Ah, off by one here, the window length is r − l + 1."* |
 | 42–45 | **Wrap** | State the final complexity. Mention any trade-offs and possible improvements. |
 
-{: .tip }
-> **Get buy-in before coding.** "Does this approach sound reasonable?" saves you from spending 20 minutes coding the wrong idea, and interviewers often nudge you at this point.
+!!! tip
+    **Get buy-in before coding.** "Does this approach sound reasonable?" saves you from spending 20 minutes coding the wrong idea, and interviewers often nudge you at this point.
 
 ---
 
@@ -52,7 +42,7 @@ Silence is the worst thing you can do. Say what you're doing:
 - *"My brute force recomputes this sum each time. Can I cache it?"*
 - *"I'm considering a heap, but I'm not sure it gives the right order. Let me check with this example."*
 
-Go through the [pattern table](../framework.md#step-4--match-to-a-pattern) out loud. Interviewers *want* to give hints to candidates who are visibly reasoning.
+Go through the [pattern table](../framework.md#step-4-match-to-a-pattern) out loud. Interviewers *want* to give hints to candidates who are visibly reasoning.
 
 ### Taking hints well
 

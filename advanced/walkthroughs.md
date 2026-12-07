@@ -1,17 +1,6 @@
----
-title: Walkthroughs
-parent: Level Up (Hard)
-nav_order: 2
----
-
 # Hard Walkthroughs
-{: .no_toc }
 
 Each walkthrough shows the **thinking**, dead ends included, not just the final code. That's what you need to copy: the process. Before reading each solution, **cover it and try for 30 minutes.**
-{: .fs-6 .fw-300 }
-
-1. TOC
-{:toc}
 
 ---
 

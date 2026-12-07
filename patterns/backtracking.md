@@ -1,17 +1,6 @@
----
-title: Backtracking
-parent: Patterns
-nav_order: 12
----
-
 # Backtracking
-{: .no_toc }
 
 Explore a decision tree: **choose → explore → un-choose**. One template covers subsets, permutations, combinations, and constraint puzzles.
-{: .fs-6 .fw-300 }
-
-1. TOC
-{:toc}
 
 ---
 
@@ -180,11 +169,11 @@ private void place(int r, int n, char[][] board, boolean[] cols, boolean[] d1, b
 
 ## Traps
 
-{: .warning }
-> - `res.add(path)` instead of `res.add(new ArrayList<>(path))`: every result ends up empty.
-> - Forgetting to un-choose, so state leaks between branches.
-> - Duplicate handling: **sort first**, and skip with `i > start` (not `i > 0`) for subsets and combinations.
-> - Using `i + 1` vs `i` in combination sum decides whether elements can be reused.
+!!! warning "Trap"
+    - `res.add(path)` instead of `res.add(new ArrayList<>(path))`: every result ends up empty.
+    - Forgetting to un-choose, so state leaks between branches.
+    - Duplicate handling: **sort first**, and skip with `i > start` (not `i > 0`) for subsets and combinations.
+    - Using `i + 1` vs `i` in combination sum decides whether elements can be reused.
 
 ---
 

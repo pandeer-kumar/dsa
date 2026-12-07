@@ -1,17 +1,6 @@
----
-title: Data Structures
-parent: Level Up (Hard)
-nav_order: 3
----
-{% raw %}
 # Advanced Data Structures
-{: .no_toc }
 
 These come up in Hards and online assessments whenever the problem needs **range queries with updates** or **order statistics**. Each template here is short enough to write in an interview.
-{: .fs-6 .fw-300 }
-
-1. TOC
-{:toc}
 
 ---
 
@@ -138,8 +127,8 @@ class LazySegTree {
 }
 ```
 
-{: .note }
-> In interviews, a segment tree is rarely *required*, but when it's the intended solution (e.g. *Falling Squares*, *Range Module*, *Count of Range Sum*, *Longest Increasing Subsequence II*), writing one cleanly is a strong hire signal.
+!!! note
+    In interviews, a segment tree is rarely *required*, but when it's the intended solution (e.g. *Falling Squares*, *Range Module*, *Count of Range Sum*, *Longest Increasing Subsequence II*), writing one cleanly is a strong hire signal.
 
 ---
 
@@ -251,4 +240,3 @@ public int constrainedSubsetSum(int[] nums, int k) {
 - [Longest Increasing Subsequence II](https://leetcode.com/problems/longest-increasing-subsequence-ii/): segment tree over values
 - [Rectangle Area II](https://leetcode.com/problems/rectangle-area-ii/)
 - [Booking Concert Tickets in Groups](https://leetcode.com/problems/booking-concert-tickets-in-groups/): segment tree with max + sum
-{% endraw %}

@@ -1,17 +1,6 @@
----
-title: Binary Search
-parent: Patterns
-nav_order: 7
----
-
 # Binary Search
-{: .no_toc }
 
 Not just "find x in a sorted array": binary search works on **any monotonic yes/no question**. That's what makes it a FAANG favorite.
-{: .fs-6 .fw-300 }
-
-1. TOC
-{:toc}
 
 ---
 
@@ -174,18 +163,18 @@ Collections.binarySearch(list, key);
 treeSet.ceiling(x); treeMap.floorKey(x);    // often replaces hand-written binary search
 ```
 
-{: .tip }
-> In interviews, write the binary search yourself. It's what they're testing. Use `TreeMap` when the problem also needs inserts and deletes.
+!!! tip
+    In interviews, write the binary search yourself. It's what they're testing. Use `TreeMap` when the problem also needs inserts and deletes.
 
 ---
 
 ## Traps
 
-{: .warning }
-> - `(lo + hi) / 2` overflows. Use `lo + (hi - lo) / 2`.
-> - Infinite loop: when you write `lo = mid` (instead of `mid + 1`) with `while (lo < hi)`, you need `mid = lo + (hi - lo + 1) / 2`. **Avoid this by always using the first-true template above.**
-> - Wrong search range for binary search on the answer: `lo` must be a feasible-or-below value and `hi` a value that's definitely feasible.
-> - Overflow inside `feasible`: sums of counts can exceed `int`, so use `long`.
+!!! warning "Trap"
+    - `(lo + hi) / 2` overflows. Use `lo + (hi - lo) / 2`.
+    - Infinite loop: when you write `lo = mid` (instead of `mid + 1`) with `while (lo < hi)`, you need `mid = lo + (hi - lo + 1) / 2`. **Avoid this by always using the first-true template above.**
+    - Wrong search range for binary search on the answer: `lo` must be a feasible-or-below value and `hi` a value that's definitely feasible.
+    - Overflow inside `feasible`: sums of counts can exceed `int`, so use `long`.
 
 ---
 

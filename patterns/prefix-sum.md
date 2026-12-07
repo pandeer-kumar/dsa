@@ -1,17 +1,6 @@
----
-title: Prefix Sums
-parent: Patterns
-nav_order: 5
----
-
 # Prefix Sums
-{: .no_toc }
 
 Precompute cumulative sums once, then answer any range sum in O(1). Combine with a HashMap to handle **negative numbers** where a sliding window fails.
-{: .fs-6 .fw-300 }
-
-1. TOC
-{:toc}
 
 ---
 
@@ -121,11 +110,11 @@ Used in: Car Pooling, Corporate Flight Bookings, "max overlapping intervals" swe
 
 ## Traps
 
-{: .warning }
-> - Forgetting `seen.put(0, 1)` misses subarrays starting at index 0.
-> - In Java, `%` can be negative: `-1 % 5 == -1`. Normalize with `((x % k) + k) % k`.
-> - Prefix sums of large values overflow `int`. Use `long`.
-> - For "longest", store the **first** occurrence. For "count", store the **frequency**.
+!!! warning "Trap"
+    - Forgetting `seen.put(0, 1)` misses subarrays starting at index 0.
+    - In Java, `%` can be negative: `-1 % 5 == -1`. Normalize with `((x % k) + k) % k`.
+    - Prefix sums of large values overflow `int`. Use `long`.
+    - For "longest", store the **first** occurrence. For "count", store the **frequency**.
 
 ---
 

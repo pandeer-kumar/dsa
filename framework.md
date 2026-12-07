@@ -1,16 +1,6 @@
----
-title: Read a Problem
-nav_order: 3
----
-
 # How to Read a Problem → Reach a Solution
-{: .no_toc }
 
 A repeatable 7-step process. You'll never again stare at a problem with nothing to do.
-{: .fs-6 .fw-300 }
-
-1. TOC
-{:toc}
 
 ---
 
@@ -75,8 +65,8 @@ This is the **most underrated skill**. A typical judge does about 10⁸ simple o
 | n ≤ 10⁶ | O(n) | Two pointers, sliding window, hashing, prefix sums |
 | n ≥ 10⁹ (values) | O(log n) or O(1) | Binary search on the answer, math |
 
-{: .tip }
-> If `n ≤ 10⁵` and your idea is O(n²), it **will** TLE. Stop and find the O(n log n) idea, which usually means "sort first" or "use a heap/TreeMap".
+!!! tip
+    If `n ≤ 10⁵` and your idea is O(n²), it **will** TLE. Stop and find the O(n log n) idea, which usually means "sort first" or "use a heap/TreeMap".
 
 Also look at **value ranges**:
 
@@ -159,8 +149,8 @@ Look at your brute force loops and ask what gets recomputed:
 | Searching for next larger/smaller element | **Monotonic stack** |
 | Repeatedly finding "closest key ≤ x" | **TreeMap** `floorKey`/`ceilingKey` |
 
-{: .note }
-> **BUD** (from Cracking the Coding Interview) is a handy checklist: look for **B**ottlenecks, **U**nnecessary work, **D**uplicated work.
+!!! note
+    **BUD** (from Cracking the Coding Interview) is a handy checklist: look for **B**ottlenecks, **U**nnecessary work, **D**uplicated work.
 
 ---
 

@@ -1,17 +1,6 @@
----
-title: Greedy
-parent: Patterns
-nav_order: 16
----
-
 # Greedy
-{: .no_toc }
 
 Make the locally best choice and never look back. Greedy is **easy to code and hard to prove**. The interview skill is knowing *why* it works.
-{: .fs-6 .fw-300 }
-
-1. TOC
-{:toc}
 
 ---
 
@@ -29,8 +18,8 @@ Make the locally best choice and never look back. Greedy is **easy to code and h
 2. **Stays-ahead argument:** after each step, greedy is at least as good as any other strategy.
 3. **Try to break it:** spend 2 minutes looking for a counterexample with small inputs. If you find one, switch to DP.
 
-{: .warning }
-> Classic greedy failure: Coin Change with coins `[1, 3, 4]` and amount 6. Greedy takes 4+1+1 (3 coins); the optimum is 3+3 (2 coins). That's why Coin Change is a DP problem.
+!!! warning "Trap"
+    Classic greedy failure: Coin Change with coins `[1, 3, 4]` and amount 6. Greedy takes 4+1+1 (3 coins); the optimum is 3+3 (2 coins). That's why Coin Change is a DP problem.
 
 ---
 

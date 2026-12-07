@@ -1,17 +1,6 @@
----
-title: Techniques
-parent: Level Up (Hard)
-nav_order: 1
----
-
 # Hard-Problem Techniques
-{: .no_toc }
 
 Patterns tell you *which tool*. Techniques tell you *how to transform a problem you don't recognize into one you do*. Strong problem solvers carry roughly these 20 moves. When stuck, **go through the list**.
-{: .fs-6 .fw-300 }
-
-1. TOC
-{:toc}
 
 ---
 
@@ -85,8 +74,8 @@ Hard-level twist: the check itself needs a clever structure. For example, *Find 
 - "Bitmask of character parities" (*Longest Awesome Substring*, LC 1542): prefix XOR of 10 bits, look up equal masks or masks that differ by one bit.
 - `a[j] - a[i] = j - i` → `a[j] - j = a[i] - i`, so define `b[i] = a[i] - i` and count equal values.
 
-{: .tip }
-> **Algebraic rearrangement** is a superpower: move everything about `i` to one side and everything about `j` to the other. Then one side is a HashMap key.
+!!! tip
+    **Algebraic rearrangement** is a superpower: move everything about `i` to one side and everything about `j` to the other. Then one side is a HashMap key.
 
 ## 6. Sort to impose structure
 

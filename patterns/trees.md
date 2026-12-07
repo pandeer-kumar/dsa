@@ -1,17 +1,6 @@
----
-title: Trees
-parent: Patterns
-nav_order: 9
----
-
 # Trees (Binary Trees & BSTs)
-{: .no_toc }
 
 Almost every tree problem is one recursive question: **"What do I need from my left and right children to answer for myself?"**
-{: .fs-6 .fw-300 }
-
-1. TOC
-{:toc}
 
 ---
 
@@ -204,11 +193,11 @@ This exact shape (*return one thing, track another globally*) solves Max Path Su
 
 ## Traps
 
-{: .warning }
-> - Validate BST using only `left.val < root.val < right.val` is **wrong**: the constraint applies to the whole subtree. Pass bounds down.
-> - Use `long` bounds: node values can be `Integer.MIN_VALUE`/`MAX_VALUE`.
-> - Forgetting `size = q.size()` before the level loop mixes levels together.
-> - Recursion depth for a skewed tree is O(n). Mention it.
+!!! warning "Trap"
+    - Validate BST using only `left.val < root.val < right.val` is **wrong**: the constraint applies to the whole subtree. Pass bounds down.
+    - Use `long` bounds: node values can be `Integer.MIN_VALUE`/`MAX_VALUE`.
+    - Forgetting `size = q.size()` before the level loop mixes levels together.
+    - Recursion depth for a skewed tree is O(n). Mention it.
 
 ---
 

@@ -1,17 +1,6 @@
----
-title: DP
-parent: Patterns
-nav_order: 15
----
-
 # Dynamic Programming
-{: .no_toc }
 
 DP is **recursion + memory**. Don't try to "see" the table. Write the recursion first, then cache it. This page gives you a method that works every time.
-{: .fs-6 .fw-300 }
-
-1. TOC
-{:toc}
 
 ---
 
@@ -32,8 +21,8 @@ DP is **recursion + memory**. Don't try to "see" the table. Write the recursion 
 4. **Memoize** (top-down) **or tabulate** (bottom-up).
 5. **Optimize space** if `dp[i]` only depends on the last few states.
 
-{: .focus }
-> If you can't define the state in one English sentence, you don't have a DP yet. Spend your time **there**.
+!!! focus "Focus rule"
+    If you can't define the state in one English sentence, you don't have a DP yet. Spend your time **there**.
 
 ### Top-down vs bottom-up
 
@@ -299,11 +288,11 @@ public int maxProfit(int[] prices) {
 
 ## Traps
 
-{: .warning }
-> - Greedy looks right but isn't (Coin Change with coins `[1, 3, 4]`, amount 6). Find a counterexample before trusting greedy.
-> - `Integer.MAX_VALUE + 1` overflows. Use `amount + 1` or `MAX_VALUE / 2` as infinity.
-> - Memo initialized to 0 when 0 is a valid answer. Use -1, or a `Integer[]`/`Boolean[]` with null.
-> - 0/1 knapsack iterated forwards silently becomes unbounded.
+!!! warning "Trap"
+    - Greedy looks right but isn't (Coin Change with coins `[1, 3, 4]`, amount 6). Find a counterexample before trusting greedy.
+    - `Integer.MAX_VALUE + 1` overflows. Use `amount + 1` or `MAX_VALUE / 2` as infinity.
+    - Memo initialized to 0 when 0 is a valid answer. Use -1, or a `Integer[]`/`Boolean[]` with null.
+    - 0/1 knapsack iterated forwards silently becomes unbounded.
 
 ---
 

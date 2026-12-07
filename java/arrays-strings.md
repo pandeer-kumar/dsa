@@ -1,15 +1,4 @@
----
-title: Arrays & Strings
-parent: Java Toolkit
-nav_order: 2
----
-{% raw %}
-
 # Arrays, Strings & Sorting in Java
-{: .no_toc }
-
-1. TOC
-{:toc}
 
 ---
 
@@ -67,8 +56,8 @@ Arrays.sort(idx, (i, j) -> Integer.compare(nums[i], nums[j]));
 people.sort(Comparator.comparing(Person::age).reversed());
 ```
 
-{: .warning }
-> `(a, b) -> a - b` **overflows** when values can be near ±2·10⁹, e.g. `a = 2_000_000_000, b = -2_000_000_000`. Use `Integer.compare(a, b)` whenever values aren't small.
+!!! warning "Trap"
+    `(a, b) -> a - b` **overflows** when values can be near ±2·10⁹, e.g. `a = 2_000_000_000, b = -2_000_000_000`. Use `Integer.compare(a, b)` whenever values aren't small.
 
 ### Sort stability
 
@@ -133,8 +122,8 @@ sb.length();
 sb.toString();
 ```
 
-{: .warning }
-> `result += ch` in a loop is O(n²) because every `+=` copies the whole string. Interviewers at top companies **will** call this out.
+!!! warning "Trap"
+    `result += ch` in a loop is O(n²) because every `+=` copies the whole string. Interviewers at top companies **will** call this out.
 
 ---
 
@@ -172,4 +161,3 @@ for (int[] d : DIRS) {
 // Encode cell as single int (for visited sets / union-find)
 int id = r * n + c;   int r2 = id / n, c2 = id % n;
 ```
-{% endraw %}

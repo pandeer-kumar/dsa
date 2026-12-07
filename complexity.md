@@ -1,13 +1,4 @@
----
-title: Complexity
-nav_order: 4
----
-
 # Complexity Cheatsheet
-{: .no_toc }
-
-1. TOC
-{:toc}
 
 ---
 

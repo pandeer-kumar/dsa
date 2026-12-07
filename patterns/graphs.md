@@ -1,18 +1,6 @@
----
-title: "Graphs"
-parent: Patterns
-nav_order: 13
----
-{% raw %}
-
 # Graphs: BFS, DFS, Topological Sort
-{: .no_toc }
 
 Many problems are graphs in disguise: grids, word ladders, dependencies, states of a puzzle. **Step one is always: what are the nodes, and what are the edges?**
-{: .fs-6 .fw-300 }
-
-1. TOC
-{:toc}
 
 ---
 
@@ -96,8 +84,8 @@ public int shortestPath(int[][] grid, int[] start, int[] target) {
 }
 ```
 
-{: .tip }
-> **BFS finds the shortest path in unweighted graphs** because it explores in layers of distance 0, 1, 2, ... DFS does **not** find shortest paths.
+!!! tip
+    **BFS finds the shortest path in unweighted graphs** because it explores in layers of distance 0, 1, 2, ... DFS does **not** find shortest paths.
 
 ### 3. Multi-source BFS
 
@@ -229,11 +217,11 @@ public int ladderLength(String begin, String end, List<String> wordList) {
 
 ## Traps
 
-{: .warning }
-> - In BFS, mark visited **when enqueuing**. Marking when polling lets the same node be enqueued many times (TLE).
-> - Directed vs undirected: a "visited" set alone doesn't detect cycles in directed graphs; you need the 3-color state.
-> - Recursive DFS on a large grid (10⁶ cells) can overflow the stack. Use BFS or an explicit stack.
-> - Disconnected graphs: loop over **all** nodes as start points.
+!!! warning "Trap"
+    - In BFS, mark visited **when enqueuing**. Marking when polling lets the same node be enqueued many times (TLE).
+    - Directed vs undirected: a "visited" set alone doesn't detect cycles in directed graphs; you need the 3-color state.
+    - Recursive DFS on a large grid (10⁶ cells) can overflow the stack. Use BFS or an explicit stack.
+    - Disconnected graphs: loop over **all** nodes as start points.
 
 ---
 
@@ -267,4 +255,3 @@ public int ladderLength(String begin, String end, List<String> wordList) {
 - [Shortest Path in a Grid with Obstacles Elimination](https://leetcode.com/problems/shortest-path-in-a-grid-with-obstacles-elimination/): BFS over (r, c, k) states
 - [Bus Routes](https://leetcode.com/problems/bus-routes/)
 - [Sliding Puzzle](https://leetcode.com/problems/sliding-puzzle/)
-{% endraw %}

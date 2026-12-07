@@ -1,15 +1,6 @@
----
-title: Interview Playbook
-nav_order: 8
-has_children: true
-permalink: /playbook/
----
-
 # Interview Playbook
-{: .no_toc }
 
 Solving the problem is about half the grade. The other half is **how** you solve it: communication, structure, testing and handling hints.
-{: .fs-6 .fw-300 }
 
 | Page | Contents |
 |---|---|

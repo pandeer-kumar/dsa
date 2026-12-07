@@ -1,14 +1,6 @@
----
-title: Mock Checklist
-parent: Interview Playbook
-nav_order: 3
----
-
 # Mock Interview Checklist
-{: .no_toc }
 
 Use this after every timed practice or mock. Score yourself honestly from 1 to 4.
-{: .fs-6 .fw-300 }
 
 ## Self-grading rubric
 

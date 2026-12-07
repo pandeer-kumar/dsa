@@ -1,17 +1,6 @@
----
-title: Company Guide
-parent: Interview Playbook
-nav_order: 2
----
-
 # Company Guide
-{: .no_toc }
 
 Interview formats change often. This page describes **commonly reported patterns** as a starting point. **Always ask your recruiter** for the current format and any official prep material. Most companies send a prep guide, and they mean it.
-{: .fs-6 .fw-300 }
-
-1. TOC
-{:toc}
 
 ---
 
@@ -88,8 +77,8 @@ You need **both**. The algorithmic base makes practical rounds easier, because y
   2. **Design your v1 for extension:** store timestamps, keep data in maps of small objects, avoid clever one-liners that are hard to modify.
   3. Read about Anthropic's mission and research, and be ready to discuss why it matters to *you*.
 
-{: .note }
-> For progressive OAs, **finishing the early levels perfectly** is worth more than half-finishing a later one. Make sure each level passes before moving on.
+!!! note
+    For progressive OAs, **finishing the early levels perfectly** is worth more than half-finishing a later one. Make sure each level passes before moving on.
 
 ---
 
