@@ -13,7 +13,8 @@ The bar has risen a lot. Most candidates have ground through the popular problem
 | Memorizing the top 150 problems worked | Interviewers rotate problems and use **unseen variants**. You need to *derive* solutions, not recall them. |
 | A clean O(n²) was acceptable | The optimal complexity is expected, and you need to *justify* it (why can't it be done faster?) |
 | Pure LeetCode style | AI labs and fintech companies use **practical multi-part builds**. Online assessments often look like contest problems. |
-| Coding interviews were independent of AI | Some companies now allow or test AI tools. The bar for *your own* reasoning and code review has gone **up**, not down. |
+| Coding interviews were independent of AI | AI-assisted coding rounds are now part of some loops (Meta since late 2025; Google piloting one in 2026), graded on verification and judgment rather than typing. The bar for *your own* reasoning and code review has gone **up**, not down. See [AI-Era Interviews](ai/index.md). |
+| AI knowledge was only for ML roles | Many SWE loops, and all AI-engineer loops, now ask how you'd build, evaluate and secure an **agent**. See [Agentic Engineering Q&A](ai/agentic-engineering.md). |
 
 **What this means:** pattern recognition is the starting point. On top of it you need:
 1. **Derivation skill.** Reach a solution you've never seen, using a toolkit of techniques ([Hard Techniques](advanced/techniques.md)).
@@ -70,6 +71,12 @@ Test yourself honestly against these. They describe a strong candidate for top-t
 - [ ] Coordinate compression, sweep line with events
 - [ ] Sparse table (RMQ), difference arrays in 2D
 - [ ] Meet in the middle
+
+### AI-era skills (2026)
+
+- [ ] You can review AI-generated code and find a planted bug in under 5 minutes ([drills](ai/ai-assisted-coding.md#practice-drills))
+- [ ] You can explain an agent loop, tool calling, RAG, and prompt injection defenses in 2 minutes each ([Q&A](ai/agentic-engineering.md))
+- [ ] You can build a small multi-level system (like the [In-Memory Database](sheet/19-design.md#7-in-memory-database-progressive-4-levels)) in 90 minutes
 
 ### Communication & follow-ups
 

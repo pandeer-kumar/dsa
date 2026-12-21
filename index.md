@@ -3,6 +3,7 @@
 A guide for getting your brain back to solving problems and then pushing it to the level FAANG, OpenAI, Anthropic and Stripe expect. Every code sample is in Java.
 
 [Do today's session](#your-first-session-today){ .md-button .md-button--primary }
+[Open the DSA Sheet](sheet/index.md){ .md-button }
 [See the roadmap](roadmap.md){ .md-button }
 
 ---
@@ -31,9 +32,11 @@ This guide is built around three rules:
 | [How to Read a Problem](framework.md) | The step-by-step method from problem statement to solution. Constraints → complexity. Keywords → pattern. | Before every problem until it's automatic. |
 | [Complexity Cheatsheet](complexity.md) | Big-O of everything, and what fits inside the time limit. | Reference. |
 | [Java Toolkit](java/index.md) | Every built-in you need: Collections, comparators, `TreeMap`, `PriorityQueue`, and the gotchas. | Week 1, then as reference. |
-| [Patterns](patterns/index.md) | The core: each pattern with its recognition signals, template, worked examples and a problem ladder. | Daily. |
+| [DSA Sheet](sheet/index.md) | **170 problems you can learn from:** a problem summary, two hints, the key insight and a tested Java solution for each, with progress tracking. | Daily: this is where you practice. |
+| [Patterns](patterns/index.md) | The theory: each pattern with its recognition signals, template, worked examples and an extra problem ladder. | Read the pattern before its sheet topic. |
 | [Level Up (Hard)](advanced/index.md) | Hard-problem techniques, worked walkthroughs of hard problems, Fenwick/segment trees, string algorithms, advanced DP & graphs, contest + OA training. | From week ~15. This is what separates strong candidates. |
 | [Roadmap](roadmap.md) | A 30-week plan from "can't do sorting" to "ready for onsite at today's bar". | Weekly check-in. |
+| [AI-Era Interviews](ai/index.md) | AI-assisted coding rounds, agentic engineering Q&A, agent coding exercises and agentic system design. | From week ~15, or now if you target AI roles. |
 | [Interview Playbook](playbook/index.md) | How to communicate, plus what each company actually tests (Stripe and the AI labs are *different*). | From week 8 on. |
 | [Tracker](tracker.md) | Spaced repetition log template. | After every problem. |
 
@@ -45,7 +48,7 @@ Don't read the whole site. Do this, **today**, in 45 minutes:
 
 1. **5 min.** Read the [Focus Protocol](focus.md) and put your phone in another room.
 2. **10 min.** Read [Sorting → the mental model](patterns/sorting.md#the-mental-model) (just that section).
-3. **25 min.** Solve [Contains Duplicate](https://leetcode.com/problems/contains-duplicate/) **two ways**: by sorting and by `HashSet`. Write both in Java. Say the time complexity of each out loud.
+3. **25 min.** Solve [Contains Duplicate](sheet/01-arrays-hashing.md#1-contains-duplicate) **two ways**: by sorting and by `HashSet`. Write both in Java. Say the time complexity of each out loud. Tick **Done** on the sheet.
 4. **5 min.** Log it in the [Tracker](tracker.md).
 
 That's it. You're back. Tomorrow, follow [Week 1 of the roadmap](roadmap.md#phase-0-reboot-weeks-12).

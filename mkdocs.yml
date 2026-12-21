@@ -45,6 +45,9 @@ theme:
 extra_css:
   - stylesheets/layout.css
 
+extra_javascript:
+  - javascripts/sheet.js
+
 plugins:
   - search
 
@@ -84,6 +87,27 @@ nav:
     - Collections: java/collections.md
     - Arrays & Strings: java/arrays-strings.md
     - Gotchas: java/gotchas.md
+  - "DSA Sheet":
+    - sheet/index.md
+    - 1 Arrays & Hashing: sheet/01-arrays-hashing.md
+    - 2 Two Pointers: sheet/02-two-pointers.md
+    - 3 Sliding Window: sheet/03-sliding-window.md
+    - 4 Prefix Sums: sheet/04-prefix-sums.md
+    - 5 Stack: sheet/05-stack.md
+    - 6 Binary Search: sheet/06-binary-search.md
+    - 7 Linked Lists: sheet/07-linked-list.md
+    - 8 Trees: sheet/08-trees.md
+    - 9 Heaps & Top-K: sheet/09-heaps.md
+    - 10 Intervals: sheet/10-intervals.md
+    - 11 Backtracking: sheet/11-backtracking.md
+    - 12 Graphs: sheet/12-graphs.md
+    - 13 Advanced Graphs: sheet/13-advanced-graphs.md
+    - 14 DP 1D: sheet/14-dp-1d.md
+    - 15 DP 2D: sheet/15-dp-2d.md
+    - 16 Greedy: sheet/16-greedy.md
+    - 17 Tries: sheet/17-tries.md
+    - 18 Bits & Math: sheet/18-bits-math.md
+    - 19 Design: sheet/19-design.md
   - "Patterns":
     - patterns/index.md
     - Sorting: patterns/sorting.md
@@ -114,6 +138,12 @@ nav:
     - Advanced DP: advanced/dp-advanced.md
     - Graph Methods: advanced/graph-techniques.md
     - Contests & OA: advanced/contests.md
+  - "AI-Era Interviews":
+    - ai/index.md
+    - AI-Assisted Rounds: ai/ai-assisted-coding.md
+    - Agentic Q&A: ai/agentic-engineering.md
+    - Agentic Coding: ai/agentic-coding.md
+    - Agentic System Design: ai/agentic-system-design.md
   - Roadmap: roadmap.md
   - "Interview Playbook":
     - playbook/index.md

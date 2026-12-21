@@ -50,7 +50,7 @@ When the loop ends, `lo` is the first true and `hi = lo - 1` is the last false. 
 public int[] searchRange(int[] a, int target) {
     int first = lowerBound(a, target);
     if (first == a.length || a[first] != target) return new int[]{-1, -1};
-    int last = lowerBound(a, target + 1) - 1;
+    int last = lowerBound(a, target + 1) - 1;   // if target can be Integer.MAX_VALUE, use an upper bound (a[mid] > target) instead
     return new int[]{first, last};
 }
 private int lowerBound(int[] a, int target) {
