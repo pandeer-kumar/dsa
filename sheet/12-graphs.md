@@ -531,6 +531,349 @@ Theory and templates: [Graphs pattern](../patterns/graphs.md)
     }
     ```
 
+
+---
+
+## Round 2: more practice
+
+The problems above are the core. These widen your coverage: more variants of the same patterns, and more company favorites. Do them after the core set, or when a company you're targeting asks them often (see the [Company Question Bank](company-bank.md)).
+
+### 13. Flood Fill
+
+<div class="sheet-meta" markdown>
+<label><input type="checkbox" class="sheet-done" data-id="gr:flood-fill" disabled> Done</label>
+[LeetCode 733 ↗](https://leetcode.com/problems/flood-fill/) <span class="tag">🟢 Easy</span> <span class="tag">grid DFS</span>
+</div>
+
+**Problem.** Starting at `(sr, sc)`, recolor the connected region of the starting pixel's color (4-directional) to `color`.
+
+**Example.** `[[1,1,1],[1,1,0],[1,0,1]], sr = 1, sc = 1, color = 2` → `[[2,2,2],[2,2,0],[2,0,1]]`
+
+??? question "Hint 1"
+    It's [Number of Islands](#1-number-of-islands) for a single island.
+
+??? question "Hint 2"
+    Watch out: if the new color equals the old color, a naive DFS loops forever. Return immediately in that case.
+
+??? tip "Approach"
+    DFS from the start: recolor, then recurse into the 4 neighbors that still have the old color. The recoloring doubles as the "visited" mark, which is exactly why the same-color case must be handled first.
+
+??? success "Java solution · O(m·n) time"
+    ```java title="FloodFill.java"
+    class Solution {
+        public int[][] floodFill(int[][] image, int sr, int sc, int color) {
+            int old = image[sr][sc];
+            if (old != color) fill(image, sr, sc, old, color);
+            return image;
+        }
+        private void fill(int[][] g, int r, int c, int old, int color) {
+            if (r < 0 || c < 0 || r >= g.length || c >= g[0].length || g[r][c] != old) return;
+            g[r][c] = color;
+            fill(g, r + 1, c, old, color); fill(g, r - 1, c, old, color);
+            fill(g, r, c + 1, old, color); fill(g, r, c - 1, old, color);
+        }
+    }
+    ```
+
+---
+
+### 14. 01 Matrix
+
+<div class="sheet-meta" markdown>
+<label><input type="checkbox" class="sheet-done" data-id="gr:01-matrix" disabled> Done</label>
+[LeetCode 542 ↗](https://leetcode.com/problems/01-matrix/) <span class="tag">🟡 Medium</span> <span class="tag">multi-source BFS</span>
+</div>
+
+**Problem.** For each cell, return the distance to the nearest `0`.
+
+**Example.** `[[0,0,0],[0,1,0],[1,1,1]]` → `[[0,0,0],[0,1,0],[1,2,1]]`
+
+??? question "Hint 1"
+    A BFS from every `1` is O((mn)²). Flip the direction.
+
+??? question "Hint 2"
+    Start BFS from **all zeros at once**. The first time a cell is reached, that's its distance to the nearest zero.
+
+??? tip "Approach"
+    Multi-source BFS: enqueue every 0 at distance 0 and mark the 1s unvisited (`-1`). It's the same pattern as [Rotting Oranges](#4-rotting-oranges) and Walls and Gates, and one of the most asked grid patterns in 2026 reports.
+
+??? success "Java solution · O(m·n) time"
+    ```java title="ZeroOneMatrix.java"
+    class Solution {
+        public int[][] updateMatrix(int[][] mat) {
+            int m = mat.length, n = mat[0].length;
+            int[][] dist = new int[m][n];
+            Deque<int[]> q = new ArrayDeque<>();
+            for (int r = 0; r < m; r++)
+                for (int c = 0; c < n; c++) {
+                    if (mat[r][c] == 0) q.add(new int[]{r, c});
+                    else dist[r][c] = -1;
+                }
+            int[][] dirs = {{1, 0}, {-1, 0}, {0, 1}, {0, -1}};
+            while (!q.isEmpty()) {
+                int[] cur = q.poll();
+                for (int[] d : dirs) {
+                    int r = cur[0] + d[0], c = cur[1] + d[1];
+                    if (r < 0 || c < 0 || r >= m || c >= n || dist[r][c] != -1) continue;
+                    dist[r][c] = dist[cur[0]][cur[1]] + 1;
+                    q.add(new int[]{r, c});
+                }
+            }
+            return dist;
+        }
+    }
+    ```
+
+---
+
+### 15. Is Graph Bipartite?
+
+<div class="sheet-meta" markdown>
+<label><input type="checkbox" class="sheet-done" data-id="gr:is-bipartite" disabled> Done</label>
+[LeetCode 785 ↗](https://leetcode.com/problems/is-graph-bipartite/) <span class="tag">🟡 Medium</span> <span class="tag">2-coloring</span>
+</div>
+
+**Problem.** Can the nodes be split into two groups so every edge connects the two groups? The graph may be disconnected.
+
+**Example.** `[[1,3],[0,2],[1,3],[0,2]]` → `true` · `[[1,2,3],[0,2],[0,1,3],[0,2]]` → `false`
+
+??? question "Hint 1"
+    Try coloring: give a node color A, and then all its neighbors must be color B.
+
+??? question "Hint 2"
+    BFS or DFS from every uncolored node. If you ever see an edge with the same color on both ends, return false.
+
+??? tip "Approach"
+    A graph is bipartite exactly when it has no odd cycle, and 2-coloring checks that. Loop over all nodes so disconnected components are covered. The same idea solves "Possible Bipartition" (886).
+
+??? success "Java solution · O(V + E) time"
+    ```java title="IsGraphBipartite.java"
+    class Solution {
+        public boolean isBipartite(int[][] graph) {
+            int n = graph.length;
+            int[] color = new int[n];                 // 0 = uncolored, 1 / -1 = sides
+            for (int s = 0; s < n; s++) {
+                if (color[s] != 0) continue;
+                color[s] = 1;
+                Deque<Integer> q = new ArrayDeque<>(List.of(s));
+                while (!q.isEmpty()) {
+                    int u = q.poll();
+                    for (int v : graph[u]) {
+                        if (color[v] == color[u]) return false;
+                        if (color[v] == 0) { color[v] = -color[u]; q.add(v); }
+                    }
+                }
+            }
+            return true;
+        }
+    }
+    ```
+
+---
+
+### 16. Open the Lock
+
+<div class="sheet-meta" markdown>
+<label><input type="checkbox" class="sheet-done" data-id="gr:open-the-lock" disabled> Done</label>
+[LeetCode 752 ↗](https://leetcode.com/problems/open-the-lock/) <span class="tag">🟡 Medium</span> <span class="tag">BFS over states</span>
+</div>
+
+**Problem.** A 4-wheel lock starts at `"0000"`. One move turns one wheel one step (wrapping 9↔0). Avoid the `deadends`. Return the minimum moves to reach `target`, or `-1`.
+
+**Example.** `deadends = ["0201","0101","0102","1212","2002"], target = "0202"` → `6`
+
+??? question "Hint 1"
+    Each lock combination is a node. Which nodes are its neighbors?
+
+??? question "Hint 2"
+    8 neighbors: each of the 4 wheels turned up or down. BFS gives the minimum number of moves.
+
+??? tip "Approach"
+    BFS over at most 10⁴ states. Put the deadends in the visited set from the start, and check whether `"0000"` itself is a deadend. Follow-up: bidirectional BFS from both ends roughly square-roots the number of states explored. It's the same shape as [Word Ladder](#12-word-ladder).
+
+??? success "Java solution · O(10⁴ · 8) time"
+    ```java title="OpenTheLock.java"
+    class Solution {
+        public int openLock(String[] deadends, String target) {
+            Set<String> seen = new HashSet<>(Arrays.asList(deadends));
+            if (seen.contains("0000")) return -1;
+            seen.add("0000");
+            Deque<String> q = new ArrayDeque<>(List.of("0000"));
+            for (int steps = 0; !q.isEmpty(); steps++) {
+                for (int i = q.size(); i > 0; i--) {
+                    String cur = q.poll();
+                    if (cur.equals(target)) return steps;
+                    char[] s = cur.toCharArray();
+                    for (int w = 0; w < 4; w++) {
+                        char orig = s[w];
+                        for (int d : new int[]{1, 9}) {           // +1 or -1 (mod 10)
+                            s[w] = (char) ('0' + (orig - '0' + d) % 10);
+                            String next = new String(s);
+                            if (seen.add(next)) q.add(next);
+                        }
+                        s[w] = orig;
+                    }
+                }
+            }
+            return -1;
+        }
+    }
+    ```
+
+---
+
+### 17. Find Eventual Safe States
+
+<div class="sheet-meta" markdown>
+<label><input type="checkbox" class="sheet-done" data-id="gr:eventual-safe-states" disabled> Done</label>
+[LeetCode 802 ↗](https://leetcode.com/problems/find-eventual-safe-states/) <span class="tag">🟡 Medium</span> <span class="tag">3-color DFS (cycle detection)</span>
+</div>
+
+**Problem.** A node is **safe** if every path from it ends at a terminal node (no outgoing edges), so it can never reach a cycle. Return all safe nodes, sorted.
+
+**Example.** `[[1,2],[2,3],[5],[0],[5],[],[]]` → `[2,4,5,6]`
+
+??? question "Hint 1"
+    A node is unsafe exactly when it can reach a cycle.
+
+??? question "Hint 2"
+    DFS with 3 states: 0 = unvisited, 1 = on the current path, 2 = proven safe. Reaching a state-1 node means a cycle.
+
+??? tip "Approach"
+    This is the classic [Course Schedule](#7-course-schedule) cycle-detection DFS, with the result kept per node. The alternative: reverse the edges and run Kahn's algorithm from the terminal nodes; whatever gets processed is safe.
+
+??? success "Java solution · O(V + E) time"
+    ```java title="EventualSafeStates.java"
+    class Solution {
+        public List<Integer> eventualSafeNodes(int[][] graph) {
+            int[] state = new int[graph.length];
+            List<Integer> out = new ArrayList<>();
+            for (int i = 0; i < graph.length; i++) if (safe(graph, i, state)) out.add(i);
+            return out;
+        }
+        private boolean safe(int[][] g, int u, int[] state) {
+            if (state[u] != 0) return state[u] == 2;
+            state[u] = 1;                                 // on the current path
+            for (int v : g[u]) if (!safe(g, v, state)) return false;   // stays 1 = unsafe
+            state[u] = 2;
+            return true;
+        }
+    }
+    ```
+
+---
+
+### 18. Evaluate Division
+
+<div class="sheet-meta" markdown>
+<label><input type="checkbox" class="sheet-done" data-id="gr:evaluate-division" disabled> Done</label>
+[LeetCode 399 ↗](https://leetcode.com/problems/evaluate-division/) <span class="tag">🟡 Medium</span> <span class="tag">weighted graph search</span>
+</div>
+
+**Problem.** Given equations like `a / b = 2.0`, answer queries `x / y` (or `-1.0` if it can't be determined).
+
+**Example.** `a/b = 2, b/c = 3`; queries `a/c, b/a, a/e, a/a` → `[6.0, 0.5, -1.0, 1.0]`
+
+??? question "Hint 1"
+    Model it as a graph: an edge `a → b` with weight 2 and `b → a` with weight 1/2.
+
+??? question "Hint 2"
+    `x / y` = the product of the weights along any path from `x` to `y`. DFS or BFS per query.
+
+??? tip "Approach"
+    Build the adjacency map, then for each query DFS while multiplying. An unknown variable gives `-1`, even for `x / x`. For many queries, a weighted union-find (each node stores its ratio to its root) answers in near O(1). That's a strong follow-up.
+
+??? success "Java solution · O(Q · (V + E)) time"
+    ```java title="EvaluateDivision.java"
+    class Solution {
+        public double[] calcEquation(List<List<String>> equations, double[] values, List<List<String>> queries) {
+            Map<String, Map<String, Double>> g = new HashMap<>();
+            for (int i = 0; i < values.length; i++) {
+                String a = equations.get(i).get(0), b = equations.get(i).get(1);
+                g.computeIfAbsent(a, k -> new HashMap<>()).put(b, values[i]);
+                g.computeIfAbsent(b, k -> new HashMap<>()).put(a, 1 / values[i]);
+            }
+            double[] out = new double[queries.size()];
+            for (int i = 0; i < out.length; i++) {
+                String x = queries.get(i).get(0), y = queries.get(i).get(1);
+                out[i] = (!g.containsKey(x) || !g.containsKey(y)) ? -1.0 : dfs(g, x, y, new HashSet<>());
+            }
+            return out;
+        }
+        private double dfs(Map<String, Map<String, Double>> g, String cur, String target, Set<String> seen) {
+            if (cur.equals(target)) return 1.0;
+            seen.add(cur);
+            for (var e : g.get(cur).entrySet()) {
+                if (seen.contains(e.getKey())) continue;
+                double r = dfs(g, e.getKey(), target, seen);
+                if (r != -1.0) return r * e.getValue();
+            }
+            return -1.0;
+        }
+    }
+    ```
+
+---
+
+### 19. Making A Large Island
+
+<div class="sheet-meta" markdown>
+<label><input type="checkbox" class="sheet-done" data-id="gr:making-large-island" disabled> Done</label>
+[LeetCode 827 ↗](https://leetcode.com/problems/making-a-large-island/) <span class="tag">🔴 Hard</span> <span class="tag">label islands, then try each 0</span> <span class="tag">Meta favorite</span>
+</div>
+
+**Problem.** You may change at most one `0` to `1`. Return the size of the largest island possible.
+
+**Example.** `[[1,0],[0,1]]` → `3` · `[[1,1],[1,1]]` → `4`
+
+??? question "Hint 1"
+    Re-running an island search for every `0` is O((n²)²). Precompute instead.
+
+??? question "Hint 2"
+    Label each island with an id (2, 3, …) and store its size. For each `0`, add up the sizes of the **distinct** island ids around it, plus 1.
+
+??? tip "Approach"
+    Two passes. (1) DFS labels and sizes. (2) For each zero, collect the neighbor ids in a small set (so an island touching from two sides isn't counted twice), and sum. If there are no zeros, the answer is the whole grid. O(n²).
+
+??? success "Java solution · O(n²) time"
+    ```java title="MakingLargeIsland.java"
+    class Solution {
+        private static final int[][] D = {{1, 0}, {-1, 0}, {0, 1}, {0, -1}};
+
+        public int largestIsland(int[][] grid) {
+            int n = grid.length, id = 2, best = 0;
+            Map<Integer, Integer> size = new HashMap<>();
+            for (int r = 0; r < n; r++)
+                for (int c = 0; c < n; c++)
+                    if (grid[r][c] == 1) {
+                        int s = label(grid, r, c, id);
+                        size.put(id++, s);
+                        best = Math.max(best, s);
+                    }
+            for (int r = 0; r < n; r++)
+                for (int c = 0; c < n; c++) {
+                    if (grid[r][c] != 0) continue;
+                    Set<Integer> ids = new HashSet<>();
+                    for (int[] d : D) {
+                        int nr = r + d[0], nc = c + d[1];
+                        if (nr >= 0 && nc >= 0 && nr < n && nc < n && grid[nr][nc] > 1) ids.add(grid[nr][nc]);
+                    }
+                    int total = 1;
+                    for (int i : ids) total += size.get(i);
+                    best = Math.max(best, total);
+                }
+            return best;
+        }
+        private int label(int[][] g, int r, int c, int id) {
+            if (r < 0 || c < 0 || r >= g.length || c >= g.length || g[r][c] != 1) return 0;
+            g[r][c] = id;
+            int s = 1;
+            for (int[] d : D) s += label(g, r + d[0], c + d[1], id);
+            return s;
+        }
+    }
+    ```
+
 ---
 
 **Next:** [13 · Advanced Graphs](13-advanced-graphs.md)

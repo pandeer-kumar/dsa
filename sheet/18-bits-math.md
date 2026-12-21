@@ -355,6 +355,285 @@ Theory and templates: [Bits & Math pattern](../patterns/bits-math.md)
     }
     ```
 
+
+---
+
+## Round 2: more practice
+
+The problems above are the core. These widen your coverage: more variants of the same patterns, and more company favorites. Do them after the core set, or when a company you're targeting asks them often (see the [Company Question Bank](company-bank.md)).
+
+### 11. Add Binary
+
+<div class="sheet-meta" markdown>
+<label><input type="checkbox" class="sheet-done" data-id="bm:add-binary" disabled> Done</label>
+[LeetCode 67 ↗](https://leetcode.com/problems/add-binary/) <span class="tag">🟢 Easy</span> <span class="tag">digit-by-digit with carry</span> <span class="tag">Meta favorite</span>
+</div>
+
+**Problem.** Add two binary strings and return the sum as a binary string.
+
+**Example.** `"1010" + "1011"` → `"10101"`
+
+??? question "Hint 1"
+    Converting to `int` overflows for long strings. Add the way you would by hand.
+
+??? question "Hint 2"
+    Walk both strings from the end with a carry. Append `sum % 2`, carry `sum / 2`, and reverse at the end.
+
+??? tip "Approach"
+    The same loop handles [Add Two Numbers](07-linked-list.md#6-add-two-numbers) and Add Strings (415): `while (i ≥ 0 || j ≥ 0 || carry > 0)`. Meta follow-up: do it without `+` (use XOR and AND per bit).
+
+??? success "Java solution · O(max(m, n)) time"
+    ```java title="AddBinary.java"
+    class Solution {
+        public String addBinary(String a, String b) {
+            StringBuilder sb = new StringBuilder();
+            int i = a.length() - 1, j = b.length() - 1, carry = 0;
+            while (i >= 0 || j >= 0 || carry > 0) {
+                int sum = carry;
+                if (i >= 0) sum += a.charAt(i--) - '0';
+                if (j >= 0) sum += b.charAt(j--) - '0';
+                sb.append(sum % 2);
+                carry = sum / 2;
+            }
+            return sb.reverse().toString();
+        }
+    }
+    ```
+
+---
+
+### 12. Happy Number
+
+<div class="sheet-meta" markdown>
+<label><input type="checkbox" class="sheet-done" data-id="bm:happy-number" disabled> Done</label>
+[LeetCode 202 ↗](https://leetcode.com/problems/happy-number/) <span class="tag">🟢 Easy</span> <span class="tag">cycle detection on numbers</span>
+</div>
+
+**Problem.** Repeatedly replace `n` with the sum of the squares of its digits. It's happy if this reaches 1. Otherwise it loops forever.
+
+**Example.** `19` → `true` (1+81 = 82 → 68 → 100 → 1) · `2` → `false`
+
+??? question "Hint 1"
+    The sequence either reaches 1 or repeats. How do you detect a repeat?
+
+??? question "Hint 2"
+    A `HashSet` of seen values, or Floyd's slow/fast pointers on the sequence (O(1) space).
+
+??? tip "Approach"
+    Treat `next(n)` as a linked list's `next` pointer: [Linked List Cycle](07-linked-list.md#3-linked-list-cycle) in disguise. Slow moves once and fast moves twice; they meet at 1 or inside a cycle.
+
+??? success "Java solution · O(log n) per step · O(1) space"
+    ```java title="HappyNumber.java"
+    class Solution {
+        public boolean isHappy(int n) {
+            int slow = n, fast = next(n);
+            while (fast != 1 && slow != fast) {
+                slow = next(slow);
+                fast = next(next(fast));
+            }
+            return fast == 1;
+        }
+        private int next(int n) {
+            int s = 0;
+            for (; n > 0; n /= 10) s += (n % 10) * (n % 10);
+            return s;
+        }
+    }
+    ```
+
+---
+
+### 13. Single Number II
+
+<div class="sheet-meta" markdown>
+<label><input type="checkbox" class="sheet-done" data-id="bm:single-number-ii" disabled> Done</label>
+[LeetCode 137 ↗](https://leetcode.com/problems/single-number-ii/) <span class="tag">🟡 Medium</span> <span class="tag">count bits mod 3</span>
+</div>
+
+**Problem.** Every element appears **three** times except one, which appears once. Find it in O(1) space.
+
+**Example.** `[0,1,0,1,0,1,99]` → `99`
+
+??? question "Hint 1"
+    XOR cancels pairs, not triples. Think about each bit position separately.
+
+??? question "Hint 2"
+    For each bit, count how many numbers have it set. Mod 3, what's left is the single number's bit.
+
+??? tip "Approach"
+    32 passes of bit counting is O(32n) and easy to explain. The slicker version keeps two masks `ones` and `twos` as a per-bit counter mod 3. Know that one exists, but the counting version is fine in an interview. It handles negative numbers naturally (bit 31).
+
+??? success "Java solution · O(32n) time · O(1) space"
+    ```java title="SingleNumberII.java"
+    class Solution {
+        public int singleNumber(int[] nums) {
+            int result = 0;
+            for (int b = 0; b < 32; b++) {
+                int count = 0;
+                for (int x : nums) count += (x >> b) & 1;
+                if (count % 3 != 0) result |= 1 << b;
+            }
+            return result;
+        }
+    }
+    ```
+
+---
+
+### 14. Bitwise AND of Numbers Range
+
+<div class="sheet-meta" markdown>
+<label><input type="checkbox" class="sheet-done" data-id="bm:range-bitwise-and" disabled> Done</label>
+[LeetCode 201 ↗](https://leetcode.com/problems/bitwise-and-of-numbers-range/) <span class="tag">🟡 Medium</span> <span class="tag">common prefix of the endpoints</span>
+</div>
+
+**Problem.** Return the bitwise AND of every number in `[left, right]`.
+
+**Example.** `[5, 7]` → `4` · `[1, 2147483647]` → `0`
+
+??? question "Hint 1"
+    Iterating over up to 2³¹ numbers is too slow. If a bit flips anywhere in the range, it's 0 in the result.
+
+??? question "Hint 2"
+    The result is the **common binary prefix** of `left` and `right`, padded with zeros.
+
+??? tip "Approach"
+    Shift both right until they're equal, counting the shifts, then shift back. Or repeatedly clear the lowest set bit of `right` (`right &= right − 1`) while `right > left`.
+
+??? success "Java solution · O(log n) time"
+    ```java title="RangeBitwiseAnd.java"
+    class Solution {
+        public int rangeBitwiseAnd(int left, int right) {
+            int shift = 0;
+            while (left != right) { left >>= 1; right >>= 1; shift++; }
+            return left << shift;
+        }
+    }
+    ```
+
+---
+
+### 15. Count Primes
+
+<div class="sheet-meta" markdown>
+<label><input type="checkbox" class="sheet-done" data-id="bm:count-primes" disabled> Done</label>
+[LeetCode 204 ↗](https://leetcode.com/problems/count-primes/) <span class="tag">🟡 Medium</span> <span class="tag">Sieve of Eratosthenes</span>
+</div>
+
+**Problem.** Count the primes strictly less than `n`.
+
+**Example.** `10` → `4` (2, 3, 5, 7)
+
+??? question "Hint 1"
+    Testing each number by trial division is O(n√n). Cross out the composites instead.
+
+??? question "Hint 2"
+    For each prime `p`, mark `p², p² + p, …` as composite. Stop when `p² ≥ n`.
+
+??? tip "Approach"
+    The sieve runs in O(n log log n). Starting at `p²` is the detail interviewers check: smaller multiples were already crossed out by smaller primes. Use `long` or check `p ≤ n / p` to avoid overflow on `p * p`.
+
+??? success "Java solution · O(n log log n) time"
+    ```java title="CountPrimes.java"
+    class Solution {
+        public int countPrimes(int n) {
+            if (n < 3) return 0;
+            boolean[] composite = new boolean[n];
+            int count = 0;
+            for (int p = 2; p < n; p++) {
+                if (composite[p]) continue;
+                count++;
+                for (long m = (long) p * p; m < n; m += p) composite[(int) m] = true;
+            }
+            return count;
+        }
+    }
+    ```
+
+---
+
+### 16. Multiply Strings
+
+<div class="sheet-meta" markdown>
+<label><input type="checkbox" class="sheet-done" data-id="bm:multiply-strings" disabled> Done</label>
+[LeetCode 43 ↗](https://leetcode.com/problems/multiply-strings/) <span class="tag">🟡 Medium</span> <span class="tag">grade-school multiplication</span>
+</div>
+
+**Problem.** Multiply two non-negative integers given as strings, without converting them to numbers.
+
+**Example.** `"123" × "456"` → `"56088"`
+
+??? question "Hint 1"
+    How many digits can the product have at most?
+
+??? question "Hint 2"
+    `m + n`. The product of digits `i` and `j` lands at positions `i + j` (carry) and `i + j + 1` (ones).
+
+??? tip "Approach"
+    An int array `res[m + n]`. For each digit pair, add the product to `res[i+j+1]`, then push the carry into `res[i+j]`. Skip leading zeros at the end, and return `"0"` if everything is zero.
+
+??? success "Java solution · O(m·n) time"
+    ```java title="MultiplyStrings.java"
+    class Solution {
+        public String multiply(String num1, String num2) {
+            int m = num1.length(), n = num2.length();
+            int[] res = new int[m + n];
+            for (int i = m - 1; i >= 0; i--)
+                for (int j = n - 1; j >= 0; j--) {
+                    int sum = (num1.charAt(i) - '0') * (num2.charAt(j) - '0') + res[i + j + 1];
+                    res[i + j + 1] = sum % 10;
+                    res[i + j] += sum / 10;
+                }
+            StringBuilder sb = new StringBuilder();
+            for (int d : res) if (sb.length() > 0 || d != 0) sb.append(d);
+            return sb.length() == 0 ? "0" : sb.toString();
+        }
+    }
+    ```
+
+---
+
+### 17. Game of Life
+
+<div class="sheet-meta" markdown>
+<label><input type="checkbox" class="sheet-done" data-id="bm:game-of-life" disabled> Done</label>
+[LeetCode 289 ↗](https://leetcode.com/problems/game-of-life/) <span class="tag">🟡 Medium</span> <span class="tag">in-place with 2-bit states</span>
+</div>
+
+**Problem.** Apply one step of Conway's Game of Life **in place**. A live cell with 2 or 3 live neighbors survives; a dead cell with exactly 3 becomes alive; everything else dies or stays dead.
+
+**Example.** `[[0,1,0],[0,0,1],[1,1,1],[0,0,0]]` → `[[0,0,0],[1,0,1],[0,1,1],[0,1,0]]`
+
+??? question "Hint 1"
+    Updating cells one by one corrupts the neighbor counts of cells you haven't processed yet.
+
+??? question "Hint 2"
+    Use bit 0 for the current state and bit 1 for the next state. Count neighbors with `& 1`, then shift everything right at the end.
+
+??? tip "Approach"
+    Encoding two states in one int gives O(1) extra space. Follow-ups: an infinite board (store only the live cells in a set) and a huge board (process it in chunks, or in parallel by rows with halo rows).
+
+??? success "Java solution · O(m·n) time · O(1) space"
+    ```java title="GameOfLife.java"
+    class Solution {
+        public void gameOfLife(int[][] board) {
+            int m = board.length, n = board[0].length;
+            for (int r = 0; r < m; r++)
+                for (int c = 0; c < n; c++) {
+                    int live = 0;
+                    for (int dr = -1; dr <= 1; dr++)
+                        for (int dc = -1; dc <= 1; dc++) {
+                            if (dr == 0 && dc == 0) continue;
+                            int nr = r + dr, nc = c + dc;
+                            if (nr >= 0 && nc >= 0 && nr < m && nc < n) live += board[nr][nc] & 1;
+                        }
+                    if (live == 3 || (live == 2 && (board[r][c] & 1) == 1)) board[r][c] |= 2;
+                }
+            for (int[] row : board) for (int c = 0; c < n; c++) row[c] >>= 1;
+        }
+    }
+    ```
+
 ---
 
 **Next:** [19 · Design & Practical Builds](19-design.md)

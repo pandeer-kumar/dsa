@@ -91,6 +91,7 @@ final class T {
         return parts.toString();
     }
     static int[] sorted(int[] a) { int[] c = a.clone(); Arrays.sort(c); return c; }
+    static <E extends Comparable<E>> List<E> sorted(List<E> a) { List<E> c = new ArrayList<>(a); Collections.sort(c); return c; }
     static int[][] grid(String... rows) {
         int[][] g = new int[rows.length][];
         for (int i = 0; i < rows.length; i++) g[i] = rows[i].chars().map(c -> c - '0').toArray();

@@ -250,6 +250,164 @@ Theory and templates: [Intervals pattern](../patterns/intervals.md)
     }
     ```
 
+
+---
+
+## Round 2: more practice
+
+The problems above are the core. These widen your coverage: more variants of the same patterns, and more company favorites. Do them after the core set, or when a company you're targeting asks them often (see the [Company Question Bank](company-bank.md)).
+
+### 7. Interval List Intersections
+
+<div class="sheet-meta" markdown>
+<label><input type="checkbox" class="sheet-done" data-id="iv:interval-intersections" disabled> Done</label>
+[LeetCode 986 ↗](https://leetcode.com/problems/interval-list-intersections/) <span class="tag">🟡 Medium</span> <span class="tag">two pointers over two lists</span> <span class="tag">Meta favorite</span>
+</div>
+
+**Problem.** Two lists of closed, sorted, disjoint intervals. Return their intersection.
+
+**Example.** `A = [[0,2],[5,10],[13,23],[24,25]]`, `B = [[1,5],[8,12],[15,24],[25,26]]` → `[[1,2],[5,5],[8,10],[15,23],[24,24],[25,25]]`
+
+??? question "Hint 1"
+    Two intervals overlap on `[max(starts), min(ends)]` if that's non-empty.
+
+??? question "Hint 2"
+    After comparing `A[i]` and `B[j]`, move the pointer of the one that **ends first**. It can't overlap anything else.
+
+??? tip "Approach"
+    `lo = max(a0, b0)`, `hi = min(a1, b1)`; if `lo ≤ hi`, record it. Advance whichever interval ends first. O(m + n).
+
+??? success "Java solution · O(m + n) time"
+    ```java title="IntervalIntersections.java"
+    class Solution {
+        public int[][] intervalIntersection(int[][] a, int[][] b) {
+            List<int[]> out = new ArrayList<>();
+            int i = 0, j = 0;
+            while (i < a.length && j < b.length) {
+                int lo = Math.max(a[i][0], b[j][0]), hi = Math.min(a[i][1], b[j][1]);
+                if (lo <= hi) out.add(new int[]{lo, hi});
+                if (a[i][1] < b[j][1]) i++; else j++;
+            }
+            return out.toArray(new int[0][]);
+        }
+    }
+    ```
+
+---
+
+### 8. Minimum Number of Arrows to Burst Balloons
+
+<div class="sheet-meta" markdown>
+<label><input type="checkbox" class="sheet-done" data-id="iv:min-arrows" disabled> Done</label>
+[LeetCode 452 ↗](https://leetcode.com/problems/minimum-number-of-arrows-to-burst-balloons/) <span class="tag">🟡 Medium</span> <span class="tag">sort by end, greedy</span>
+</div>
+
+**Problem.** Balloons are horizontal intervals `[start, end]`. An arrow shot at `x` bursts every balloon with `start ≤ x ≤ end`. Find the minimum number of arrows.
+
+**Example.** `[[10,16],[2,8],[1,6],[7,12]]` → `2`
+
+??? question "Hint 1"
+    Look at the balloon that ends first. Where should an arrow for it go?
+
+??? question "Hint 2"
+    At its **end**. That spot hits the most other balloons. Sort by end and shoot greedily.
+
+??? tip "Approach"
+    The same greedy as [Non-overlapping Intervals](#3-non-overlapping-intervals) (interval scheduling): count groups of balloons that share a point. Compare with `Integer.compare`; `a[1] - b[1]` overflows on values like `-2³¹`, which LeetCode's tests include.
+
+??? success "Java solution · O(n log n) time"
+    ```java title="MinArrowsBalloons.java"
+    class Solution {
+        public int findMinArrowShots(int[][] points) {
+            Arrays.sort(points, (a, b) -> Integer.compare(a[1], b[1]));
+            int arrows = 0;
+            long arrowAt = Long.MIN_VALUE;
+            for (int[] p : points) {
+                if (p[0] > arrowAt) { arrows++; arrowAt = p[1]; }
+            }
+            return arrows;
+        }
+    }
+    ```
+
+---
+
+### 9. My Calendar I
+
+<div class="sheet-meta" markdown>
+<label><input type="checkbox" class="sheet-done" data-id="iv:my-calendar-i" disabled> Done</label>
+[LeetCode 729 ↗](https://leetcode.com/problems/my-calendar-i/) <span class="tag">🟡 Medium</span> <span class="tag">TreeMap floor / ceiling</span>
+</div>
+
+**Problem.** `book(start, end)` adds the half-open event `[start, end)` if it doesn't overlap any existing booking, and returns whether it was added.
+
+**Example.** `book(10,20)` → true, `book(15,25)` → false, `book(20,30)` → true
+
+??? question "Hint 1"
+    Checking every existing booking is O(n) per call. Which bookings could possibly conflict?
+
+??? question "Hint 2"
+    Only the booking that starts just before `start` and the one that starts at or just after it. Keep the bookings in a `TreeMap<start, end>`.
+
+??? tip "Approach"
+    `floorEntry(start)` must end `≤ start`, and `ceilingKey(start)` must be `≥ end`. Both are O(log n). It's a common "design" warm-up. Follow-ups: My Calendar II (allow double bookings) uses a sweep line with a difference map.
+
+??? success "Java solution · O(log n) per booking"
+    ```java title="MyCalendar.java"
+    class MyCalendar {
+        private final TreeMap<Integer, Integer> booked = new TreeMap<>();
+
+        public boolean book(int start, int end) {
+            Map.Entry<Integer, Integer> prev = booked.floorEntry(start);
+            Integer next = booked.ceilingKey(start);
+            if (prev != null && prev.getValue() > start) return false;
+            if (next != null && next < end) return false;
+            booked.put(start, end);
+            return true;
+        }
+    }
+    ```
+
+---
+
+### 10. Employee Free Time
+
+<div class="sheet-meta" markdown>
+<label><input type="checkbox" class="sheet-done" data-id="iv:employee-free-time" disabled> Done</label>
+[LeetCode 759 ↗](https://leetcode.com/problems/employee-free-time/) <span class="tag">🔴 Hard</span> <span class="tag">merge all, then find gaps</span>
+</div>
+
+**Problem.** Each employee has a sorted list of busy intervals. Return the finite intervals when **everyone** is free, sorted. (LeetCode uses an `Interval` class; here each interval is an `int[2]`.)
+
+**Example.** `[[[1,2],[5,6]], [[1,3]], [[4,10]]]` → `[[3,4]]`
+
+??? question "Hint 1"
+    Who's busy doesn't matter, only *whether anyone* is busy. Flatten everything into one list.
+
+??? question "Hint 2"
+    Sort by start and sweep with the furthest end seen so far. A gap appears when the next start is after that end.
+
+??? tip "Approach"
+    Flatten and sort: O(N log N). Better: the lists are already sorted, so merge them with a heap of `k` list heads ([k-way merge](07-linked-list.md)) for O(N log k). Then do the same gap sweep as [Merge Intervals](#1-merge-intervals).
+
+??? success "Java solution · O(N log N) time"
+    ```java title="EmployeeFreeTime.java"
+    class Solution {
+        public List<int[]> employeeFreeTime(List<List<int[]>> schedule) {
+            List<int[]> all = new ArrayList<>();
+            for (List<int[]> emp : schedule) all.addAll(emp);
+            all.sort(Comparator.comparingInt(a -> a[0]));
+            List<int[]> free = new ArrayList<>();
+            int end = all.get(0)[1];
+            for (int[] iv : all) {
+                if (iv[0] > end) free.add(new int[]{end, iv[0]});
+                end = Math.max(end, iv[1]);
+            }
+            return free;
+        }
+    }
+    ```
+
 ---
 
 **Next:** [11 · Backtracking](11-backtracking.md)

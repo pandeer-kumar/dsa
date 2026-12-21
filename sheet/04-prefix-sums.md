@@ -278,6 +278,205 @@ Theory and templates: [Prefix Sums pattern](../patterns/prefix-sum.md)
     }
     ```
 
+
+---
+
+## Round 2: more practice
+
+The problems above are the core. These widen your coverage: more variants of the same patterns, and more company favorites. Do them after the core set, or when a company you're targeting asks them often (see the [Company Question Bank](company-bank.md)).
+
+### 8. Find Pivot Index
+
+<div class="sheet-meta" markdown>
+<label><input type="checkbox" class="sheet-done" data-id="ps:find-pivot-index" disabled> Done</label>
+[LeetCode 724 ↗](https://leetcode.com/problems/find-pivot-index/) <span class="tag">🟢 Easy</span> <span class="tag">left sum vs. total</span>
+</div>
+
+**Problem.** Return the leftmost index where the sum of the elements to its left equals the sum to its right (`-1` if none).
+
+**Example.** `[1,7,3,6,5,6]` → `3` (1+7+3 = 11 = 5+6)
+
+??? question "Hint 1"
+    If you know the total and the left sum, what's the right sum?
+
+??? question "Hint 2"
+    `right = total − left − nums[i]`. One pass.
+
+??? tip "Approach"
+    Compute the total, then scan while keeping `left`. Check `left == total − left − nums[i]` **before** adding `nums[i]` to `left`.
+
+??? success "Java solution · O(n) time · O(1) space"
+    ```java title="FindPivotIndex.java"
+    class Solution {
+        public int pivotIndex(int[] nums) {
+            int total = 0, left = 0;
+            for (int x : nums) total += x;
+            for (int i = 0; i < nums.length; i++) {
+                if (left == total - left - nums[i]) return i;
+                left += nums[i];
+            }
+            return -1;
+        }
+    }
+    ```
+
+---
+
+### 9. Maximum Size Subarray Sum Equals k
+
+<div class="sheet-meta" markdown>
+<label><input type="checkbox" class="sheet-done" data-id="ps:max-size-subarray-sum-k" disabled> Done</label>
+[LeetCode 325 ↗](https://leetcode.com/problems/maximum-size-subarray-sum-equals-k/) <span class="tag">🟡 Medium</span> <span class="tag">prefix → first index</span>
+</div>
+
+**Problem.** Return the length of the **longest** subarray that sums to `k` (values can be negative).
+
+**Example.** `[1,-1,5,-2,3], k = 3` → `4` (`[1,-1,5,-2]`)
+
+??? question "Hint 1"
+    Same idea as [Subarray Sum Equals K](#2-subarray-sum-equals-k), but you want the longest, not a count.
+
+??? question "Hint 2"
+    For the longest subarray ending at `j`, you want the **earliest** `i` with `P[i] = P[j] − k`. Store only the first index of each prefix sum.
+
+??? tip "Approach"
+    Map `prefix → first index` seeded with `{0: -1}`. Use `putIfAbsent` so later indices never overwrite the earliest. At each `j`, check `P − k`.
+
+??? success "Java solution · O(n) time"
+    ```java title="MaxSizeSubarraySumK.java"
+    class Solution {
+        public int maxSubArrayLen(int[] nums, int k) {
+            Map<Long, Integer> first = new HashMap<>();
+            first.put(0L, -1);
+            long p = 0;
+            int best = 0;
+            for (int j = 0; j < nums.length; j++) {
+                p += nums[j];
+                Integer i = first.get(p - k);
+                if (i != null) best = Math.max(best, j - i);
+                first.putIfAbsent(p, j);
+            }
+            return best;
+        }
+    }
+    ```
+
+---
+
+### 10. Subarray Sums Divisible by K
+
+<div class="sheet-meta" markdown>
+<label><input type="checkbox" class="sheet-done" data-id="ps:subarray-sums-divisible-k" disabled> Done</label>
+[LeetCode 974 ↗](https://leetcode.com/problems/subarray-sums-divisible-by-k/) <span class="tag">🟡 Medium</span> <span class="tag">count equal remainders</span>
+</div>
+
+**Problem.** Count subarrays whose sum is divisible by `k`.
+
+**Example.** `[4,5,0,-2,-3,1], k = 5` → `7`
+
+??? question "Hint 1"
+    `P[j] − P[i]` is divisible by `k` exactly when `P[j] mod k == P[i] mod k`.
+
+??? question "Hint 2"
+    Count prefixes by remainder. Careful: in Java, `-2 % 5 == -2`. Normalize with `((p % k) + k) % k`.
+
+??? tip "Approach"
+    `count[r]` = how many prefixes so far have remainder `r`, seeded `count[0] = 1`. At each step, add `count[r]` to the answer, then increment it. The negative-remainder bug is the most common mistake here; say it out loud.
+
+??? success "Java solution · O(n) time · O(k) space"
+    ```java title="SubarraySumsDivisibleK.java"
+    class Solution {
+        public int subarraysDivByK(int[] nums, int k) {
+            int[] count = new int[k];
+            count[0] = 1;
+            int p = 0, total = 0;
+            for (int x : nums) {
+                p = ((p + x) % k + k) % k;
+                total += count[p]++;
+            }
+            return total;
+        }
+    }
+    ```
+
+---
+
+### 11. Count Number of Nice Subarrays
+
+<div class="sheet-meta" markdown>
+<label><input type="checkbox" class="sheet-done" data-id="ps:nice-subarrays" disabled> Done</label>
+[LeetCode 1248 ↗](https://leetcode.com/problems/count-number-of-nice-subarrays/) <span class="tag">🟡 Medium</span> <span class="tag">transform + prefix count</span>
+</div>
+
+**Problem.** Count subarrays that contain exactly `k` odd numbers.
+
+**Example.** `[1,1,2,1,1], k = 3` → `2`
+
+??? question "Hint 1"
+    Turn every odd number into 1 and every even into 0. What does the question become?
+
+??? question "Hint 2"
+    "Count subarrays with sum exactly `k`", which is [Subarray Sum Equals K](#2-subarray-sum-equals-k).
+
+??? tip "Approach"
+    Prefix = number of odds so far. Count prefixes in an array (they are at most `n`). Add `count[p − k]` at each step. The alternative is `atMost(k) − atMost(k−1)` with sliding windows; know both.
+
+??? success "Java solution · O(n) time"
+    ```java title="NiceSubarrays.java"
+    class Solution {
+        public int numberOfSubarrays(int[] nums, int k) {
+            int[] count = new int[nums.length + 1];
+            count[0] = 1;
+            int odds = 0, total = 0;
+            for (int x : nums) {
+                odds += x & 1;
+                if (odds >= k) total += count[odds - k];
+                count[odds]++;
+            }
+            return total;
+        }
+    }
+    ```
+
+---
+
+### 12. Corporate Flight Bookings
+
+<div class="sheet-meta" markdown>
+<label><input type="checkbox" class="sheet-done" data-id="ps:corporate-flight-bookings" disabled> Done</label>
+[LeetCode 1109 ↗](https://leetcode.com/problems/corporate-flight-bookings/) <span class="tag">🟡 Medium</span> <span class="tag">difference array</span>
+</div>
+
+**Problem.** `n` flights numbered 1..n. Each booking `[first, last, seats]` adds `seats` to every flight in that range. Return the total seats per flight.
+
+**Example.** `[[1,2,10],[2,3,20],[2,5,25]], n = 5` → `[10,55,45,25,25]`
+
+??? question "Hint 1"
+    Adding to every flight in a range is O(n) per booking. Can a range update cost O(1)?
+
+??? question "Hint 2"
+    Difference array: `diff[first] += seats`, `diff[last+1] -= seats`. A prefix sum at the end rebuilds the totals.
+
+??? tip "Approach"
+    This is the inverse of prefix sums: record range updates as two point updates, then take one prefix-sum pass. It's the same trick as [Car Pooling](#7-car-pooling). It's useful any time there are many range-add updates followed by one read.
+
+??? success "Java solution · O(n + bookings) time"
+    ```java title="CorporateFlightBookings.java"
+    class Solution {
+        public int[] corpFlightBookings(int[][] bookings, int n) {
+            int[] diff = new int[n + 1];
+            for (int[] b : bookings) {
+                diff[b[0] - 1] += b[2];
+                diff[b[1]] -= b[2];
+            }
+            int[] out = new int[n];
+            int run = 0;
+            for (int i = 0; i < n; i++) out[i] = run += diff[i];
+            return out;
+        }
+    }
+    ```
+
 ---
 
 **Next:** [5 · Stack](05-stack.md)

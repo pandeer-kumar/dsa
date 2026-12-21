@@ -363,6 +363,247 @@ Theory and templates: [Linked Lists pattern](../patterns/linked-list.md)
     }
     ```
 
+
+---
+
+## Round 2: more practice
+
+The problems above are the core. These widen your coverage: more variants of the same patterns, and more company favorites. Do them after the core set, or when a company you're targeting asks them often (see the [Company Question Bank](company-bank.md)).
+
+### 10. Middle of the Linked List
+
+<div class="sheet-meta" markdown>
+<label><input type="checkbox" class="sheet-done" data-id="ll:middle-of-list" disabled> Done</label>
+[LeetCode 876 ↗](https://leetcode.com/problems/middle-of-the-linked-list/) <span class="tag">🟢 Easy</span> <span class="tag">slow / fast pointers</span>
+</div>
+
+**Problem.** Return the middle node. With two middles, return the second.
+
+**Example.** `1→2→3→4→5` → node `3` · `1→2→3→4→5→6` → node `4`
+
+??? question "Hint 1"
+    Can you find the middle in one pass without counting?
+
+??? question "Hint 2"
+    `fast` moves 2 steps for every 1 step of `slow`. When `fast` reaches the end, `slow` is in the middle.
+
+??? tip "Approach"
+    `while (fast != null && fast.next != null)`. This loop condition returns the *second* middle. For the *first* middle (what [Reorder List](#5-reorder-list) and [Palindrome](#11-palindrome-linked-list) need), use `fast.next != null && fast.next.next != null`.
+
+??? success "Java solution · O(n) time · O(1) space"
+    ```java title="MiddleOfList.java"
+    class Solution {
+        public ListNode middleNode(ListNode head) {
+            ListNode slow = head, fast = head;
+            while (fast != null && fast.next != null) {
+                slow = slow.next;
+                fast = fast.next.next;
+            }
+            return slow;
+        }
+    }
+    ```
+
+---
+
+### 11. Palindrome Linked List
+
+<div class="sheet-meta" markdown>
+<label><input type="checkbox" class="sheet-done" data-id="ll:palindrome-list" disabled> Done</label>
+[LeetCode 234 ↗](https://leetcode.com/problems/palindrome-linked-list/) <span class="tag">🟢 Easy</span> <span class="tag">middle + reverse</span>
+</div>
+
+**Problem.** Is the list a palindrome? Aim for O(1) extra space.
+
+**Example.** `1→2→2→1` → `true` · `1→2` → `false`
+
+??? question "Hint 1"
+    Copying to an array is O(n) space. How else could you read the second half backwards?
+
+??? question "Hint 2"
+    Find the middle, reverse the second half, then compare the two halves node by node.
+
+??? tip "Approach"
+    This combines the three basic list moves: find the middle, reverse, walk two lists together. Mention that a polite implementation reverses the second half back afterwards to restore the input.
+
+??? success "Java solution · O(n) time · O(1) space"
+    ```java title="PalindromeLinkedList.java"
+    class Solution {
+        public boolean isPalindrome(ListNode head) {
+            ListNode slow = head, fast = head;
+            while (fast != null && fast.next != null) { slow = slow.next; fast = fast.next.next; }
+            ListNode prev = null;                        // reverse second half
+            while (slow != null) { ListNode nx = slow.next; slow.next = prev; prev = slow; slow = nx; }
+            for (ListNode a = head, b = prev; b != null; a = a.next, b = b.next)
+                if (a.val != b.val) return false;
+            return true;
+        }
+    }
+    ```
+
+---
+
+### 12. Intersection of Two Linked Lists
+
+<div class="sheet-meta" markdown>
+<label><input type="checkbox" class="sheet-done" data-id="ll:intersection-two-lists" disabled> Done</label>
+[LeetCode 160 ↗](https://leetcode.com/problems/intersection-of-two-linked-lists/) <span class="tag">🟢 Easy</span> <span class="tag">switch heads</span>
+</div>
+
+**Problem.** Return the node where two singly linked lists merge, or `null`. O(1) space.
+
+**Example.** `A: 4→1→8→4→5`, `B: 5→6→1→8→4→5` sharing the `8→4→5` tail → node `8`
+
+??? question "Hint 1"
+    If both lists had the same length before the merge point, walking them in step would meet at the merge.
+
+??? question "Hint 2"
+    Equalize the lengths without counting: when a pointer hits the end, jump it to the **other** list's head.
+
+??? tip "Approach"
+    Pointer `a` travels `lenA + lenB`, and `b` travels `lenB + lenA`, so they line up. They meet at the intersection or both become `null` at the same moment. Elegant, and interviewers love it, but explain *why* it works.
+
+??? success "Java solution · O(m + n) time · O(1) space"
+    ```java title="IntersectionTwoLists.java"
+    class Solution {
+        public ListNode getIntersectionNode(ListNode headA, ListNode headB) {
+            ListNode a = headA, b = headB;
+            while (a != b) {
+                a = a == null ? headB : a.next;
+                b = b == null ? headA : b.next;
+            }
+            return a;
+        }
+    }
+    ```
+
+---
+
+### 13. Linked List Cycle II
+
+<div class="sheet-meta" markdown>
+<label><input type="checkbox" class="sheet-done" data-id="ll:cycle-ii" disabled> Done</label>
+[LeetCode 142 ↗](https://leetcode.com/problems/linked-list-cycle-ii/) <span class="tag">🟡 Medium</span> <span class="tag">Floyd: find cycle start</span>
+</div>
+
+**Problem.** Return the node where the cycle begins, or `null`. O(1) space.
+
+**Example.** `3→2→0→-4→(back to 2)` → node `2`
+
+??? question "Hint 1"
+    First detect the cycle with slow/fast ([Linked List Cycle](#3-linked-list-cycle)). Then what?
+
+??? question "Hint 2"
+    Once they meet, put one pointer back at the head. Move both one step at a time; they meet at the cycle's start.
+
+??? tip "Approach"
+    The proof: let `a` = head-to-start distance, `b` = start-to-meeting distance, `c` = cycle length. Fast travelled twice as far as slow: `2(a + b) = a + b + kc`, so `a = kc − b`. Walking `a` steps from the meeting point lands exactly on the start. Be ready to explain that.
+
+??? success "Java solution · O(n) time · O(1) space"
+    ```java title="LinkedListCycleII.java"
+    class Solution {
+        public ListNode detectCycle(ListNode head) {
+            ListNode slow = head, fast = head;
+            while (fast != null && fast.next != null) {
+                slow = slow.next;
+                fast = fast.next.next;
+                if (slow == fast) {
+                    for (ListNode p = head; ; p = p.next, slow = slow.next)
+                        if (p == slow) return p;
+                }
+            }
+            return null;
+        }
+    }
+    ```
+
+---
+
+### 14. Rotate List
+
+<div class="sheet-meta" markdown>
+<label><input type="checkbox" class="sheet-done" data-id="ll:rotate-list" disabled> Done</label>
+[LeetCode 61 ↗](https://leetcode.com/problems/rotate-list/) <span class="tag">🟡 Medium</span> <span class="tag">close into a ring, then cut</span>
+</div>
+
+**Problem.** Rotate the list to the right by `k` places.
+
+**Example.** `1→2→3→4→5, k = 2` → `4→5→1→2→3`
+
+??? question "Hint 1"
+    `k` can be huge. What's the effective rotation?
+
+??? question "Hint 2"
+    Find the length and the tail. Link the tail to the head (a ring), then cut after node `len − k % len`.
+
+??? tip "Approach"
+    Making a ring turns the rotation into "pick where to break". The new head is the node after the cut. Handle an empty list and `k % len == 0` first.
+
+??? success "Java solution · O(n) time · O(1) space"
+    ```java title="RotateList.java"
+    class Solution {
+        public ListNode rotateRight(ListNode head, int k) {
+            if (head == null || head.next == null) return head;
+            int len = 1;
+            ListNode tail = head;
+            while (tail.next != null) { tail = tail.next; len++; }
+            k %= len;
+            if (k == 0) return head;
+            tail.next = head;                            // make a ring
+            ListNode newTail = head;
+            for (int i = 0; i < len - k - 1; i++) newTail = newTail.next;
+            ListNode newHead = newTail.next;
+            newTail.next = null;
+            return newHead;
+        }
+    }
+    ```
+
+---
+
+### 15. Sort List
+
+<div class="sheet-meta" markdown>
+<label><input type="checkbox" class="sheet-done" data-id="ll:sort-list" disabled> Done</label>
+[LeetCode 148 ↗](https://leetcode.com/problems/sort-list/) <span class="tag">🟡 Medium</span> <span class="tag">merge sort on a list</span>
+</div>
+
+**Problem.** Sort a linked list in O(n log n) time.
+
+**Example.** `4→2→1→3` → `1→2→3→4`
+
+??? question "Hint 1"
+    Which O(n log n) sort doesn't need random access?
+
+??? question "Hint 2"
+    Merge sort. Split at the middle (slow/fast), sort both halves recursively, then [merge two sorted lists](#2-merge-two-sorted-lists).
+
+??? tip "Approach"
+    Split with the *first-middle* version of slow/fast so a 2-node list actually splits. The recursion uses O(log n) stack. A bottom-up merge sort gets O(1) space, which makes a good follow-up answer.
+
+??? success "Java solution · O(n log n) time"
+    ```java title="SortList.java"
+    class Solution {
+        public ListNode sortList(ListNode head) {
+            if (head == null || head.next == null) return head;
+            ListNode slow = head, fast = head.next;
+            while (fast != null && fast.next != null) { slow = slow.next; fast = fast.next.next; }
+            ListNode right = slow.next;
+            slow.next = null;
+            return merge(sortList(head), sortList(right));
+        }
+        private ListNode merge(ListNode a, ListNode b) {
+            ListNode dummy = new ListNode(0), t = dummy;
+            while (a != null && b != null) {
+                if (a.val <= b.val) { t.next = a; a = a.next; } else { t.next = b; b = b.next; }
+                t = t.next;
+            }
+            t.next = a != null ? a : b;
+            return dummy.next;
+        }
+    }
+    ```
+
 ---
 
 **Next:** [8 · Trees](08-trees.md)

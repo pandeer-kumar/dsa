@@ -108,6 +108,8 @@ nav:
     - 17 Tries: sheet/17-tries.md
     - 18 Bits & Math: sheet/18-bits-math.md
     - 19 Design: sheet/19-design.md
+    - 20 Strings: sheet/20-strings.md
+    - Company Question Bank: sheet/company-bank.md
   - "Patterns":
     - patterns/index.md
     - Sorting: patterns/sorting.md
@@ -144,6 +146,9 @@ nav:
     - Agentic Q&A: ai/agentic-engineering.md
     - Agentic Coding: ai/agentic-coding.md
     - Agentic System Design: ai/agentic-system-design.md
+    - FDE Interviews: ai/fde.md
+    - Company-by-Company: ai/company-questions.md
+    - Reported Practical Problems: ai/reported-builds.md
   - Roadmap: roadmap.md
   - "Interview Playbook":
     - playbook/index.md

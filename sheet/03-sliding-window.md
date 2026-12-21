@@ -336,6 +336,219 @@ Theory and templates: [Sliding Window pattern](../patterns/sliding-window.md)
     }
     ```
 
+
+---
+
+## Round 2: more practice
+
+The problems above are the core. These widen your coverage: more variants of the same patterns, and more company favorites. Do them after the core set, or when a company you're targeting asks them often (see the [Company Question Bank](company-bank.md)).
+
+### 9. Minimum Size Subarray Sum
+
+<div class="sheet-meta" markdown>
+<label><input type="checkbox" class="sheet-done" data-id="sw:min-size-subarray-sum" disabled> Done</label>
+[LeetCode 209 ↗](https://leetcode.com/problems/minimum-size-subarray-sum/) <span class="tag">🟡 Medium</span> <span class="tag">shortest valid window</span>
+</div>
+
+**Problem.** Positive integers. Return the length of the shortest subarray with sum `≥ target` (0 if none).
+
+**Example.** `target = 7, [2,3,1,2,4,3]` → `2` (`[4,3]`)
+
+??? question "Hint 1"
+    All values are positive. When the window's sum is already ≥ target, does growing it help?
+
+??? question "Hint 2"
+    No. Record the length, then shrink from the left while the window stays valid.
+
+??? tip "Approach"
+    The "shortest valid" template: update the answer **inside** the shrink loop. Positivity is what makes sliding work. With negative numbers you need [Shortest Subarray with Sum at Least K](#13-shortest-subarray-with-sum-at-least-k).
+
+??? success "Java solution · O(n) time"
+    ```java title="MinSizeSubarraySum.java"
+    class Solution {
+        public int minSubArrayLen(int target, int[] nums) {
+            int l = 0, sum = 0, best = Integer.MAX_VALUE;
+            for (int r = 0; r < nums.length; r++) {
+                sum += nums[r];
+                while (sum >= target) {
+                    best = Math.min(best, r - l + 1);
+                    sum -= nums[l++];
+                }
+            }
+            return best == Integer.MAX_VALUE ? 0 : best;
+        }
+    }
+    ```
+
+---
+
+### 10. Find All Anagrams in a String
+
+<div class="sheet-meta" markdown>
+<label><input type="checkbox" class="sheet-done" data-id="sw:find-all-anagrams" disabled> Done</label>
+[LeetCode 438 ↗](https://leetcode.com/problems/find-all-anagrams-in-a-string/) <span class="tag">🟡 Medium</span> <span class="tag">fixed window + counts</span>
+</div>
+
+**Problem.** Return every start index in `s` where an anagram of `p` begins.
+
+**Example.** `s = "cbaebabacd", p = "abc"` → `[0,6]`
+
+??? question "Hint 1"
+    Every anagram of `p` has length `|p|`, so the window size is fixed.
+
+??? question "Hint 2"
+    Keep a count array for the window and a counter of how many letters still **differ** from `p`'s counts, so each slide costs O(1).
+
+??? tip "Approach"
+    Like [Permutation in String](#4-permutation-in-string), but collect every match. Keep `need[c]` = count in `p` minus count in the window, and `diff` = number of letters with `need ≠ 0`. Adding or removing a char updates `diff` in O(1). Record `l` whenever `diff == 0`.
+
+??? success "Java solution · O(n) time"
+    ```java title="FindAllAnagrams.java"
+    class Solution {
+        public List<Integer> findAnagrams(String s, String p) {
+            List<Integer> out = new ArrayList<>();
+            if (p.length() > s.length()) return out;
+            int[] need = new int[26];
+            for (char c : p.toCharArray()) need[c - 'a']++;
+            int diff = 0;
+            for (int x : need) if (x != 0) diff++;
+            for (int r = 0; r < s.length(); r++) {
+                diff += change(need, s.charAt(r) - 'a', -1);
+                int l = r - p.length();
+                if (l >= 0) diff += change(need, s.charAt(l) - 'a', +1);
+                if (diff == 0) out.add(r - p.length() + 1);
+            }
+            return out;
+        }
+        /** Applies delta to need[i]; returns the change in the number of non-zero entries. */
+        private int change(int[] need, int i, int delta) {
+            boolean wasZero = need[i] == 0;
+            need[i] += delta;
+            boolean isZero = need[i] == 0;
+            return wasZero == isZero ? 0 : (isZero ? -1 : 1);
+        }
+    }
+    ```
+
+---
+
+### 11. Fruit Into Baskets
+
+<div class="sheet-meta" markdown>
+<label><input type="checkbox" class="sheet-done" data-id="sw:fruit-into-baskets" disabled> Done</label>
+[LeetCode 904 ↗](https://leetcode.com/problems/fruit-into-baskets/) <span class="tag">🟡 Medium</span> <span class="tag">at most K distinct</span>
+</div>
+
+**Problem.** Walk right along a row of trees picking one fruit from each. You have 2 baskets and each holds one fruit type. Return the most fruit you can pick, in other words the longest subarray with at most 2 distinct values.
+
+**Example.** `[1,2,3,2,2]` → `4` (`[2,3,2,2]`)
+
+??? question "Hint 1"
+    Strip away the story: "longest subarray with at most 2 distinct values".
+
+??? question "Hint 2"
+    Keep a count map for the window. Shrink while it has more than 2 keys.
+
+??? tip "Approach"
+    The standard "at most K distinct" window with K = 2. Remove a key from the map when its count hits 0, so `map.size()` is the distinct count. This exact helper is half of [Subarrays with K Different Integers](#8-subarrays-with-k-different-integers).
+
+??? success "Java solution · O(n) time"
+    ```java title="FruitIntoBaskets.java"
+    class Solution {
+        public int totalFruit(int[] fruits) {
+            Map<Integer, Integer> count = new HashMap<>();
+            int l = 0, best = 0;
+            for (int r = 0; r < fruits.length; r++) {
+                count.merge(fruits[r], 1, Integer::sum);
+                while (count.size() > 2) {
+                    if (count.merge(fruits[l], -1, Integer::sum) == 0) count.remove(fruits[l]);
+                    l++;
+                }
+                best = Math.max(best, r - l + 1);
+            }
+            return best;
+        }
+    }
+    ```
+
+---
+
+### 12. Longest Subarray of 1's After Deleting One Element
+
+<div class="sheet-meta" markdown>
+<label><input type="checkbox" class="sheet-done" data-id="sw:longest-ones-delete-one" disabled> Done</label>
+[LeetCode 1493 ↗](https://leetcode.com/problems/longest-subarray-of-1s-after-deleting-one-element/) <span class="tag">🟡 Medium</span> <span class="tag">window with ≤ 1 zero</span>
+</div>
+
+**Problem.** Delete exactly one element. Return the length of the longest run of 1s that's left.
+
+**Example.** `[0,1,1,1,0,1,1,0,1]` → `5` · `[1,1,1]` → `2` (you must delete one)
+
+??? question "Hint 1"
+    It's [Max Consecutive Ones III](#5-max-consecutive-ones-iii) with `k = 1`, with one twist.
+
+??? question "Hint 2"
+    The window keeps at most one zero, and the deleted element is always inside the window, so the answer is `window length − 1`.
+
+??? tip "Approach"
+    Slide with `zeros ≤ 1` and answer `r − l` (not `r − l + 1`). That also handles the all-ones case, where you must still delete one.
+
+??? success "Java solution · O(n) time"
+    ```java title="LongestOnesDeleteOne.java"
+    class Solution {
+        public int longestSubarray(int[] nums) {
+            int l = 0, zeros = 0, best = 0;
+            for (int r = 0; r < nums.length; r++) {
+                if (nums[r] == 0) zeros++;
+                while (zeros > 1) if (nums[l++] == 0) zeros--;
+                best = Math.max(best, r - l);
+            }
+            return best;
+        }
+    }
+    ```
+
+---
+
+### 13. Shortest Subarray with Sum at Least K
+
+<div class="sheet-meta" markdown>
+<label><input type="checkbox" class="sheet-done" data-id="sw:shortest-subarray-sum-k" disabled> Done</label>
+[LeetCode 862 ↗](https://leetcode.com/problems/shortest-subarray-with-sum-at-least-k/) <span class="tag">🔴 Hard</span> <span class="tag">prefix sums + monotonic deque</span>
+</div>
+
+**Problem.** Like [#9](#9-minimum-size-subarray-sum), but the values can be **negative**. Return the shortest subarray length with sum `≥ k`, or `-1`.
+
+**Example.** `[2,-1,2], k = 3` → `3`
+
+??? question "Hint 1"
+    With negatives, a plain sliding window breaks, because shrinking can *raise* the sum. Switch to prefix sums: you want the shortest `j − i` with `P[j] − P[i] ≥ k`.
+
+??? question "Hint 2"
+    Keep a deque of indices with **increasing** prefix sums. From the front: pop while `P[j] − P[front] ≥ k` (record the answer; that front can't do better later). From the back: pop while `P[back] ≥ P[j]` (that start is worse than `j` in every way).
+
+??? tip "Approach"
+    Both pops are safe. A popped front already got its shortest partner `j`. A popped back has a higher prefix *and* an earlier index than `j`, so `j` beats it as a start for every future end. Each index enters and leaves once: O(n). Use `long` for the prefix sums.
+
+??? success "Java solution · O(n) time"
+    ```java title="ShortestSubarraySumK.java"
+    class Solution {
+        public int shortestSubarray(int[] nums, int k) {
+            int n = nums.length;
+            long[] p = new long[n + 1];
+            for (int i = 0; i < n; i++) p[i + 1] = p[i] + nums[i];
+            Deque<Integer> dq = new ArrayDeque<>();
+            int best = Integer.MAX_VALUE;
+            for (int j = 0; j <= n; j++) {
+                while (!dq.isEmpty() && p[j] - p[dq.peekFirst()] >= k) best = Math.min(best, j - dq.pollFirst());
+                while (!dq.isEmpty() && p[dq.peekLast()] >= p[j]) dq.pollLast();
+                dq.addLast(j);
+            }
+            return best == Integer.MAX_VALUE ? -1 : best;
+        }
+    }
+    ```
+
 ---
 
 **Next:** [4 · Prefix Sums](04-prefix-sums.md)

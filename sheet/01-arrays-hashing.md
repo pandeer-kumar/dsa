@@ -457,6 +457,365 @@ Theory and templates: [Arrays & Hashing pattern](../patterns/arrays-hashing.md) 
     }
     ```
 
+
+---
+
+## Round 2: more practice
+
+The problems above are the core. These widen your coverage: more variants of the same patterns, and more company favorites. Do them after the core set, or when a company you're targeting asks them often (see the [Company Question Bank](company-bank.md)).
+
+### 12. Merge Sorted Array
+
+<div class="sheet-meta" markdown>
+<label><input type="checkbox" class="sheet-done" data-id="ah:merge-sorted-array" disabled> Done</label>
+[LeetCode 88 ↗](https://leetcode.com/problems/merge-sorted-array/) <span class="tag">🟢 Easy</span> <span class="tag">fill from the back</span>
+</div>
+
+**Problem.** `nums1` has length `m + n`: `m` real values, then `n` zeros of empty space. `nums2` has `n` values. Both are sorted. Merge `nums2` into `nums1` in place.
+
+**Example.** `nums1 = [1,2,3,0,0,0], m = 3, nums2 = [2,5,6]` → `[1,2,2,3,5,6]`
+
+??? question "Hint 1"
+    Merging from the front overwrites values of `nums1` you haven't used yet. Where is the free space?
+
+??? question "Hint 2"
+    At the **end**. Fill from the back with the larger of the two last elements.
+
+??? tip "Approach"
+    Three pointers: `i = m-1`, `j = n-1`, `k = m+n-1`. Put the larger of `nums1[i]` and `nums2[j]` at `k`. Stop when `nums2` runs out; anything left in `nums1` is already in place.
+
+??? success "Java solution · O(m + n) time · O(1) space"
+    ```java title="MergeSortedArray.java"
+    class Solution {
+        public void merge(int[] nums1, int m, int[] nums2, int n) {
+            int i = m - 1, j = n - 1, k = m + n - 1;
+            while (j >= 0) {
+                if (i >= 0 && nums1[i] > nums2[j]) nums1[k--] = nums1[i--];
+                else nums1[k--] = nums2[j--];
+            }
+        }
+    }
+    ```
+
+---
+
+### 13. Longest Common Prefix
+
+<div class="sheet-meta" markdown>
+<label><input type="checkbox" class="sheet-done" data-id="ah:longest-common-prefix" disabled> Done</label>
+[LeetCode 14 ↗](https://leetcode.com/problems/longest-common-prefix/) <span class="tag">🟢 Easy</span> <span class="tag">vertical scan</span>
+</div>
+
+**Problem.** Return the longest string that is a prefix of every string in the array (`""` if none).
+
+**Example.** `["flower","flow","flight"]` → `"fl"`
+
+??? question "Hint 1"
+    Compare column by column: character 0 of every string, then character 1, and so on.
+
+??? question "Hint 2"
+    Stop at the first column where a string ends or a character differs.
+
+??? tip "Approach"
+    Use the first string as the reference. For each index `i`, check every other string. Return the prefix up to the first mismatch. Follow-up: with many queries over the same word set, build a [trie](17-tries.md).
+
+??? success "Java solution · O(total characters) time · O(1) extra space"
+    ```java title="LongestCommonPrefix.java"
+    class Solution {
+        public String longestCommonPrefix(String[] strs) {
+            if (strs.length == 0) return "";
+            String first = strs[0];
+            for (int i = 0; i < first.length(); i++) {
+                char c = first.charAt(i);
+                for (String s : strs)
+                    if (i == s.length() || s.charAt(i) != c) return first.substring(0, i);
+            }
+            return first;
+        }
+    }
+    ```
+
+---
+
+### 14. Isomorphic Strings
+
+<div class="sheet-meta" markdown>
+<label><input type="checkbox" class="sheet-done" data-id="ah:isomorphic-strings" disabled> Done</label>
+[LeetCode 205 ↗](https://leetcode.com/problems/isomorphic-strings/) <span class="tag">🟢 Easy</span> <span class="tag">two-way mapping</span>
+</div>
+
+**Problem.** Can you replace characters of `s` to get `t`, where each character maps to exactly one character and no two characters map to the same one?
+
+**Example.** `"egg","add"` → `true` · `"foo","bar"` → `false` · `"badc","baba"` → `false`
+
+??? question "Hint 1"
+    One map `s → t` isn't enough. `"badc" → "baba"` passes a one-way check. Why?
+
+??? question "Hint 2"
+    The mapping must be one-to-one in **both** directions. Keep two maps, or record the index where each character was last seen in each string.
+
+??? tip "Approach"
+    Store the last position (+1) where each char appeared in `s` and in `t`. At every index those positions must be equal; if they differ, the patterns differ. The same trick solves Word Pattern (290).
+
+??? success "Java solution · O(n) time · O(1) space"
+    ```java title="IsomorphicStrings.java"
+    class Solution {
+        public boolean isIsomorphic(String s, String t) {
+            int[] lastS = new int[256], lastT = new int[256];
+            for (int i = 0; i < s.length(); i++) {
+                char a = s.charAt(i), b = t.charAt(i);
+                if (lastS[a] != lastT[b]) return false;
+                lastS[a] = lastT[b] = i + 1;
+            }
+            return true;
+        }
+    }
+    ```
+
+---
+
+### 15. Rotate Array
+
+<div class="sheet-meta" markdown>
+<label><input type="checkbox" class="sheet-done" data-id="ah:rotate-array" disabled> Done</label>
+[LeetCode 189 ↗](https://leetcode.com/problems/rotate-array/) <span class="tag">🟡 Medium</span> <span class="tag">triple reverse</span>
+</div>
+
+**Problem.** Rotate the array to the right by `k` steps, in place.
+
+**Example.** `[1,2,3,4,5,6,7], k = 3` → `[5,6,7,1,2,3,4]`
+
+??? question "Hint 1"
+    `k` can be bigger than `n`. What's the effective rotation?
+
+??? question "Hint 2"
+    Reverse the whole array, then reverse the first `k` and the last `n − k` separately.
+
+??? tip "Approach"
+    `k %= n`. Reversing everything puts the last `k` elements at the front, but backwards; the two partial reversals fix each part's order. O(1) extra space, which is what the interviewer wants after you mention the O(n)-space copy.
+
+??? success "Java solution · O(n) time · O(1) space"
+    ```java title="RotateArray.java"
+    class Solution {
+        public void rotate(int[] nums, int k) {
+            int n = nums.length;
+            k %= n;
+            reverse(nums, 0, n - 1);
+            reverse(nums, 0, k - 1);
+            reverse(nums, k, n - 1);
+        }
+        private void reverse(int[] a, int i, int j) {
+            while (i < j) { int t = a[i]; a[i++] = a[j]; a[j--] = t; }
+        }
+    }
+    ```
+
+---
+
+### 16. Find All Duplicates in an Array
+
+<div class="sheet-meta" markdown>
+<label><input type="checkbox" class="sheet-done" data-id="ah:find-all-duplicates" disabled> Done</label>
+[LeetCode 442 ↗](https://leetcode.com/problems/find-all-duplicates-in-an-array/) <span class="tag">🟡 Medium</span> <span class="tag">index as hash (sign marking)</span>
+</div>
+
+**Problem.** Values are in `[1, n]` and each appears once or twice. Return the ones that appear twice, using O(1) extra space.
+
+**Example.** `[4,3,2,7,8,2,3,1]` → `[2,3]`
+
+??? question "Hint 1"
+    Values are in `[1, n]`, so every value names a valid index. Can the array itself be your hash set?
+
+??? question "Hint 2"
+    For value `v`, flip `nums[v-1]` to negative. If it's already negative, you've seen `v` before.
+
+??? tip "Approach"
+    Use `Math.abs(nums[i])` because the value may already have been negated. This "index as hash" trick also solves First Missing Positive, Find All Numbers Disappeared, and Set Mismatch.
+
+??? success "Java solution · O(n) time · O(1) extra space"
+    ```java title="FindAllDuplicates.java"
+    class Solution {
+        public List<Integer> findDuplicates(int[] nums) {
+            List<Integer> out = new ArrayList<>();
+            for (int i = 0; i < nums.length; i++) {
+                int idx = Math.abs(nums[i]) - 1;
+                if (nums[idx] < 0) out.add(idx + 1);
+                else nums[idx] = -nums[idx];
+            }
+            return out;
+        }
+    }
+    ```
+
+---
+
+### 17. Majority Element II
+
+<div class="sheet-meta" markdown>
+<label><input type="checkbox" class="sheet-done" data-id="ah:majority-element-ii" disabled> Done</label>
+[LeetCode 229 ↗](https://leetcode.com/problems/majority-element-ii/) <span class="tag">🟡 Medium</span> <span class="tag">Boyer–Moore with 2 candidates</span>
+</div>
+
+**Problem.** Return every element that appears more than `⌊n/3⌋` times, in O(1) space.
+
+**Example.** `[3,2,3]` → `[3]` · `[1,2]` → `[1,2]`
+
+??? question "Hint 1"
+    At most how many elements can appear more than `n/3` times?
+
+??? question "Hint 2"
+    Two. Extend the Boyer–Moore voting idea from [Majority Element](#10-majority-element) to two candidates, then **verify** with a second pass.
+
+??? tip "Approach"
+    Keep two candidates and their counts. A matching value increments its counter. Otherwise fill an empty slot; otherwise decrement both counters (cancel three different values at once). The survivors are only *candidates*, so count them again. In general, for `> n/k` you need `k − 1` candidates.
+
+??? success "Java solution · O(n) time · O(1) space"
+    ```java title="MajorityElementII.java"
+    class Solution {
+        public List<Integer> majorityElement(int[] nums) {
+            int c1 = 0, c2 = 1, n1 = 0, n2 = 0;              // c1 != c2 initially
+            for (int x : nums) {
+                if (x == c1) n1++;
+                else if (x == c2) n2++;
+                else if (n1 == 0) { c1 = x; n1 = 1; }
+                else if (n2 == 0) { c2 = x; n2 = 1; }
+                else { n1--; n2--; }
+            }
+            n1 = n2 = 0;
+            for (int x : nums) { if (x == c1) n1++; else if (x == c2) n2++; }
+            List<Integer> out = new ArrayList<>();
+            if (n1 > nums.length / 3) out.add(c1);
+            if (n2 > nums.length / 3) out.add(c2);
+            return out;
+        }
+    }
+    ```
+
+---
+
+### 18. Custom Sort String
+
+<div class="sheet-meta" markdown>
+<label><input type="checkbox" class="sheet-done" data-id="ah:custom-sort-string" disabled> Done</label>
+[LeetCode 791 ↗](https://leetcode.com/problems/custom-sort-string/) <span class="tag">🟡 Medium</span> <span class="tag">counting sort</span> <span class="tag">Meta favorite</span>
+</div>
+
+**Problem.** `order` lists distinct characters in a custom order. Rearrange `s` so its characters follow that order. Characters not in `order` can go anywhere.
+
+**Example.** `order = "cba", s = "abcd"` → `"cbad"` (any placement of `d` is fine)
+
+??? question "Hint 1"
+    You could sort with a custom comparator in O(n log n). Can you avoid sorting?
+
+??? question "Hint 2"
+    Count each character of `s`. Then walk `order` and emit each character `count` times.
+
+??? tip "Approach"
+    Counting sort over 26 letters: first output the characters in `order`'s sequence, then everything left over. O(n), and a good follow-up answer to "can you beat O(n log n)?".
+
+??? success "Java solution · O(n + m) time · O(1) space"
+    ```java title="CustomSortString.java"
+    class Solution {
+        public String customSortString(String order, String s) {
+            int[] count = new int[26];
+            for (char c : s.toCharArray()) count[c - 'a']++;
+            StringBuilder sb = new StringBuilder();
+            for (char c : order.toCharArray())
+                while (count[c - 'a']-- > 0) sb.append(c);
+            for (int i = 0; i < 26; i++)
+                while (count[i]-- > 0) sb.append((char) ('a' + i));
+            return sb.toString();
+        }
+    }
+    ```
+
+---
+
+### 19. Dot Product of Two Sparse Vectors
+
+<div class="sheet-meta" markdown>
+<label><input type="checkbox" class="sheet-done" data-id="ah:sparse-vector-dot" disabled> Done</label>
+[LeetCode 1570 ↗](https://leetcode.com/problems/dot-product-of-two-sparse-vectors/) <span class="tag">🟡 Medium</span> <span class="tag">store non-zeros only</span> <span class="tag">Meta favorite</span>
+</div>
+
+**Problem.** Design `SparseVector(nums)` and `dotProduct(vec)` for vectors that are mostly zeros.
+
+**Example.** `[1,0,0,2,3] · [0,3,0,4,0]` → `8`
+
+??? question "Hint 1"
+    Storing all the zeros wastes memory and time. What do you actually need to store?
+
+??? question "Hint 2"
+    The `(index, value)` pairs of the non-zeros, sorted by index. Then the dot product is a merge with two pointers.
+
+??? tip "Approach"
+    Store the non-zero pairs as two parallel arrays. The dot product walks both lists and multiplies when the indices match. **Follow-up Meta asks:** what if one vector is dense and the other is very sparse? Then iterate the sparse one and binary-search the other: O(k log m).
+
+??? success "Java solution · O(k₁ + k₂) per product"
+    ```java title="SparseVector.java"
+    class SparseVector {
+        final int[] idx, val;
+
+        SparseVector(int[] nums) {
+            int k = 0;
+            for (int x : nums) if (x != 0) k++;
+            idx = new int[k]; val = new int[k];
+            for (int i = 0, j = 0; i < nums.length; i++)
+                if (nums[i] != 0) { idx[j] = i; val[j++] = nums[i]; }
+        }
+
+        public int dotProduct(SparseVector vec) {
+            int i = 0, j = 0, sum = 0;
+            while (i < idx.length && j < vec.idx.length) {
+                if (idx[i] == vec.idx[j]) sum += val[i++] * vec.val[j++];
+                else if (idx[i] < vec.idx[j]) i++;
+                else j++;
+            }
+            return sum;
+        }
+    }
+    ```
+
+---
+
+### 20. Brick Wall
+
+<div class="sheet-meta" markdown>
+<label><input type="checkbox" class="sheet-done" data-id="ah:brick-wall" disabled> Done</label>
+[LeetCode 554 ↗](https://leetcode.com/problems/brick-wall/) <span class="tag">🟡 Medium</span> <span class="tag">count edge positions</span>
+</div>
+
+**Problem.** A wall has rows of bricks of different widths; every row has the same total width. Draw one vertical line top to bottom that crosses the **fewest** bricks (passing along an edge doesn't count as crossing). Return that number.
+
+**Example.** `[[1,2,2,1],[3,1,2],[1,3,2],[2,4],[3,1,2],[1,3,1,1]]` → `2`
+
+??? question "Hint 1"
+    Flip it: instead of minimizing bricks crossed, maximize the edges you pass through.
+
+??? question "Hint 2"
+    For each row, the prefix sums of the brick widths (excluding the last) are its edge positions. Count how often each position occurs.
+
+??? tip "Approach"
+    `answer = rows − (most common edge position count)`. Skip the final prefix (the wall's right side), which every row shares.
+
+??? success "Java solution · O(total bricks) time"
+    ```java title="BrickWall.java"
+    class Solution {
+        public int leastBricks(List<List<Integer>> wall) {
+            Map<Integer, Integer> edges = new HashMap<>();
+            int best = 0;
+            for (List<Integer> row : wall) {
+                int pos = 0;
+                for (int i = 0; i < row.size() - 1; i++) {
+                    pos += row.get(i);
+                    best = Math.max(best, edges.merge(pos, 1, Integer::sum));
+                }
+            }
+            return wall.size() - best;
+        }
+    }
+    ```
+
 ---
 
 **Next:** [2 · Two Pointers](02-two-pointers.md)

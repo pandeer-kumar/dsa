@@ -341,6 +341,250 @@ Theory and templates: [Advanced Graphs pattern](../patterns/graphs-advanced.md) 
     }
     ```
 
+
+---
+
+## Round 2: more practice
+
+The problems above are the core. These widen your coverage: more variants of the same patterns, and more company favorites. Do them after the core set, or when a company you're targeting asks them often (see the [Company Question Bank](company-bank.md)).
+
+### 8. Path With Minimum Effort
+
+<div class="sheet-meta" markdown>
+<label><input type="checkbox" class="sheet-done" data-id="ag:path-minimum-effort" disabled> Done</label>
+[LeetCode 1631 ↗](https://leetcode.com/problems/path-with-minimum-effort/) <span class="tag">🟡 Medium</span> <span class="tag">Dijkstra with max instead of sum</span>
+</div>
+
+**Problem.** Move from the top-left to the bottom-right of a height grid. A path's effort is the **largest** absolute height difference between consecutive cells. Minimize the effort.
+
+**Example.** `[[1,2,2],[3,8,2],[5,3,5]]` → `2`
+
+??? question "Hint 1"
+    A path's cost is the *max* edge, not the sum. Does Dijkstra still work?
+
+??? question "Hint 2"
+    Yes. Relax with `newCost = max(cost[u], |h[u] − h[v]|)`. The cost never decreases along a path, which is all Dijkstra needs.
+
+??? tip "Approach"
+    A min-heap of `(effort, r, c)`, returning when you pop the target. Alternatives: binary-search the effort and check with BFS, or union-find edges in increasing weight order until the corners connect. Same family as [Swim in Rising Water](#2-swim-in-rising-water).
+
+??? success "Java solution · O(mn log(mn)) time"
+    ```java title="PathMinimumEffort.java"
+    class Solution {
+        public int minimumEffortPath(int[][] h) {
+            int m = h.length, n = h[0].length;
+            int[][] best = new int[m][n];
+            for (int[] row : best) Arrays.fill(row, Integer.MAX_VALUE);
+            best[0][0] = 0;
+            PriorityQueue<int[]> pq = new PriorityQueue<>(Comparator.comparingInt(a -> a[0]));
+            pq.add(new int[]{0, 0, 0});
+            int[][] dirs = {{1, 0}, {-1, 0}, {0, 1}, {0, -1}};
+            while (!pq.isEmpty()) {
+                int[] cur = pq.poll();
+                int e = cur[0], r = cur[1], c = cur[2];
+                if (r == m - 1 && c == n - 1) return e;
+                if (e > best[r][c]) continue;
+                for (int[] d : dirs) {
+                    int nr = r + d[0], nc = c + d[1];
+                    if (nr < 0 || nc < 0 || nr >= m || nc >= n) continue;
+                    int ne = Math.max(e, Math.abs(h[nr][nc] - h[r][c]));
+                    if (ne < best[nr][nc]) { best[nr][nc] = ne; pq.add(new int[]{ne, nr, nc}); }
+                }
+            }
+            return 0;
+        }
+    }
+    ```
+
+---
+
+### 9. Find the City With the Smallest Number of Neighbors at a Threshold Distance
+
+<div class="sheet-meta" markdown>
+<label><input type="checkbox" class="sheet-done" data-id="ag:city-fewest-neighbors" disabled> Done</label>
+[LeetCode 1334 ↗](https://leetcode.com/problems/find-the-city-with-the-smallest-number-of-neighbors-at-a-threshold-distance/) <span class="tag">🟡 Medium</span> <span class="tag">Floyd–Warshall</span>
+</div>
+
+**Problem.** A weighted undirected graph of `n ≤ 100` cities. For each city, count the cities reachable within `distanceThreshold`. Return the city with the fewest; ties go to the **largest** index.
+
+**Example.** `n = 4, edges = [[0,1,3],[1,2,1],[1,3,4],[2,3,1]], threshold = 4` → `3`
+
+??? question "Hint 1"
+    You need shortest distances between **all** pairs, and `n` is small.
+
+??? question "Hint 2"
+    Floyd–Warshall: for each intermediate `k`, relax `d[i][j]` through `k`. O(n³) = 10⁶.
+
+??? tip "Approach"
+    Initialize `d[i][i] = 0`, edges both ways, everything else "infinite" (use a big value that won't overflow when added). Three nested loops with `k` **outermost**, which is the detail people get wrong. Then count per city. When the graph is large and sparse, run Dijkstra from every node instead.
+
+??? success "Java solution · O(n³) time"
+    ```java title="CityFewestNeighbors.java"
+    class Solution {
+        public int findTheCity(int n, int[][] edges, int distanceThreshold) {
+            int INF = 1_000_000_000;
+            int[][] d = new int[n][n];
+            for (int i = 0; i < n; i++) { Arrays.fill(d[i], INF); d[i][i] = 0; }
+            for (int[] e : edges) { d[e[0]][e[1]] = Math.min(d[e[0]][e[1]], e[2]); d[e[1]][e[0]] = d[e[0]][e[1]]; }
+            for (int k = 0; k < n; k++)
+                for (int i = 0; i < n; i++)
+                    for (int j = 0; j < n; j++)
+                        if (d[i][k] + d[k][j] < d[i][j]) d[i][j] = d[i][k] + d[k][j];
+            int best = -1, bestCount = Integer.MAX_VALUE;
+            for (int i = 0; i < n; i++) {
+                int count = 0;
+                for (int j = 0; j < n; j++) if (i != j && d[i][j] <= distanceThreshold) count++;
+                if (count <= bestCount) { bestCount = count; best = i; }
+            }
+            return best;
+        }
+    }
+    ```
+
+---
+
+### 10. Bus Routes
+
+<div class="sheet-meta" markdown>
+<label><input type="checkbox" class="sheet-done" data-id="ag:bus-routes" disabled> Done</label>
+[LeetCode 815 ↗](https://leetcode.com/problems/bus-routes/) <span class="tag">🔴 Hard</span> <span class="tag">BFS over routes, not stops</span>
+</div>
+
+**Problem.** `routes[i]` is the loop of stops bus `i` visits. Return the minimum number of **buses** to get from `source` to `target`, or `-1`.
+
+**Example.** `routes = [[1,2,7],[3,6,7]], source = 1, target = 6` → `2`
+
+??? question "Hint 1"
+    The cost is per bus, not per stop. What should a BFS node be?
+
+??? question "Hint 2"
+    A **route**. Map `stop → routes`. BFS level = number of buses taken. When you board a route, mark all its stops as reached at once.
+
+??? tip "Approach"
+    Start with every route through `source` (level 1). Expand a route by visiting its stops, and from each stop the other routes not yet taken. Mark routes visited, and clear `stopToRoutes[stop]` after using it, so each stop is expanded once. Check `source == target` first (answer 0).
+
+??? success "Java solution · O(sum of route lengths) time"
+    ```java title="BusRoutes.java"
+    class Solution {
+        public int numBusesToDestination(int[][] routes, int source, int target) {
+            if (source == target) return 0;
+            Map<Integer, List<Integer>> stopToRoutes = new HashMap<>();
+            for (int i = 0; i < routes.length; i++)
+                for (int s : routes[i]) stopToRoutes.computeIfAbsent(s, k -> new ArrayList<>()).add(i);
+            boolean[] taken = new boolean[routes.length];
+            Deque<Integer> q = new ArrayDeque<>();
+            for (int r : stopToRoutes.getOrDefault(source, List.of())) { taken[r] = true; q.add(r); }
+            for (int buses = 1; !q.isEmpty(); buses++) {
+                for (int i = q.size(); i > 0; i--) {
+                    int r = q.poll();
+                    for (int stop : routes[r]) {
+                        if (stop == target) return buses;
+                        for (int next : stopToRoutes.getOrDefault(stop, List.of()))
+                            if (!taken[next]) { taken[next] = true; q.add(next); }
+                        stopToRoutes.remove(stop);               // expand each stop once
+                    }
+                }
+            }
+            return -1;
+        }
+    }
+    ```
+
+---
+
+### 11. Reconstruct Itinerary
+
+<div class="sheet-meta" markdown>
+<label><input type="checkbox" class="sheet-done" data-id="ag:reconstruct-itinerary" disabled> Done</label>
+[LeetCode 332 ↗](https://leetcode.com/problems/reconstruct-itinerary/) <span class="tag">🔴 Hard</span> <span class="tag">Eulerian path (Hierholzer)</span>
+</div>
+
+**Problem.** Use **every** ticket `[from, to]` exactly once, starting from `"JFK"`. If several itineraries work, return the lexicographically smallest.
+
+**Example.** `[["MUC","LHR"],["JFK","MUC"],["SFO","SJC"],["LHR","SFO"]]` → `["JFK","MUC","LHR","SFO","SJC"]`
+
+??? question "Hint 1"
+    "Use every edge exactly once" is an **Eulerian path**. Greedy "always take the smallest destination" can get stuck in a dead end.
+
+??? question "Hint 2"
+    Hierholzer's algorithm: DFS, always taking the smallest remaining destination, and add an airport to the answer only once it has **no edges left** (post-order). Reverse at the end.
+
+??? tip "Approach"
+    Each airport's destinations go in a min-heap. The post-order append handles dead ends: a dead-end airport is appended first, so it ends up last in the reversed route, which is exactly where a dead end must be. O(E log E).
+
+??? success "Java solution · O(E log E) time"
+    ```java title="ReconstructItinerary.java"
+    class Solution {
+        public List<String> findItinerary(List<List<String>> tickets) {
+            Map<String, PriorityQueue<String>> g = new HashMap<>();
+            for (List<String> t : tickets) g.computeIfAbsent(t.get(0), k -> new PriorityQueue<>()).add(t.get(1));
+            LinkedList<String> route = new LinkedList<>();
+            Deque<String> stack = new ArrayDeque<>(List.of("JFK"));
+            while (!stack.isEmpty()) {                      // iterative Hierholzer
+                PriorityQueue<String> next = g.get(stack.peek());
+                if (next != null && !next.isEmpty()) stack.push(next.poll());
+                else route.addFirst(stack.pop());
+            }
+            return route;
+        }
+    }
+    ```
+
+---
+
+### 12. Critical Connections in a Network
+
+<div class="sheet-meta" markdown>
+<label><input type="checkbox" class="sheet-done" data-id="ag:critical-connections" disabled> Done</label>
+[LeetCode 1192 ↗](https://leetcode.com/problems/critical-connections-in-a-network/) <span class="tag">🔴 Hard</span> <span class="tag">bridges (Tarjan low-link)</span>
+</div>
+
+**Problem.** Return every edge whose removal disconnects the network (the **bridges**).
+
+**Example.** `n = 4, [[0,1],[1,2],[2,0],[1,3]]` → `[[1,3]]`
+
+??? question "Hint 1"
+    An edge on a cycle can't be a bridge. How do you detect "this subtree has a way back up"?
+
+??? question "Hint 2"
+    DFS with discovery times `tin[u]` and `low[u]` = the earliest `tin` reachable from `u`'s subtree using one back edge. Tree edge `u→v` is a bridge if `low[v] > tin[u]`.
+
+??? tip "Approach"
+    Tarjan's bridge algorithm. Skip the edge back to the parent (by parent node here, since there are no parallel edges). The same `low` values also find articulation points (`low[v] ≥ tin[u]`). It's asked at Amazon in "single point of failure" framing. For very deep graphs an iterative DFS avoids stack overflow; mention it.
+
+??? success "Java solution · O(V + E) time"
+    ```java title="CriticalConnections.java"
+    class Solution {
+        private List<Integer>[] g;
+        private int[] tin, low;
+        private int timer = 0;
+        private final List<List<Integer>> bridges = new ArrayList<>();
+
+        @SuppressWarnings("unchecked")
+        public List<List<Integer>> criticalConnections(int n, List<List<Integer>> connections) {
+            g = new List[n];
+            for (int i = 0; i < n; i++) g[i] = new ArrayList<>();
+            for (List<Integer> e : connections) { g[e.get(0)].add(e.get(1)); g[e.get(1)].add(e.get(0)); }
+            tin = new int[n]; low = new int[n];
+            Arrays.fill(tin, -1);
+            for (int i = 0; i < n; i++) if (tin[i] == -1) dfs(i, -1);
+            return bridges;
+        }
+        private void dfs(int u, int parent) {
+            tin[u] = low[u] = timer++;
+            for (int v : g[u]) {
+                if (v == parent) continue;
+                if (tin[v] != -1) low[u] = Math.min(low[u], tin[v]);        // back edge
+                else {
+                    dfs(v, u);
+                    low[u] = Math.min(low[u], low[v]);
+                    if (low[v] > tin[u]) bridges.add(List.of(u, v));
+                }
+            }
+        }
+    }
+    ```
+
 ---
 
 **Next:** [14 · Dynamic Programming 1D](14-dp-1d.md)

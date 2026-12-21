@@ -423,6 +423,348 @@ Theory and templates: [Stack pattern](../patterns/stack.md)
     }
     ```
 
+
+---
+
+## Round 2: more practice
+
+The problems above are the core. These widen your coverage: more variants of the same patterns, and more company favorites. Do them after the core set, or when a company you're targeting asks them often (see the [Company Question Bank](company-bank.md)).
+
+### 11. Next Greater Element I
+
+<div class="sheet-meta" markdown>
+<label><input type="checkbox" class="sheet-done" data-id="st:next-greater-i" disabled> Done</label>
+[LeetCode 496 ↗](https://leetcode.com/problems/next-greater-element-i/) <span class="tag">🟢 Easy</span> <span class="tag">monotonic stack + map</span>
+</div>
+
+**Problem.** `nums1` is a subset of `nums2` (distinct values). For each `x` in `nums1`, find the first greater element to the right of `x` **in `nums2`**, or `-1`.
+
+**Example.** `nums1 = [4,1,2], nums2 = [1,3,4,2]` → `[-1,3,-1]`
+
+??? question "Hint 1"
+    Solve "next greater" for every element of `nums2` once, then just look up the answers.
+
+??? question "Hint 2"
+    Keep a decreasing stack. When a bigger value arrives, it's the answer for everything it pops.
+
+??? tip "Approach"
+    This is the base template for every monotonic-stack problem. Each element waits on the stack until something bigger shows up. Store the answers in a map `value → next greater`.
+
+??? success "Java solution · O(n + m) time"
+    ```java title="NextGreaterElementI.java"
+    class Solution {
+        public int[] nextGreaterElement(int[] nums1, int[] nums2) {
+            Map<Integer, Integer> next = new HashMap<>();
+            Deque<Integer> stack = new ArrayDeque<>();
+            for (int x : nums2) {
+                while (!stack.isEmpty() && stack.peek() < x) next.put(stack.pop(), x);
+                stack.push(x);
+            }
+            int[] out = new int[nums1.length];
+            for (int i = 0; i < nums1.length; i++) out[i] = next.getOrDefault(nums1[i], -1);
+            return out;
+        }
+    }
+    ```
+
+---
+
+### 12. Next Greater Element II
+
+<div class="sheet-meta" markdown>
+<label><input type="checkbox" class="sheet-done" data-id="st:next-greater-ii" disabled> Done</label>
+[LeetCode 503 ↗](https://leetcode.com/problems/next-greater-element-ii/) <span class="tag">🟡 Medium</span> <span class="tag">circular: loop twice</span>
+</div>
+
+**Problem.** Same, but the array is **circular** (after the last element comes the first). Duplicates are allowed.
+
+**Example.** `[1,2,1]` → `[2,-1,2]`
+
+??? question "Hint 1"
+    How do you simulate wrap-around without copying the array?
+
+??? question "Hint 2"
+    Loop `i` from 0 to `2n − 1` and use `i % n`. Only push indices during the first pass.
+
+??? tip "Approach"
+    The stack holds **indices** (values can repeat). The second pass gives the elements left on the stack their chance to see the earlier part of the array. Anything still on the stack afterwards keeps `-1`.
+
+??? success "Java solution · O(n) time"
+    ```java title="NextGreaterElementII.java"
+    class Solution {
+        public int[] nextGreaterElements(int[] nums) {
+            int n = nums.length;
+            int[] out = new int[n];
+            Arrays.fill(out, -1);
+            Deque<Integer> stack = new ArrayDeque<>();
+            for (int i = 0; i < 2 * n; i++) {
+                int x = nums[i % n];
+                while (!stack.isEmpty() && nums[stack.peek()] < x) out[stack.pop()] = x;
+                if (i < n) stack.push(i);
+            }
+            return out;
+        }
+    }
+    ```
+
+---
+
+### 13. Online Stock Span
+
+<div class="sheet-meta" markdown>
+<label><input type="checkbox" class="sheet-done" data-id="st:online-stock-span" disabled> Done</label>
+[LeetCode 901 ↗](https://leetcode.com/problems/online-stock-span/) <span class="tag">🟡 Medium</span> <span class="tag">stack of (price, span)</span>
+</div>
+
+**Problem.** `next(price)` returns how many consecutive days, ending today, had a price `≤` today's price.
+
+**Example.** `100, 80, 60, 70, 60, 75, 85` → `1, 1, 1, 2, 1, 4, 6`
+
+??? question "Hint 1"
+    Once today's price is higher than an earlier day's, that earlier day can never stop a future span. Why?
+
+??? question "Hint 2"
+    Keep a decreasing stack of `(price, span)`. Pop the smaller-or-equal prices and add up their spans.
+
+??? tip "Approach"
+    Merging the popped spans into today's entry means each day is pushed and popped once: amortized O(1) per call. This is the "previous greater element" template in streaming form.
+
+??? success "Java solution · amortized O(1) per call"
+    ```java title="StockSpanner.java"
+    class StockSpanner {
+        private final Deque<int[]> stack = new ArrayDeque<>();   // {price, span}
+
+        public int next(int price) {
+            int span = 1;
+            while (!stack.isEmpty() && stack.peek()[0] <= price) span += stack.pop()[1];
+            stack.push(new int[]{price, span});
+            return span;
+        }
+    }
+    ```
+
+---
+
+### 14. Remove K Digits
+
+<div class="sheet-meta" markdown>
+<label><input type="checkbox" class="sheet-done" data-id="st:remove-k-digits" disabled> Done</label>
+[LeetCode 402 ↗](https://leetcode.com/problems/remove-k-digits/) <span class="tag">🟡 Medium</span> <span class="tag">greedy monotonic stack</span>
+</div>
+
+**Problem.** Remove `k` digits from the number string to make the smallest possible number. No leading zeros in the result (return `"0"` if it's empty).
+
+**Example.** `"1432219", k = 3` → `"1219"` · `"10200", k = 1` → `"200"`
+
+??? question "Hint 1"
+    Which digit should go first? Look at the leftmost place where a digit is bigger than the one after it.
+
+??? question "Hint 2"
+    Keep an **increasing** stack. While the top is bigger than the incoming digit and `k > 0`, pop it (that's a removal).
+
+??? tip "Approach"
+    Higher places matter more, so removing a "peak" as far left as possible is the greedy optimum. Then: if `k` is still left over, cut from the end (the stack is increasing). Strip leading zeros. Return `"0"` if nothing's left.
+
+??? success "Java solution · O(n) time"
+    ```java title="RemoveKDigits.java"
+    class Solution {
+        public String removeKdigits(String num, int k) {
+            StringBuilder st = new StringBuilder();
+            for (char c : num.toCharArray()) {
+                while (k > 0 && st.length() > 0 && st.charAt(st.length() - 1) > c) {
+                    st.deleteCharAt(st.length() - 1);
+                    k--;
+                }
+                st.append(c);
+            }
+            st.setLength(st.length() - k);
+            int i = 0;
+            while (i < st.length() - 1 && st.charAt(i) == '0') i++;
+            String out = st.substring(i);
+            return out.isEmpty() ? "0" : out;
+        }
+    }
+    ```
+
+---
+
+### 15. Simplify Path
+
+<div class="sheet-meta" markdown>
+<label><input type="checkbox" class="sheet-done" data-id="st:simplify-path" disabled> Done</label>
+[LeetCode 71 ↗](https://leetcode.com/problems/simplify-path/) <span class="tag">🟡 Medium</span> <span class="tag">stack of directory names</span>
+</div>
+
+**Problem.** Simplify a Unix absolute path: resolve `.` and `..`, collapse multiple slashes, and drop any trailing slash.
+
+**Example.** `"/a/./b/../../c/"` → `"/c"` · `"/../"` → `"/"` · `"/.../a"` → `"/.../a"`
+
+??? question "Hint 1"
+    Split on `/`. Which parts do you ignore, and which one undoes the previous part?
+
+??? question "Hint 2"
+    Ignore `""` and `"."`. `".."` pops (if possible). Everything else, including `"..."`, is a name to push.
+
+??? tip "Approach"
+    A deque used as a stack, then join with `/`. Edge cases interviewers check: `..` at the root stays at the root, and `...` is a valid name.
+
+??? success "Java solution · O(n) time"
+    ```java title="SimplifyPath.java"
+    class Solution {
+        public String simplifyPath(String path) {
+            Deque<String> stack = new ArrayDeque<>();
+            for (String part : path.split("/")) {
+                if (part.isEmpty() || part.equals(".")) continue;
+                if (part.equals("..")) { if (!stack.isEmpty()) stack.pollLast(); }
+                else stack.addLast(part);
+            }
+            return "/" + String.join("/", stack);
+        }
+    }
+    ```
+
+---
+
+### 16. Exclusive Time of Functions
+
+<div class="sheet-meta" markdown>
+<label><input type="checkbox" class="sheet-done" data-id="st:exclusive-time" disabled> Done</label>
+[LeetCode 636 ↗](https://leetcode.com/problems/exclusive-time-of-functions/) <span class="tag">🟡 Medium</span> <span class="tag">call stack simulation</span> <span class="tag">Meta favorite</span>
+</div>
+
+**Problem.** A single-threaded CPU runs `n` functions. Logs look like `"id:start:ts"` or `"id:end:ts"`; an end timestamp is **inclusive** (it covers the whole unit). Return each function's exclusive time (excluding time spent in calls it made).
+
+**Example.** `n = 2, ["0:start:0","1:start:2","1:end:5","0:end:6"]` → `[3,4]`
+
+??? question "Hint 1"
+    The running function is always on top of a stack. When a new one starts, the one below it pauses.
+
+??? question "Hint 2"
+    Keep `prev` = the start of the current time slice. On `start`, credit `ts − prev` to the top, then push. On `end`, credit `ts − prev + 1` to the top, pop, and set `prev = ts + 1`.
+
+??? tip "Approach"
+    The `+1` on end is the whole trick: an end at `ts` uses the unit `ts`, so the next slice starts at `ts + 1`. It's a common Meta question because the off-by-one catches people, so walk through the example out loud.
+
+??? success "Java solution · O(logs) time"
+    ```java title="ExclusiveTime.java"
+    class Solution {
+        public int[] exclusiveTime(int n, List<String> logs) {
+            int[] res = new int[n];
+            Deque<Integer> stack = new ArrayDeque<>();
+            int prev = 0;
+            for (String log : logs) {
+                String[] p = log.split(":");
+                int id = Integer.parseInt(p[0]), ts = Integer.parseInt(p[2]);
+                if (p[1].equals("start")) {
+                    if (!stack.isEmpty()) res[stack.peek()] += ts - prev;
+                    stack.push(id);
+                    prev = ts;
+                } else {
+                    res[stack.pop()] += ts - prev + 1;
+                    prev = ts + 1;
+                }
+            }
+            return res;
+        }
+    }
+    ```
+
+---
+
+### 17. Sum of Subarray Minimums
+
+<div class="sheet-meta" markdown>
+<label><input type="checkbox" class="sheet-done" data-id="st:sum-subarray-minimums" disabled> Done</label>
+[LeetCode 907 ↗](https://leetcode.com/problems/sum-of-subarray-minimums/) <span class="tag">🟡 Medium</span> <span class="tag">contribution technique</span>
+</div>
+
+**Problem.** Return the sum of `min(subarray)` over every subarray, modulo 10⁹+7.
+
+**Example.** `[3,1,2,4]` → `17`
+
+??? question "Hint 1"
+    Flip the question: for each element, in how many subarrays is it the minimum?
+
+??? question "Hint 2"
+    `left[i]` = how far it extends left before hitting a **smaller** element, and `right[i]` = the same to the right. It's the minimum of `left[i] × right[i]` subarrays.
+
+??? tip "Approach"
+    The **contribution technique**: answer = Σ `a[i] · left[i] · right[i]`. Get `left` and `right` with monotonic stacks. With duplicates, use `<` on one side and `≤` on the other so each subarray is counted exactly once. The same idea solves "sum of subarray ranges" and "largest rectangle".
+
+??? success "Java solution · O(n) time"
+    ```java title="SumSubarrayMinimums.java"
+    class Solution {
+        public int sumSubarrayMins(int[] arr) {
+            int n = arr.length;
+            long mod = 1_000_000_007L, total = 0;
+            int[] left = new int[n], right = new int[n];
+            Deque<Integer> st = new ArrayDeque<>();
+            for (int i = 0; i < n; i++) {                     // previous strictly smaller
+                while (!st.isEmpty() && arr[st.peek()] >= arr[i]) st.pop();
+                left[i] = st.isEmpty() ? i + 1 : i - st.peek();
+                st.push(i);
+            }
+            st.clear();
+            for (int i = n - 1; i >= 0; i--) {                // next smaller-or-equal
+                while (!st.isEmpty() && arr[st.peek()] > arr[i]) st.pop();
+                right[i] = st.isEmpty() ? n - i : st.peek() - i;
+                st.push(i);
+            }
+            for (int i = 0; i < n; i++) total = (total + (long) arr[i] * left[i] % mod * right[i]) % mod;
+            return (int) total;
+        }
+    }
+    ```
+
+---
+
+### 18. Basic Calculator
+
+<div class="sheet-meta" markdown>
+<label><input type="checkbox" class="sheet-done" data-id="st:basic-calculator" disabled> Done</label>
+[LeetCode 224 ↗](https://leetcode.com/problems/basic-calculator/) <span class="tag">🔴 Hard</span> <span class="tag">stack of (result, sign)</span>
+</div>
+
+**Problem.** Evaluate an expression with `+`, `-`, parentheses, spaces and unary minus. No `eval`.
+
+**Example.** `"(1+(4+5+2)-3)+(6+8)"` → `23` · `"-(2 + 3)"` → `-5`
+
+??? question "Hint 1"
+    Without parentheses, keep a running `result` and the `sign` of the next number.
+
+??? question "Hint 2"
+    On `(`, push the current `result` and `sign`, then start fresh. On `)`, finish the inner value and combine: `result = pushedResult + pushedSign × inner`.
+
+??? tip "Approach"
+    A single pass. Parse multi-digit numbers. Unary minus works naturally: `-(` just sets `sign = -1` before the push. Compare it with [Basic Calculator II](#9-basic-calculator-ii) (`*` and `/`, no parentheses). Calculator III combines both with recursion.
+
+??? success "Java solution · O(n) time"
+    ```java title="BasicCalculator.java"
+    class Solution {
+        public int calculate(String s) {
+            Deque<Integer> stack = new ArrayDeque<>();
+            int result = 0, sign = 1, num = 0;
+            for (char c : s.toCharArray()) {
+                if (Character.isDigit(c)) num = num * 10 + (c - '0');
+                else if (c == '+' || c == '-') {
+                    result += sign * num;
+                    num = 0;
+                    sign = c == '+' ? 1 : -1;
+                } else if (c == '(') {
+                    stack.push(result);
+                    stack.push(sign);
+                    result = 0; sign = 1;
+                } else if (c == ')') {
+                    result += sign * num;
+                    num = 0;
+                    result = stack.pop() * result + stack.pop();
+                }
+            }
+            return result + sign * num;
+        }
+    }
+    ```
+
 ---
 
 **Next:** [6 · Binary Search](06-binary-search.md)
