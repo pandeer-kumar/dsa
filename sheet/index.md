@@ -1,11 +1,13 @@
 # The DSA Sheet
 
-**170 problems, every one with a plain-English problem summary, two progressive hints, the key insight, a tested Java solution, and its complexity.** It covers the core interview list plus the problems that keep showing up in 2025–2026 interview reports (multi-source BFS, Meta's favorites, design and progressive "build a system" problems).
+**298 problems across 20 topics, every one with a plain-English problem summary, an example, two progressive hints, the key insight, a tested Java solution, and its complexity.** Each topic has a **core set** (the must-dos, 170 in total) followed by a **Round 2** set (128 more) for depth: more variants, more hards, and the problems companies keep asking in 2025–2026 reports.
+
+Targeting a company? The [Company Question Bank](company-bank.md) maps each company's most-reported problems to their full solutions here.
 
 Every Java solution on these pages is compiled and run against test cases by `scripts/verify_java.py`, so the code you study is known to work.
 
 <div class="sheet-meta" markdown>
-**Your progress:** <span data-sheet-progress="*" data-total="170"></span>
+**Your progress:** <span data-sheet-progress="*" data-total="298"></span>
 <button class="md-button" onclick="sheetReset()" style="font-size:.65rem;padding:.2rem .6rem">Reset</button>
 </div>
 
@@ -35,39 +37,42 @@ The sheet is built so you **work** each problem instead of just reading the answ
 
 Do the topics in this order: each one builds on the ones above it. Inside a topic, problems go from easier to harder.
 
-| # | Topic | Problems | Mix | Progress |
+| # | Topic | Problems (core + round 2) | Mix | Progress |
 |---|---|---|---|---|
-| 1 | [Arrays & Hashing](01-arrays-hashing.md) | 11 | 🟢4 🟡6 🔴1 | <span data-sheet-progress="ah" data-total="11"></span> |
-| 2 | [Two Pointers](02-two-pointers.md) | 9 | 🟢3 🟡5 🔴1 | <span data-sheet-progress="tp" data-total="9"></span> |
-| 3 | [Sliding Window](03-sliding-window.md) | 8 | 🟢1 🟡4 🔴3 | <span data-sheet-progress="sw" data-total="8"></span> |
-| 4 | [Prefix Sums](04-prefix-sums.md) | 7 | 🟢1 🟡6 | <span data-sheet-progress="ps" data-total="7"></span> |
-| 5 | [Stack & Monotonic Stack](05-stack.md) | 10 | 🟢1 🟡8 🔴1 | <span data-sheet-progress="st" data-total="10"></span> |
-| 6 | [Binary Search](06-binary-search.md) | 9 | 🟢1 🟡6 🔴2 | <span data-sheet-progress="bs" data-total="9"></span> |
-| 7 | [Linked Lists](07-linked-list.md) | 9 | 🟢3 🟡4 🔴2 | <span data-sheet-progress="ll" data-total="9"></span> |
-| 8 | [Trees](08-trees.md) | 17 | 🟢6 🟡9 🔴2 | <span data-sheet-progress="tr" data-total="17"></span> |
-| 9 | [Heaps & Top-K](09-heaps.md) | 6 | 🟢2 🟡3 🔴1 | <span data-sheet-progress="hp" data-total="6"></span> |
-| 10 | [Intervals](10-intervals.md) | 6 | 🟢1 🟡4 🔴1 | <span data-sheet-progress="iv" data-total="6"></span> |
-| 11 | [Backtracking](11-backtracking.md) | 10 | 🟡9 🔴1 | <span data-sheet-progress="bt" data-total="10"></span> |
-| 12 | [Graphs: BFS / DFS / Topo](12-graphs.md) | 12 | 🟡11 🔴1 | <span data-sheet-progress="gr" data-total="12"></span> |
-| 13 | [Advanced Graphs](13-advanced-graphs.md) | 7 | 🟡5 🔴2 | <span data-sheet-progress="ag" data-total="7"></span> |
-| 14 | [DP 1D](14-dp-1d.md) | 12 | 🟢2 🟡10 | <span data-sheet-progress="d1" data-total="12"></span> |
-| 15 | [DP 2D](15-dp-2d.md) | 10 | 🟡7 🔴3 | <span data-sheet-progress="d2" data-total="10"></span> |
-| 16 | [Greedy](16-greedy.md) | 7 | 🟡7 | <span data-sheet-progress="gd" data-total="7"></span> |
-| 17 | [Tries](17-tries.md) | 3 | 🟡2 🔴1 | <span data-sheet-progress="tt" data-total="3"></span> |
-| 18 | [Bits, Math & Matrices](18-bits-math.md) | 10 | 🟢5 🟡5 | <span data-sheet-progress="bm" data-total="10"></span> |
-| 19 | [Design & Practical Builds](19-design.md) | 7 | 🟡5 🔴2 | <span data-sheet-progress="ds" data-total="7"></span> |
+| 1 | [Arrays & Hashing](01-arrays-hashing.md) | 20 (11 + 9) | 🟢7 🟡12 🔴1 | <span data-sheet-progress="ah" data-total="20"></span> |
+| 2 | [Two Pointers](02-two-pointers.md) | 16 (9 + 7) | 🟢7 🟡8 🔴1 | <span data-sheet-progress="tp" data-total="16"></span> |
+| 3 | [Sliding Window](03-sliding-window.md) | 13 (8 + 5) | 🟢1 🟡8 🔴4 | <span data-sheet-progress="sw" data-total="13"></span> |
+| 4 | [Prefix Sums](04-prefix-sums.md) | 12 (7 + 5) | 🟢2 🟡10 | <span data-sheet-progress="ps" data-total="12"></span> |
+| 5 | [Stack & Monotonic Stack](05-stack.md) | 18 (10 + 8) | 🟢2 🟡14 🔴2 | <span data-sheet-progress="st" data-total="18"></span> |
+| 6 | [Binary Search](06-binary-search.md) | 15 (9 + 6) | 🟢2 🟡11 🔴2 | <span data-sheet-progress="bs" data-total="15"></span> |
+| 7 | [Linked Lists](07-linked-list.md) | 15 (9 + 6) | 🟢6 🟡7 🔴2 | <span data-sheet-progress="ll" data-total="15"></span> |
+| 8 | [Trees](08-trees.md) | 27 (17 + 10) | 🟢9 🟡16 🔴2 | <span data-sheet-progress="tr" data-total="27"></span> |
+| 9 | [Heaps & Top-K](09-heaps.md) | 11 (6 + 5) | 🟢2 🟡7 🔴2 | <span data-sheet-progress="hp" data-total="11"></span> |
+| 10 | [Intervals](10-intervals.md) | 10 (6 + 4) | 🟢1 🟡7 🔴2 | <span data-sheet-progress="iv" data-total="10"></span> |
+| 11 | [Backtracking](11-backtracking.md) | 15 (10 + 5) | 🟡12 🔴3 | <span data-sheet-progress="bt" data-total="15"></span> |
+| 12 | [Graphs: BFS / DFS / Topo](12-graphs.md) | 19 (12 + 7) | 🟢1 🟡16 🔴2 | <span data-sheet-progress="gr" data-total="19"></span> |
+| 13 | [Advanced Graphs](13-advanced-graphs.md) | 12 (7 + 5) | 🟡7 🔴5 | <span data-sheet-progress="ag" data-total="12"></span> |
+| 14 | [DP 1D](14-dp-1d.md) | 18 (12 + 6) | 🟢2 🟡15 🔴1 | <span data-sheet-progress="d1" data-total="18"></span> |
+| 15 | [DP 2D](15-dp-2d.md) | 17 (10 + 7) | 🟡11 🔴6 | <span data-sheet-progress="d2" data-total="17"></span> |
+| 16 | [Greedy](16-greedy.md) | 13 (7 + 6) | 🟢1 🟡11 🔴1 | <span data-sheet-progress="gd" data-total="13"></span> |
+| 17 | [Tries](17-tries.md) | 7 (3 + 4) | 🟡5 🔴2 | <span data-sheet-progress="tt" data-total="7"></span> |
+| 18 | [Bits, Math & Matrices](18-bits-math.md) | 17 (10 + 7) | 🟢7 🟡10 | <span data-sheet-progress="bm" data-total="17"></span> |
+| 19 | [Design & Practical Builds](19-design.md) | 14 (7 + 7) | 🟢1 🟡10 🔴3 | <span data-sheet-progress="ds" data-total="14"></span> |
+| 20 | [Strings & Parsing](20-strings.md) | 9 (new topic) | 🟢2 🟡6 🔴1 | <span data-sheet-progress="sg" data-total="9"></span> |
+| | **[Company Question Bank](company-bank.md)** | 301 company → problem mappings | Top 50, Google, Meta, Amazon, Microsoft, Apple, Bloomberg, Uber/Airbnb, AI labs | ✅ per problem |
 
 ---
 
 ## Pace
 
-| Plan | Per day | Finishes in |
-|---|---|---|
-| Comeback | 2 problems | ~12 weeks (with redo days) |
-| Standard | 3 problems | ~8 weeks |
-| Sprint | 5 problems | ~5 weeks, only if you already know the basics |
+| Plan | What | Per day | Finishes in |
+|---|---|---|---|
+| Comeback | Core sets only (170) | 2 problems | ~14 weeks with redo days |
+| Standard | Core, then Round 2 for your weakest 6 topics | 3 problems | ~12 weeks |
+| Exhaustive | All 298 | 4 problems | ~12 weeks with redo days |
+| Company sprint | [Company bank](company-bank.md): the Top 50, then your target company's list | 4–5 problems | 2–3 weeks |
 
-This sheet is the **core**. Once you've ticked about 80% of it, move on to:
+Once you've ticked about 80% of the sheet, move on to:
 
 - the 🔴 Stretch problems in each [pattern page's](../patterns/index.md) ladder,
 - [Level Up (Hard)](../advanced/index.md) for Fenwick trees, string algorithms, bitmask DP and contest training,
@@ -84,3 +89,6 @@ This sheet is the **core**. Once you've ticked about 80% of it, move on to:
 | Candidates report Meta reusing a familiar set (Valid Palindrome II, Min Remove Parentheses, Basic Calculator II, Vertical Order, Random Pick with Weight, Pow(x, n)) | Tagged **Meta favorite** throughout |
 | **Progressive multi-level builds** (in-memory DB, KV store with TTL and backups) at AI labs and fintech | [Design](19-design.md) #7, then [AI coding exercises](../ai/agentic-coding.md) |
 | **AI-assisted coding rounds** (Meta; Google pilot): you must still verify, debug and explain the code | [AI-Assisted Coding Rounds](../ai/ai-assisted-coding.md) |
+| You know your target company | [Company Question Bank](company-bank.md): its most-reported problems, linked to full solutions |
+| AI labs ask **practical, multi-part builds** (iterators, spreadsheets, bank systems, crawlers) | [Reported Practical Problems](../ai/reported-builds.md) |
+| **Forward Deployed Engineer** loops (decomposition, customer cases, take-homes) | [FDE Interviews](../ai/fde.md) |

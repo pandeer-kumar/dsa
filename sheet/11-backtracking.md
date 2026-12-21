@@ -444,6 +444,253 @@ Theory and templates: [Backtracking pattern](../patterns/backtracking.md)
     }
     ```
 
+
+---
+
+## Round 2: more practice
+
+The problems above are the core. These widen your coverage: more variants of the same patterns, and more company favorites. Do them after the core set, or when a company you're targeting asks them often (see the [Company Question Bank](company-bank.md)).
+
+### 11. Combinations
+
+<div class="sheet-meta" markdown>
+<label><input type="checkbox" class="sheet-done" data-id="bt:combinations" disabled> Done</label>
+[LeetCode 77 ↗](https://leetcode.com/problems/combinations/) <span class="tag">🟡 Medium</span> <span class="tag">choose k with pruning</span>
+</div>
+
+**Problem.** Return all combinations of `k` numbers chosen from `1..n`.
+
+**Example.** `n = 4, k = 2` → `[[1,2],[1,3],[1,4],[2,3],[2,4],[3,4]]`
+
+??? question "Hint 1"
+    It's [Subsets](#1-subsets), but you only record subsets of size `k`.
+
+??? question "Hint 2"
+    Prune: if there aren't enough numbers left to reach size `k`, stop. The loop bound is `i ≤ n − (k − size) + 1`.
+
+??? tip "Approach"
+    Start from `start`, choose `i`, recurse from `i + 1`, then undo. The pruning bound turns a lot of dead branches into nothing, so mention it.
+
+??? success "Java solution · O(k · C(n, k)) time"
+    ```java title="Combinations.java"
+    class Solution {
+        public List<List<Integer>> combine(int n, int k) {
+            List<List<Integer>> out = new ArrayList<>();
+            build(1, n, k, new ArrayList<>(), out);
+            return out;
+        }
+        private void build(int start, int n, int k, List<Integer> cur, List<List<Integer>> out) {
+            if (cur.size() == k) { out.add(new ArrayList<>(cur)); return; }
+            for (int i = start; i <= n - (k - cur.size()) + 1; i++) {
+                cur.add(i);
+                build(i + 1, n, k, cur, out);
+                cur.remove(cur.size() - 1);
+            }
+        }
+    }
+    ```
+
+---
+
+### 12. Permutations II
+
+<div class="sheet-meta" markdown>
+<label><input type="checkbox" class="sheet-done" data-id="bt:permutations-ii" disabled> Done</label>
+[LeetCode 47 ↗](https://leetcode.com/problems/permutations-ii/) <span class="tag">🟡 Medium</span> <span class="tag">sort + skip duplicate branches</span>
+</div>
+
+**Problem.** Return all **unique** permutations of an array that may contain duplicates.
+
+**Example.** `[1,1,2]` → `[[1,1,2],[1,2,1],[2,1,1]]`
+
+??? question "Hint 1"
+    Generating everything and deduplicating with a set works but wastes time. Where do the duplicates come from?
+
+??? question "Hint 2"
+    From swapping equal values. Sort, then skip `nums[i]` if it equals `nums[i-1]` **and `nums[i-1]` isn't currently used**.
+
+??? tip "Approach"
+    The rule "use equal values only in left-to-right order" makes each multiset ordering appear once. `!used[i-1]` means the previous copy was already tried in this position and released, so this branch would repeat it.
+
+??? success "Java solution · O(n · n!) time"
+    ```java title="PermutationsII.java"
+    class Solution {
+        public List<List<Integer>> permuteUnique(int[] nums) {
+            Arrays.sort(nums);
+            List<List<Integer>> out = new ArrayList<>();
+            build(nums, new boolean[nums.length], new ArrayList<>(), out);
+            return out;
+        }
+        private void build(int[] a, boolean[] used, List<Integer> cur, List<List<Integer>> out) {
+            if (cur.size() == a.length) { out.add(new ArrayList<>(cur)); return; }
+            for (int i = 0; i < a.length; i++) {
+                if (used[i] || (i > 0 && a[i] == a[i - 1] && !used[i - 1])) continue;
+                used[i] = true; cur.add(a[i]);
+                build(a, used, cur, out);
+                used[i] = false; cur.remove(cur.size() - 1);
+            }
+        }
+    }
+    ```
+
+---
+
+### 13. Restore IP Addresses
+
+<div class="sheet-meta" markdown>
+<label><input type="checkbox" class="sheet-done" data-id="bt:restore-ip" disabled> Done</label>
+[LeetCode 93 ↗](https://leetcode.com/problems/restore-ip-addresses/) <span class="tag">🟡 Medium</span> <span class="tag">partition with validity rules</span>
+</div>
+
+**Problem.** Insert dots into a digit string to form every valid IPv4 address: four parts, each 0–255, no leading zeros (except `"0"` itself).
+
+**Example.** `"25525511135"` → `["255.255.11.135","255.255.111.35"]` · `"0000"` → `["0.0.0.0"]`
+
+??? question "Hint 1"
+    Each part is 1–3 digits. Try each length, check the part, recurse on the rest.
+
+??? question "Hint 2"
+    Prune by length: the remaining digits must fit into the remaining parts (between 1× and 3× the number of parts left).
+
+??? tip "Approach"
+    Backtrack over 4 parts with the validity check `len == 1 || (s[0] != '0' && value ≤ 255)`. At most 3⁴ = 81 branches, so it's effectively O(1). Same skeleton as [Palindrome Partitioning](#9-palindrome-partitioning).
+
+??? success "Java solution · O(1) (bounded by 3⁴ branches)"
+    ```java title="RestoreIpAddresses.java"
+    class Solution {
+        public List<String> restoreIpAddresses(String s) {
+            List<String> out = new ArrayList<>();
+            build(s, 0, new ArrayList<>(), out);
+            return out;
+        }
+        private void build(String s, int i, List<String> parts, List<String> out) {
+            int left = 4 - parts.size(), rem = s.length() - i;
+            if (rem < left || rem > 3 * left) return;
+            if (left == 0) { out.add(String.join(".", parts)); return; }
+            for (int len = 1; len <= 3 && i + len <= s.length(); len++) {
+                String p = s.substring(i, i + len);
+                if (len > 1 && p.charAt(0) == '0') break;
+                if (Integer.parseInt(p) > 255) break;
+                parts.add(p);
+                build(s, i + len, parts, out);
+                parts.remove(parts.size() - 1);
+            }
+        }
+    }
+    ```
+
+---
+
+### 14. Expression Add Operators
+
+<div class="sheet-meta" markdown>
+<label><input type="checkbox" class="sheet-done" data-id="bt:expression-add-operators" disabled> Done</label>
+[LeetCode 282 ↗](https://leetcode.com/problems/expression-add-operators/) <span class="tag">🔴 Hard</span> <span class="tag">backtracking with "last term"</span> <span class="tag">Meta favorite</span>
+</div>
+
+**Problem.** Insert `+`, `-` or `*` between the digits of `num` (numbers can be multi-digit, no leading zeros) so the expression equals `target`. Return all such expressions.
+
+**Example.** `"123", 6` → `["1*2*3","1+2+3"]` · `"105", 5` → `["1*0+5","10-5"]`
+
+??? question "Hint 1"
+    `+` and `-` are easy: keep a running value. What breaks with `*`?
+
+??? question "Hint 2"
+    Precedence. Track the **last term** added. For `*`, undo it and apply the product: `value − last + last × cur`, and the new last is `last × cur`.
+
+??? tip "Approach"
+    `dfs(pos, expr, value, last)`. At each step choose the next operand `num[pos..i]` (stop extending when it starts with `0`), then try all three operators. The first operand has no operator. Use `long` for the values. This "last term" trick is the core of every calculator-with-precedence problem.
+
+??? success "Java solution · O(4ⁿ) time"
+    ```java title="ExpressionAddOperators.java"
+    class Solution {
+        public List<String> addOperators(String num, int target) {
+            List<String> out = new ArrayList<>();
+            dfs(num, target, 0, new StringBuilder(), 0, 0, out);
+            return out;
+        }
+        private void dfs(String num, int target, int pos, StringBuilder expr, long value, long last, List<String> out) {
+            if (pos == num.length()) {
+                if (value == target) out.add(expr.toString());
+                return;
+            }
+            int len = expr.length();
+            for (int i = pos; i < num.length(); i++) {
+                if (i > pos && num.charAt(pos) == '0') break;      // no leading zeros
+                String part = num.substring(pos, i + 1);
+                long cur = Long.parseLong(part);
+                if (pos == 0) {
+                    dfs(num, target, i + 1, expr.append(part), cur, cur, out);
+                    expr.setLength(len);
+                    continue;
+                }
+                dfs(num, target, i + 1, expr.append('+').append(part), value + cur, cur, out);
+                expr.setLength(len);
+                dfs(num, target, i + 1, expr.append('-').append(part), value - cur, -cur, out);
+                expr.setLength(len);
+                dfs(num, target, i + 1, expr.append('*').append(part), value - last + last * cur, last * cur, out);
+                expr.setLength(len);
+            }
+        }
+    }
+    ```
+
+---
+
+### 15. Sudoku Solver
+
+<div class="sheet-meta" markdown>
+<label><input type="checkbox" class="sheet-done" data-id="bt:sudoku-solver" disabled> Done</label>
+[LeetCode 37 ↗](https://leetcode.com/problems/sudoku-solver/) <span class="tag">🔴 Hard</span> <span class="tag">constraint backtracking</span>
+</div>
+
+**Problem.** Fill the empty cells (`'.'`) so every row, column and 3×3 box has the digits 1–9 exactly once. The puzzle has exactly one solution.
+
+**Example.** The standard LeetCode puzzle → its unique solution.
+
+??? question "Hint 1"
+    Checking a row, a column and a box by scanning costs 27 reads. Can you make the check O(1)?
+
+??? question "Hint 2"
+    Keep bitmasks `rows[r]`, `cols[c]` and `boxes[b]` of the digits already used. A digit fits if its bit is clear in all three.
+
+??? tip "Approach"
+    Collect the empty cells, then backtrack over them: try each digit allowed by the masks, set the bits, recurse, clear the bits. A big speedup worth mentioning: always fill the cell with the **fewest** options next (the "minimum remaining values" heuristic). See [Valid Sudoku](01-arrays-hashing.md#7-valid-sudoku) for the box index `(r / 3) * 3 + c / 3`.
+
+??? success "Java solution · exponential worst case, fast in practice"
+    ```java title="SudokuSolver.java"
+    class Solution {
+        private final int[] rows = new int[9], cols = new int[9], boxes = new int[9];
+        private final List<int[]> empty = new ArrayList<>();
+
+        public void solveSudoku(char[][] board) {
+            for (int r = 0; r < 9; r++)
+                for (int c = 0; c < 9; c++) {
+                    if (board[r][c] == '.') empty.add(new int[]{r, c});
+                    else toggle(r, c, board[r][c] - '1');
+                }
+            solve(board, 0);
+        }
+        private boolean solve(char[][] board, int k) {
+            if (k == empty.size()) return true;
+            int r = empty.get(k)[0], c = empty.get(k)[1], b = (r / 3) * 3 + c / 3;
+            for (int d = 0; d < 9; d++) {
+                int bit = 1 << d;
+                if (((rows[r] | cols[c] | boxes[b]) & bit) != 0) continue;
+                toggle(r, c, d);
+                board[r][c] = (char) ('1' + d);
+                if (solve(board, k + 1)) return true;
+                toggle(r, c, d);
+                board[r][c] = '.';
+            }
+            return false;
+        }
+        private void toggle(int r, int c, int d) {
+            rows[r] ^= 1 << d; cols[c] ^= 1 << d; boxes[(r / 3) * 3 + c / 3] ^= 1 << d;
+        }
+    }
+    ```
+
 ---
 
 **Next:** [12 · Graphs](12-graphs.md)

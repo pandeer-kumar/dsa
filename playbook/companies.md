@@ -2,6 +2,10 @@
 
 Interview formats change often. This page describes **commonly reported patterns** (updated late 2026) as a starting point. **Always ask your recruiter** for the current format and any official prep material. Most companies send a prep guide, and they mean it.
 
+!!! tip "Company-specific practice"
+    - **Which problems each company asks:** [Company Question Bank](../sheet/company-bank.md) (Google, Meta, Amazon, Microsoft, Apple, Bloomberg, Uber/Airbnb, AI labs), each linked to a full solution.
+    - **AI, agent and FDE roles:** [Company-by-Company](../ai/company-questions.md), [FDE Interviews](../ai/fde.md) and [Reported Practical Problems](../ai/reported-builds.md).
+
 ---
 
 ## Two families of coding interviews
@@ -11,7 +15,7 @@ Interview formats change often. This page describes **commonly reported patterns
 | Problem | LeetCode-style, one or two per round | A realistic task, often **multi-part** with growing requirements |
 | Goal | Optimal algorithm + clean code | **Working, well-structured code** that's easy to extend |
 | Environment | Shared doc or editor, sometimes no execution | Often a real IDE, run code and tests |
-| Prep | Patterns on this site | Patterns + [Design & Implementation](../patterns/design.md) + timed build exercises |
+| Prep | Patterns on this site | Patterns + [Design & Implementation](../patterns/design.md) + [reported practical builds](../ai/reported-builds.md) + timed build exercises |
 
 You need **both**. The algorithmic base makes practical rounds easier, because you instantly know which data structure fits.
 

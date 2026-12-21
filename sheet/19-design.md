@@ -421,6 +421,354 @@ This is the **multi-level online assessment** shape that candidates commonly rep
 
     **Extensions to practice next (each ~15 min):** `compareAndSet` / `compareAndDelete`; per-key modification history ("value at time t"); "top-N keys by number of fields"; making it thread-safe.
 
+
 ---
 
-**Back to:** [Sheet overview](index.md) · **Then:** [AI-era interviews](../ai/index.md)
+## Round 2: more practice
+
+The problems above are the core. These widen your coverage: more variants of the same patterns, and more company favorites. Do them after the core set, or when a company you're targeting asks them often (see the [Company Question Bank](company-bank.md)).
+
+### 8. Design Circular Queue
+
+<div class="sheet-meta" markdown>
+<label><input type="checkbox" class="sheet-done" data-id="ds:circular-queue" disabled> Done</label>
+[LeetCode 622 ↗](https://leetcode.com/problems/design-circular-queue/) <span class="tag">🟡 Medium</span> <span class="tag">ring buffer</span>
+</div>
+
+**Problem.** A fixed-capacity FIFO queue with `enQueue`, `deQueue`, `Front`, `Rear`, `isEmpty` and `isFull`, all O(1).
+
+**Example.** `k = 3`: `enQueue(1,2,3)` → true ×3, `enQueue(4)` → false, `Rear()` → 3, `deQueue()` → true, `enQueue(4)` → true, `Rear()` → 4
+
+??? question "Hint 1"
+    An array plus a `head` index. Where's the tail?
+
+??? question "Hint 2"
+    `tail = (head + size) % k`. Keeping a `size` counter avoids the classic "is it full or empty?" ambiguity when `head == tail`.
+
+??? tip "Approach"
+    A ring buffer is the structure behind bounded queues, log buffers and rate-limiter windows. Follow-up: make it thread-safe. A lock with conditions for a blocking queue, or a lock-free single-producer/single-consumer buffer with atomic indices.
+
+??? success "Java solution · O(1) per operation"
+    ```java title="MyCircularQueue.java"
+    class MyCircularQueue {
+        private final int[] a;
+        private int head = 0, size = 0;
+
+        public MyCircularQueue(int k) { a = new int[k]; }
+
+        public boolean enQueue(int value) {
+            if (isFull()) return false;
+            a[(head + size) % a.length] = value;
+            size++;
+            return true;
+        }
+        public boolean deQueue() {
+            if (isEmpty()) return false;
+            head = (head + 1) % a.length;
+            size--;
+            return true;
+        }
+        public int Front() { return isEmpty() ? -1 : a[head]; }
+        public int Rear() { return isEmpty() ? -1 : a[(head + size - 1) % a.length]; }
+        public boolean isEmpty() { return size == 0; }
+        public boolean isFull() { return size == a.length; }
+    }
+    ```
+
+---
+
+### 9. Logger Rate Limiter
+
+<div class="sheet-meta" markdown>
+<label><input type="checkbox" class="sheet-done" data-id="ds:logger-rate-limiter" disabled> Done</label>
+[LeetCode 359 ↗](https://leetcode.com/problems/logger-rate-limiter/) <span class="tag">🟢 Easy</span> <span class="tag">last-allowed timestamp</span>
+</div>
+
+**Problem.** `shouldPrintMessage(timestamp, message)` returns true if the same message wasn't printed in the last 10 seconds. Timestamps don't decrease.
+
+**Example.** `(1,"foo")` → true, `(2,"bar")` → true, `(3,"foo")` → false, `(11,"foo")` → true
+
+??? question "Hint 1"
+    What's the only thing you need to remember per message?
+
+??? question "Hint 2"
+    The next time it's allowed: `map[message] = timestamp + 10` when you print it.
+
+??? tip "Approach"
+    A HashMap. Follow-ups that turn it into a real design question: memory grows forever (evict old entries with a queue, or keep two buckets and swap every 10 s), many threads (a `ConcurrentHashMap` with `compute`), many servers (a shared store with a TTL, such as Redis `SET NX EX`).
+
+??? success "Java solution · O(1) per call"
+    ```java title="Logger.java"
+    class Logger {
+        private final Map<String, Integer> nextAllowed = new HashMap<>();
+
+        public boolean shouldPrintMessage(int timestamp, String message) {
+            if (timestamp < nextAllowed.getOrDefault(message, 0)) return false;
+            nextAllowed.put(message, timestamp + 10);
+            return true;
+        }
+    }
+    ```
+
+---
+
+### 10. Design Browser History
+
+<div class="sheet-meta" markdown>
+<label><input type="checkbox" class="sheet-done" data-id="ds:browser-history" disabled> Done</label>
+[LeetCode 1472 ↗](https://leetcode.com/problems/design-browser-history/) <span class="tag">🟡 Medium</span> <span class="tag">array + cursor + logical end</span>
+</div>
+
+**Problem.** `visit(url)` clears forward history. `back(steps)` and `forward(steps)` move as far as possible and return the current URL.
+
+**Example.** `homepage "a"`, `visit b, visit c`, `back(1)` → `"b"`, `visit d`, `forward(1)` → `"d"` (the forward history to c was cleared)
+
+??? question "Hint 1"
+    Two stacks work. Can one list do it with O(1) per operation?
+
+??? question "Hint 2"
+    A list, a `cur` index and an `end` index (the last valid page). `visit` overwrites at `cur + 1` and sets `end = cur`.
+
+??? tip "Approach"
+    Don't physically delete the forward history; just move `end`. `back` = `cur = max(0, cur − steps)`, `forward` = `cur = min(end, cur + steps)`. All O(1).
+
+??? success "Java solution · O(1) per operation"
+    ```java title="BrowserHistory.java"
+    class BrowserHistory {
+        private final List<String> pages = new ArrayList<>();
+        private int cur = 0, end = 0;
+
+        public BrowserHistory(String homepage) { pages.add(homepage); }
+
+        public void visit(String url) {
+            cur++;
+            if (cur < pages.size()) pages.set(cur, url); else pages.add(url);
+            end = cur;
+        }
+        public String back(int steps) { cur = Math.max(0, cur - steps); return pages.get(cur); }
+        public String forward(int steps) { cur = Math.min(end, cur + steps); return pages.get(cur); }
+    }
+    ```
+
+---
+
+### 11. Design Underground System
+
+<div class="sheet-meta" markdown>
+<label><input type="checkbox" class="sheet-done" data-id="ds:underground-system" disabled> Done</label>
+[LeetCode 1396 ↗](https://leetcode.com/problems/design-underground-system/) <span class="tag">🟡 Medium</span> <span class="tag">two maps</span> <span class="tag">Bloomberg / Amazon favorite</span>
+</div>
+
+**Problem.** `checkIn(id, station, t)`, `checkOut(id, station, t)` and `getAverageTime(start, end)`: the average trip time between two stations over all completed trips.
+
+**Example.** Trips A→B taking 10 and 14 → `getAverageTime("A","B")` = `12.0`
+
+??? question "Hint 1"
+    What do you need to remember between a check-in and a check-out?
+
+??? question "Hint 2"
+    `checkIns[id] = (station, t)`, and per route `"start->end"`, a running `(totalTime, count)`.
+
+??? tip "Approach"
+    Store running sums, not trip lists, so the average is O(1) and memory is per route, not per trip. Use a separator that can't appear in station names, or a record key. Follow-ups: median instead of average (keep a sorted structure per route), and a sliding time window.
+
+??? success "Java solution · O(1) per operation"
+    ```java title="UndergroundSystem.java"
+    class UndergroundSystem {
+        private record CheckIn(String station, int t) {}
+        private final Map<Integer, CheckIn> open = new HashMap<>();
+        private final Map<String, long[]> stats = new HashMap<>();   // route -> {total, count}
+
+        public void checkIn(int id, String stationName, int t) { open.put(id, new CheckIn(stationName, t)); }
+
+        public void checkOut(int id, String stationName, int t) {
+            CheckIn in = open.remove(id);
+            long[] s = stats.computeIfAbsent(in.station() + "->" + stationName, k -> new long[2]);
+            s[0] += t - in.t();
+            s[1]++;
+        }
+
+        public double getAverageTime(String startStation, String endStation) {
+            long[] s = stats.get(startStation + "->" + endStation);
+            return (double) s[0] / s[1];
+        }
+    }
+    ```
+
+---
+
+### 12. Design Tic-Tac-Toe
+
+<div class="sheet-meta" markdown>
+<label><input type="checkbox" class="sheet-done" data-id="ds:tic-tac-toe" disabled> Done</label>
+[LeetCode 348 ↗](https://leetcode.com/problems/design-tic-tac-toe/) <span class="tag">🟡 Medium</span> <span class="tag">running line sums</span> <span class="tag">Microsoft favorite</span>
+</div>
+
+**Problem.** An `n × n` board. `move(row, col, player)` returns the winner (1 or 2) if this move completes a row, column or diagonal, else 0. Aim for O(1) per move.
+
+**Example.** `n = 3`: player 1 fills `(0,0), (1,1), (2,2)` → the third move returns `1`
+
+??? question "Hint 1"
+    Scanning the row, column and diagonals is O(n) per move. Can you keep counts instead?
+
+??? question "Hint 2"
+    Player 1 adds +1 and player 2 adds −1 to `rows[r]`, `cols[c]`, `diag` (if `r == c`) and `anti` (if `r + c == n − 1`). A line wins when `|sum| == n`.
+
+??? tip "Approach"
+    The ±1 trick means one array per line type covers both players. O(n) memory instead of O(n²). It assumes valid moves. Mention you'd validate (in bounds, cell empty, game not over) in production code: Microsoft-style OO rounds look for that.
+
+??? success "Java solution · O(1) per move"
+    ```java title="TicTacToe.java"
+    class TicTacToe {
+        private final int n;
+        private final int[] rows, cols;
+        private int diag, anti;
+
+        public TicTacToe(int n) { this.n = n; rows = new int[n]; cols = new int[n]; }
+
+        public int move(int row, int col, int player) {
+            int d = player == 1 ? 1 : -1;
+            rows[row] += d; cols[col] += d;
+            if (row == col) diag += d;
+            if (row + col == n - 1) anti += d;
+            if (Math.abs(rows[row]) == n || Math.abs(cols[col]) == n || Math.abs(diag) == n || Math.abs(anti) == n)
+                return player;
+            return 0;
+        }
+    }
+    ```
+
+---
+
+### 13. Design Twitter
+
+<div class="sheet-meta" markdown>
+<label><input type="checkbox" class="sheet-done" data-id="ds:design-twitter" disabled> Done</label>
+[LeetCode 355 ↗](https://leetcode.com/problems/design-twitter/) <span class="tag">🟡 Medium</span> <span class="tag">k-way merge of feeds</span>
+</div>
+
+**Problem.** `postTweet(user, tweetId)`, `getNewsFeed(user)` (the 10 most recent tweets from the user and everyone they follow), `follow` and `unfollow`.
+
+**Example.** user 1 posts 5; 1 follows 2; 2 posts 6 → `getNewsFeed(1)` = `[6,5]`
+
+??? question "Hint 1"
+    Give every tweet a global, increasing timestamp. Each user's own tweets are then already sorted.
+
+??? question "Hint 2"
+    The feed is a **merge of k sorted lists** (the user's and each followee's). Use a max-heap and stop after 10.
+
+??? tip "Approach"
+    Each user's tweets go in a list, newest at the end. The heap holds one pointer per list: O(F + 10 log F) per feed request. The system-design follow-up: this is "fan-out on read". Talk about fan-out on write (precomputed feeds) and the hybrid used for celebrity accounts.
+
+??? success "Java solution · O(F + 10 log F) per feed"
+    ```java title="Twitter.java"
+    class Twitter {
+        private int clock = 0;
+        private final Map<Integer, List<int[]>> tweets = new HashMap<>();   // user -> {time, id}
+        private final Map<Integer, Set<Integer>> follows = new HashMap<>();
+
+        public void postTweet(int userId, int tweetId) {
+            tweets.computeIfAbsent(userId, k -> new ArrayList<>()).add(new int[]{clock++, tweetId});
+        }
+
+        public List<Integer> getNewsFeed(int userId) {
+            Set<Integer> users = new HashSet<>(follows.getOrDefault(userId, Set.of()));
+            users.add(userId);
+            PriorityQueue<int[]> heap = new PriorityQueue<>((a, b) -> b[0] - a[0]);   // {time, id, user, index}
+            for (int u : users) {
+                List<int[]> t = tweets.get(u);
+                if (t != null && !t.isEmpty()) {
+                    int i = t.size() - 1;
+                    heap.add(new int[]{t.get(i)[0], t.get(i)[1], u, i});
+                }
+            }
+            List<Integer> feed = new ArrayList<>();
+            while (!heap.isEmpty() && feed.size() < 10) {
+                int[] top = heap.poll();
+                feed.add(top[1]);
+                if (top[3] > 0) {
+                    int[] prev = tweets.get(top[2]).get(top[3] - 1);
+                    heap.add(new int[]{prev[0], prev[1], top[2], top[3] - 1});
+                }
+            }
+            return feed;
+        }
+
+        public void follow(int followerId, int followeeId) {
+            if (followerId != followeeId) follows.computeIfAbsent(followerId, k -> new HashSet<>()).add(followeeId);
+        }
+
+        public void unfollow(int followerId, int followeeId) {
+            Set<Integer> s = follows.get(followerId);
+            if (s != null) s.remove(followeeId);
+        }
+    }
+    ```
+
+---
+
+### 14. Design In-Memory File System
+
+<div class="sheet-meta" markdown>
+<label><input type="checkbox" class="sheet-done" data-id="ds:in-memory-file-system" disabled> Done</label>
+[LeetCode 588 ↗](https://leetcode.com/problems/design-in-memory-file-system/) <span class="tag">🔴 Hard</span> <span class="tag">trie of path parts</span> <span class="tag">practical OO</span>
+</div>
+
+**Problem.** `ls(path)` (a file's own name, or a directory's sorted entries), `mkdir(path)` (creates parents too), `addContentToFile(path, content)` (creates or appends) and `readContentFromFile(path)`.
+
+**Example.** `mkdir("/a/b/c")`, `addContentToFile("/a/b/c/d","hello")`, `ls("/")` → `["a"]`, `ls("/a/b/c/d")` → `["d"]`, `readContentFromFile("/a/b/c/d")` → `"hello"`
+
+??? question "Hint 1"
+    A path is a sequence of names, like the characters of a word. Which structure stores sequences that share prefixes?
+
+??? question "Hint 2"
+    A trie whose nodes are directories or files: `TreeMap<String, Node> children` (sorted for `ls`) plus a `StringBuilder content` for files.
+
+??? tip "Approach"
+    One helper `walk(path, create)` splits on `/` and descends, creating nodes when asked. Every operation is then 2–3 lines. This is the same skeleton as the multi-level OA builds ([In-Memory Database](#7-in-memory-database-progressive-4-levels)); natural follow-ups are `rm`, `mv`, size totals and permissions.
+
+??? success "Java solution · O(path length + output) per operation"
+    ```java title="FileSystem.java"
+    class FileSystem {
+        private static class Node {
+            final TreeMap<String, Node> children = new TreeMap<>();
+            StringBuilder content;                       // null for directories
+        }
+        private final Node root = new Node();
+
+        public List<String> ls(String path) {
+            Node n = walk(path, false);
+            if (n.content != null) return List.of(path.substring(path.lastIndexOf('/') + 1));
+            return new ArrayList<>(n.children.keySet());
+        }
+
+        public void mkdir(String path) { walk(path, true); }
+
+        public void addContentToFile(String filePath, String content) {
+            Node n = walk(filePath, true);
+            if (n.content == null) n.content = new StringBuilder();
+            n.content.append(content);
+        }
+
+        public String readContentFromFile(String filePath) { return walk(filePath, false).content.toString(); }
+
+        private Node walk(String path, boolean create) {
+            Node n = root;
+            for (String part : path.split("/")) {
+                if (part.isEmpty()) continue;
+                Node next = n.children.get(part);
+                if (next == null) {
+                    if (!create) throw new IllegalArgumentException("no such path: " + path);
+                    next = new Node();
+                    n.children.put(part, next);
+                }
+                n = next;
+            }
+            return n;
+        }
+    }
+    ```
+
+---
+
+**Next:** [20 · Strings & Parsing](20-strings.md)

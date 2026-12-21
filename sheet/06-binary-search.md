@@ -375,6 +375,259 @@ Theory and templates: [Binary Search pattern](../patterns/binary-search.md)
     }
     ```
 
+
+---
+
+## Round 2: more practice
+
+The problems above are the core. These widen your coverage: more variants of the same patterns, and more company favorites. Do them after the core set, or when a company you're targeting asks them often (see the [Company Question Bank](company-bank.md)).
+
+### 10. Search Insert Position
+
+<div class="sheet-meta" markdown>
+<label><input type="checkbox" class="sheet-done" data-id="bs:search-insert-position" disabled> Done</label>
+[LeetCode 35 ↗](https://leetcode.com/problems/search-insert-position/) <span class="tag">🟢 Easy</span> <span class="tag">lower bound</span>
+</div>
+
+**Problem.** Sorted distinct array. Return the index of `target`, or the index where it would be inserted.
+
+**Example.** `[1,3,5,6], 5` → `2` · `[1,3,5,6], 2` → `1` · `[1,3,5,6], 7` → `4`
+
+??? question "Hint 1"
+    "Where it would be inserted" = the first index whose value is `≥ target`.
+
+??? question "Hint 2"
+    That's the **lower bound**. Use the half-open template `lo = 0, hi = n` with `while (lo < hi)`.
+
+??? tip "Approach"
+    Memorize this template once; it solves half of all binary-search problems. `if (a[mid] < target) lo = mid + 1; else hi = mid;`. When the loop ends, `lo` is the answer, and it can be `n`.
+
+??? success "Java solution · O(log n) time"
+    ```java title="SearchInsertPosition.java"
+    class Solution {
+        public int searchInsert(int[] nums, int target) {
+            int lo = 0, hi = nums.length;
+            while (lo < hi) {
+                int mid = (lo + hi) >>> 1;
+                if (nums[mid] < target) lo = mid + 1;
+                else hi = mid;
+            }
+            return lo;
+        }
+    }
+    ```
+
+---
+
+### 11. Find First and Last Position of Element in Sorted Array
+
+<div class="sheet-meta" markdown>
+<label><input type="checkbox" class="sheet-done" data-id="bs:first-last-position" disabled> Done</label>
+[LeetCode 34 ↗](https://leetcode.com/problems/find-first-and-last-position-of-element-in-sorted-array/) <span class="tag">🟡 Medium</span> <span class="tag">two lower bounds</span>
+</div>
+
+**Problem.** Return `[first, last]` index of `target` in a sorted array with duplicates, or `[-1,-1]`, in O(log n).
+
+**Example.** `[5,7,7,8,8,10], 8` → `[3,4]`
+
+??? question "Hint 1"
+    Finding any 8 and then scanning outward is O(n) when the array is all 8s.
+
+??? question "Hint 2"
+    `first = lowerBound(target)`. `last = lowerBound(target + 1) − 1`.
+
+??? tip "Approach"
+    Two calls to the same lower-bound function. Check that `first < n && a[first] == target`, or the target isn't there. If `target + 1` could overflow, write an upper-bound variant (`a[mid] <= target`) instead. More in the [binary search pattern](../patterns/binary-search.md).
+
+??? success "Java solution · O(log n) time"
+    ```java title="FirstLastPosition.java"
+    class Solution {
+        public int[] searchRange(int[] nums, int target) {
+            int first = lowerBound(nums, target);
+            if (first == nums.length || nums[first] != target) return new int[]{-1, -1};
+            return new int[]{first, upperBound(nums, target) - 1};
+        }
+        private int lowerBound(int[] a, int t) {           // first index with a[i] >= t
+            int lo = 0, hi = a.length;
+            while (lo < hi) { int mid = (lo + hi) >>> 1; if (a[mid] < t) lo = mid + 1; else hi = mid; }
+            return lo;
+        }
+        private int upperBound(int[] a, int t) {           // first index with a[i] > t
+            int lo = 0, hi = a.length;
+            while (lo < hi) { int mid = (lo + hi) >>> 1; if (a[mid] <= t) lo = mid + 1; else hi = mid; }
+            return lo;
+        }
+    }
+    ```
+
+---
+
+### 12. Capacity To Ship Packages Within D Days
+
+<div class="sheet-meta" markdown>
+<label><input type="checkbox" class="sheet-done" data-id="bs:ship-within-days" disabled> Done</label>
+[LeetCode 1011 ↗](https://leetcode.com/problems/capacity-to-ship-packages-within-d-days/) <span class="tag">🟡 Medium</span> <span class="tag">binary search on the answer</span>
+</div>
+
+**Problem.** Packages must ship in order. Each day the ship carries a run of consecutive packages up to its capacity. Find the minimum capacity that ships everything within `days` days.
+
+**Example.** `weights = [1,2,3,4,5,6,7,8,9,10], days = 5` → `15`
+
+??? question "Hint 1"
+    If capacity `C` works, does `C + 1` also work? What does that mean for the set of valid capacities?
+
+??? question "Hint 2"
+    It's monotonic, so binary-search `C` in `[max(weights), sum(weights)]`. To check a `C`, greedily pack each day.
+
+??? tip "Approach"
+    The same family as [Koko Eating Bananas](#3-koko-eating-bananas) and [Split Array Largest Sum](#8-split-array-largest-sum): "minimize the max" → binary search the max, with a greedy check. The lower bound is `max(weights)` because the heaviest package must fit.
+
+??? success "Java solution · O(n log(sum)) time"
+    ```java title="ShipWithinDays.java"
+    class Solution {
+        public int shipWithinDays(int[] weights, int days) {
+            int lo = 0, hi = 0;
+            for (int w : weights) { lo = Math.max(lo, w); hi += w; }
+            while (lo < hi) {
+                int mid = (lo + hi) >>> 1;
+                if (daysNeeded(weights, mid) <= days) hi = mid;
+                else lo = mid + 1;
+            }
+            return lo;
+        }
+        private int daysNeeded(int[] weights, int cap) {
+            int d = 1, load = 0;
+            for (int w : weights) {
+                if (load + w > cap) { d++; load = 0; }
+                load += w;
+            }
+            return d;
+        }
+    }
+    ```
+
+---
+
+### 13. Single Element in a Sorted Array
+
+<div class="sheet-meta" markdown>
+<label><input type="checkbox" class="sheet-done" data-id="bs:single-element-sorted" disabled> Done</label>
+[LeetCode 540 ↗](https://leetcode.com/problems/single-element-in-a-sorted-array/) <span class="tag">🟡 Medium</span> <span class="tag">binary search on parity</span>
+</div>
+
+**Problem.** In a sorted array every value appears twice except one. Find it in O(log n).
+
+**Example.** `[1,1,2,3,3,4,4,8,8]` → `2`
+
+??? question "Hint 1"
+    Before the single element, pairs start at **even** indices. After it, they start at odd indices.
+
+??? question "Hint 2"
+    Look at an even `mid`. If `a[mid] == a[mid+1]`, the single element is to the right; otherwise it's at `mid` or to the left.
+
+??? tip "Approach"
+    Force `mid` to be even (`mid -= mid & 1`), then compare with `mid + 1`. The predicate "the pair at this even index is intact" is true and then false, so it's binary-searchable. XOR of everything works too, but it's O(n).
+
+??? success "Java solution · O(log n) time"
+    ```java title="SingleElementSorted.java"
+    class Solution {
+        public int singleNonDuplicate(int[] nums) {
+            int lo = 0, hi = nums.length - 1;
+            while (lo < hi) {
+                int mid = (lo + hi) >>> 1;
+                mid -= mid & 1;                              // make mid even
+                if (nums[mid] == nums[mid + 1]) lo = mid + 2;
+                else hi = mid;
+            }
+            return nums[lo];
+        }
+    }
+    ```
+
+---
+
+### 14. Find K Closest Elements
+
+<div class="sheet-meta" markdown>
+<label><input type="checkbox" class="sheet-done" data-id="bs:k-closest-elements" disabled> Done</label>
+[LeetCode 658 ↗](https://leetcode.com/problems/find-k-closest-elements/) <span class="tag">🟡 Medium</span> <span class="tag">binary search the window start</span>
+</div>
+
+**Problem.** From a sorted array, return the `k` elements closest to `x`, sorted ascending (ties go to the smaller value).
+
+**Example.** `[1,2,3,4,5], k = 4, x = 3` → `[1,2,3,4]`
+
+??? question "Hint 1"
+    The answer is a contiguous window of length `k`. Find its left edge `L` in `[0, n − k]`.
+
+??? question "Hint 2"
+    Compare `x − a[mid]` with `a[mid + k] − x`. If the left end is farther from `x`, the window should move right.
+
+??? tip "Approach"
+    Binary search on `L`: if `x − a[mid] > a[mid+k] − x`, then `lo = mid + 1`, else `hi = mid`. O(log(n − k) + k). The simpler alternative is two pointers shrinking from both ends in O(n). Mention it, then optimize.
+
+??? success "Java solution · O(log n + k) time"
+    ```java title="KClosestElements.java"
+    class Solution {
+        public List<Integer> findClosestElements(int[] arr, int k, int x) {
+            int lo = 0, hi = arr.length - k;
+            while (lo < hi) {
+                int mid = (lo + hi) >>> 1;
+                if (x - arr[mid] > arr[mid + k] - x) lo = mid + 1;
+                else hi = mid;
+            }
+            List<Integer> out = new ArrayList<>();
+            for (int i = lo; i < lo + k; i++) out.add(arr[i]);
+            return out;
+        }
+    }
+    ```
+
+---
+
+### 15. Kth Smallest Element in a Sorted Matrix
+
+<div class="sheet-meta" markdown>
+<label><input type="checkbox" class="sheet-done" data-id="bs:kth-smallest-matrix" disabled> Done</label>
+[LeetCode 378 ↗](https://leetcode.com/problems/kth-smallest-element-in-a-sorted-matrix/) <span class="tag">🟡 Medium</span> <span class="tag">binary search on value</span>
+</div>
+
+**Problem.** Each row and column of an `n×n` matrix is sorted. Return the kth smallest element.
+
+**Example.** `[[1,5,9],[10,11,13],[12,13,15]], k = 8` → `13`
+
+??? question "Hint 1"
+    Binary-search the **value**, not an index. For a candidate `v`, can you count the elements `≤ v` quickly?
+
+??? question "Hint 2"
+    Start at the bottom-left corner. If the cell is `≤ v`, the whole column above it is too (add `row + 1` and move right); otherwise move up. O(n) per count.
+
+??? tip "Approach"
+    Find the smallest `v` with `count(≤ v) ≥ k`. That `v` is always a real matrix value. O(n log(max − min)). The alternative is a min-heap of row heads popped `k` times, O(k log n); know both.
+
+??? success "Java solution · O(n log(range)) time"
+    ```java title="KthSmallestMatrix.java"
+    class Solution {
+        public int kthSmallest(int[][] matrix, int k) {
+            int n = matrix.length, lo = matrix[0][0], hi = matrix[n - 1][n - 1];
+            while (lo < hi) {
+                int mid = lo + (hi - lo) / 2;
+                if (countLessEqual(matrix, mid) >= k) hi = mid;
+                else lo = mid + 1;
+            }
+            return lo;
+        }
+        private int countLessEqual(int[][] m, int v) {
+            int n = m.length, r = n - 1, c = 0, count = 0;
+            while (r >= 0 && c < n) {
+                if (m[r][c] <= v) { count += r + 1; c++; }
+                else r--;
+            }
+            return count;
+        }
+    }
+    ```
+
 ---
 
 **Next:** [7 · Linked Lists](07-linked-list.md)

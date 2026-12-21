@@ -30,6 +30,10 @@
       const pct = total ? Math.round((100 * n) / total) : 0;
       el.innerHTML = `<span class="sheet-bar"><span style="width:${pct}%"></span></span> ${n} / ${total}`;
     });
+    document.querySelectorAll("[data-sheet-ref]").forEach((el) => {
+      el.textContent = state[el.dataset.sheetRef] ? "✅" : "·";
+      el.title = state[el.dataset.sheetRef] ? "Done on " + state[el.dataset.sheetRef] : "Not done yet";
+    });
     const page = document.querySelector("[data-sheet-page]");
     if (page) {
       const boxes = document.querySelectorAll("input.sheet-done[data-id]");

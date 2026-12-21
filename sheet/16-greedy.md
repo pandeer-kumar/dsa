@@ -271,6 +271,220 @@ Theory and templates: [Greedy pattern](../patterns/greedy.md)
     }
     ```
 
+
+---
+
+## Round 2: more practice
+
+The problems above are the core. These widen your coverage: more variants of the same patterns, and more company favorites. Do them after the core set, or when a company you're targeting asks them often (see the [Company Question Bank](company-bank.md)).
+
+### 8. Assign Cookies
+
+<div class="sheet-meta" markdown>
+<label><input type="checkbox" class="sheet-done" data-id="gd:assign-cookies" disabled> Done</label>
+[LeetCode 455 ↗](https://leetcode.com/problems/assign-cookies/) <span class="tag">🟢 Easy</span> <span class="tag">sort both, match smallest</span>
+</div>
+
+**Problem.** Child `i` is content with a cookie of size `≥ g[i]`. Each child gets at most one cookie. Maximize the number of content children.
+
+**Example.** `g = [1,2,3], s = [1,1]` → `1`
+
+??? question "Hint 1"
+    Which child should the smallest cookie go to?
+
+??? question "Hint 2"
+    The least greedy child it satisfies. Sort both, then two pointers.
+
+??? tip "Approach"
+    Exchange argument: giving a bigger cookie than needed never helps, since it could serve a greedier child later. This is the simplest form of the "sort + match" greedy.
+
+??? success "Java solution · O(n log n) time"
+    ```java title="AssignCookies.java"
+    class Solution {
+        public int findContentChildren(int[] g, int[] s) {
+            Arrays.sort(g); Arrays.sort(s);
+            int child = 0;
+            for (int cookie = 0; cookie < s.length && child < g.length; cookie++)
+                if (s[cookie] >= g[child]) child++;
+            return child;
+        }
+    }
+    ```
+
+---
+
+### 9. Best Time to Buy and Sell Stock II
+
+<div class="sheet-meta" markdown>
+<label><input type="checkbox" class="sheet-done" data-id="gd:stock-ii" disabled> Done</label>
+[LeetCode 122 ↗](https://leetcode.com/problems/best-time-to-buy-and-sell-stock-ii/) <span class="tag">🟡 Medium</span> <span class="tag">sum every rise</span>
+</div>
+
+**Problem.** Unlimited transactions (but only one share held at a time). Maximize the profit.
+
+**Example.** `[7,1,5,3,6,4]` → `7` (buy 1 sell 5, buy 3 sell 6)
+
+??? question "Hint 1"
+    Any profitable run from a low to a high splits into daily rises.
+
+??? question "Hint 2"
+    Add `max(0, p[i] − p[i−1])` for every day.
+
+??? tip "Approach"
+    Capturing every positive day-to-day difference equals capturing every rising run. Say why: a long rise `a < b < c` gives `(b−a) + (c−b) = c − a`. With a transaction fee or a cooldown, greedy breaks down and you need the [state DP](15-dp-2d.md#3-best-time-to-buy-and-sell-stock-with-cooldown).
+
+??? success "Java solution · O(n) time"
+    ```java title="StockII.java"
+    class Solution {
+        public int maxProfit(int[] prices) {
+            int profit = 0;
+            for (int i = 1; i < prices.length; i++) profit += Math.max(0, prices[i] - prices[i - 1]);
+            return profit;
+        }
+    }
+    ```
+
+---
+
+### 10. Two City Scheduling
+
+<div class="sheet-meta" markdown>
+<label><input type="checkbox" class="sheet-done" data-id="gd:two-city-scheduling" disabled> Done</label>
+[LeetCode 1029 ↗](https://leetcode.com/problems/two-city-scheduling/) <span class="tag">🟡 Medium</span> <span class="tag">sort by cost difference</span>
+</div>
+
+**Problem.** `2n` people; `costs[i] = [toA, toB]`. Send exactly `n` to each city at the minimum total cost.
+
+**Example.** `[[10,20],[30,200],[400,50],[30,20]]` → `110`
+
+??? question "Hint 1"
+    Imagine everyone goes to B first. Moving person `i` to A changes the cost by `toA − toB`.
+
+??? question "Hint 2"
+    Pick the `n` people with the most negative (smallest) `toA − toB` for A.
+
+??? tip "Approach"
+    Sort by `a − b`. The first half goes to A, the rest to B. That turns a 2D choice into a 1D ranking, a reusable greedy trick.
+
+??? success "Java solution · O(n log n) time"
+    ```java title="TwoCityScheduling.java"
+    class Solution {
+        public int twoCitySchedCost(int[][] costs) {
+            Arrays.sort(costs, Comparator.comparingInt(c -> c[0] - c[1]));
+            int n = costs.length / 2, total = 0;
+            for (int i = 0; i < costs.length; i++) total += i < n ? costs[i][0] : costs[i][1];
+            return total;
+        }
+    }
+    ```
+
+---
+
+### 11. Queue Reconstruction by Height
+
+<div class="sheet-meta" markdown>
+<label><input type="checkbox" class="sheet-done" data-id="gd:queue-reconstruction" disabled> Done</label>
+[LeetCode 406 ↗](https://leetcode.com/problems/queue-reconstruction-by-height/) <span class="tag">🟡 Medium</span> <span class="tag">tallest first, insert at k</span>
+</div>
+
+**Problem.** `people[i] = [h, k]`: height `h`, and exactly `k` people in front are at least as tall. Rebuild the queue.
+
+**Example.** `[[7,0],[4,4],[7,1],[5,0],[6,1],[5,2]]` → `[[5,0],[7,0],[5,2],[6,1],[4,4],[7,1]]`
+
+??? question "Hint 1"
+    Shorter people are invisible to taller people's `k`. So who should you place first?
+
+??? question "Hint 2"
+    The tallest first (ties: smaller `k` first). Then insert each person at index `k`: everyone already placed is at least as tall.
+
+??? tip "Approach"
+    Sort by `h` descending, `k` ascending. Insert each person into a list at position `k`. Inserting a shorter person later never changes a taller person's count. O(n²) with list inserts, fine for n ≤ 2000.
+
+??? success "Java solution · O(n²) time"
+    ```java title="QueueReconstruction.java"
+    class Solution {
+        public int[][] reconstructQueue(int[][] people) {
+            Arrays.sort(people, (a, b) -> a[0] != b[0] ? b[0] - a[0] : a[1] - b[1]);
+            List<int[]> out = new ArrayList<>();
+            for (int[] p : people) out.add(p[1], p);
+            return out.toArray(new int[0][]);
+        }
+    }
+    ```
+
+---
+
+### 12. Merge Triplets to Form Target Triplet
+
+<div class="sheet-meta" markdown>
+<label><input type="checkbox" class="sheet-done" data-id="gd:merge-triplets" disabled> Done</label>
+[LeetCode 1899 ↗](https://leetcode.com/problems/merge-triplets-to-form-target-triplet/) <span class="tag">🟡 Medium</span> <span class="tag">filter, then cover</span>
+</div>
+
+**Problem.** Merging two triplets takes the element-wise max. Can repeated merges produce `target` exactly?
+
+**Example.** `[[2,5,3],[1,8,4],[1,7,5]], target = [2,7,5]` → `true`
+
+??? question "Hint 1"
+    A triplet with any value **bigger** than the target's in that position can never be used. Why?
+
+??? question "Hint 2"
+    Max only grows. Skip those triplets. From the rest, check that each target position is matched by at least one.
+
+??? tip "Approach"
+    Keep three booleans for "position `i` can be hit". The usable triplets can all be merged safely, since none overshoots. A clean example of greedy by elimination.
+
+??? success "Java solution · O(n) time"
+    ```java title="MergeTriplets.java"
+    class Solution {
+        public boolean mergeTriplets(int[][] triplets, int[] target) {
+            boolean[] hit = new boolean[3];
+            for (int[] t : triplets) {
+                if (t[0] > target[0] || t[1] > target[1] || t[2] > target[2]) continue;
+                for (int i = 0; i < 3; i++) if (t[i] == target[i]) hit[i] = true;
+            }
+            return hit[0] && hit[1] && hit[2];
+        }
+    }
+    ```
+
+---
+
+### 13. Candy
+
+<div class="sheet-meta" markdown>
+<label><input type="checkbox" class="sheet-done" data-id="gd:candy" disabled> Done</label>
+[LeetCode 135 ↗](https://leetcode.com/problems/candy/) <span class="tag">🔴 Hard</span> <span class="tag">two passes</span>
+</div>
+
+**Problem.** Every child gets at least 1 candy, and a child with a higher rating than a neighbor gets more candy than that neighbor. Minimize the total.
+
+**Example.** `[1,0,2]` → `5` · `[1,2,2]` → `4`
+
+??? question "Hint 1"
+    Two constraints: one with the left neighbor and one with the right. Handle them separately.
+
+??? question "Hint 2"
+    Left-to-right: if `r[i] > r[i-1]`, `c[i] = c[i-1] + 1`. Right-to-left: if `r[i] > r[i+1]`, `c[i] = max(c[i], c[i+1] + 1)`.
+
+??? tip "Approach"
+    Each pass satisfies one side without breaking the other, and taking the `max` keeps both. Equal ratings impose no constraint (hence `[1,2,2]` → 4). There's also an O(1)-space slope-counting solution as a stretch.
+
+??? success "Java solution · O(n) time"
+    ```java title="Candy.java"
+    class Solution {
+        public int candy(int[] ratings) {
+            int n = ratings.length, total = 0;
+            int[] c = new int[n];
+            Arrays.fill(c, 1);
+            for (int i = 1; i < n; i++) if (ratings[i] > ratings[i - 1]) c[i] = c[i - 1] + 1;
+            for (int i = n - 2; i >= 0; i--) if (ratings[i] > ratings[i + 1]) c[i] = Math.max(c[i], c[i + 1] + 1);
+            for (int x : c) total += x;
+            return total;
+        }
+    }
+    ```
+
 ---
 
 **Next:** [17 · Tries](17-tries.md)

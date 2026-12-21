@@ -32,7 +32,7 @@ This guide is built around three rules:
 | [How to Read a Problem](framework.md) | The step-by-step method from problem statement to solution. Constraints → complexity. Keywords → pattern. | Before every problem until it's automatic. |
 | [Complexity Cheatsheet](complexity.md) | Big-O of everything, and what fits inside the time limit. | Reference. |
 | [Java Toolkit](java/index.md) | Every built-in you need: Collections, comparators, `TreeMap`, `PriorityQueue`, and the gotchas. | Week 1, then as reference. |
-| [DSA Sheet](sheet/index.md) | **170 problems you can learn from:** a problem summary, two hints, the key insight and a tested Java solution for each, with progress tracking. | Daily: this is where you practice. |
+| [DSA Sheet](sheet/index.md) | **298 problems you can learn from:** a problem summary, two hints, the key insight and a tested Java solution for each, with progress tracking. A [Company Question Bank](sheet/company-bank.md) maps what Google, Meta, Amazon, Microsoft, AI labs and others ask to those solutions. | Daily: this is where you practice. |
 | [Patterns](patterns/index.md) | The theory: each pattern with its recognition signals, template, worked examples and an extra problem ladder. | Read the pattern before its sheet topic. |
 | [Level Up (Hard)](advanced/index.md) | Hard-problem techniques, worked walkthroughs of hard problems, Fenwick/segment trees, string algorithms, advanced DP & graphs, contest + OA training. | From week ~15. This is what separates strong candidates. |
 | [Roadmap](roadmap.md) | A 30-week plan from "can't do sorting" to "ready for onsite at today's bar". | Weekly check-in. |

@@ -654,6 +654,421 @@ Theory and templates: [Trees pattern](../patterns/trees.md)
     ```
     (On LeetCode, name the class `Codec`.)
 
+
+---
+
+## Round 2: more practice
+
+The problems above are the core. These widen your coverage: more variants of the same patterns, and more company favorites. Do them after the core set, or when a company you're targeting asks them often (see the [Company Question Bank](company-bank.md)).
+
+### 18. Symmetric Tree
+
+<div class="sheet-meta" markdown>
+<label><input type="checkbox" class="sheet-done" data-id="tr:symmetric-tree" disabled> Done</label>
+[LeetCode 101 ↗](https://leetcode.com/problems/symmetric-tree/) <span class="tag">🟢 Easy</span> <span class="tag">mirror recursion</span>
+</div>
+
+**Problem.** Is the tree a mirror image of itself?
+
+**Example.** `[1,2,2,3,4,4,3]` → `true` · `[1,2,2,null,3,null,3]` → `false`
+
+??? question "Hint 1"
+    Compare the left subtree with the right subtree, but mirrored.
+
+??? question "Hint 2"
+    `mirror(a, b)`: same value, `mirror(a.left, b.right)` and `mirror(a.right, b.left)`.
+
+??? tip "Approach"
+    It's [Same Tree](#3-same-tree) with the children crossed. The iterative version pushes pairs onto a queue.
+
+??? success "Java solution · O(n) time"
+    ```java title="SymmetricTree.java"
+    class Solution {
+        public boolean isSymmetric(TreeNode root) {
+            return root == null || mirror(root.left, root.right);
+        }
+        private boolean mirror(TreeNode a, TreeNode b) {
+            if (a == null || b == null) return a == b;
+            return a.val == b.val && mirror(a.left, b.right) && mirror(a.right, b.left);
+        }
+    }
+    ```
+
+---
+
+### 19. Convert Sorted Array to Binary Search Tree
+
+<div class="sheet-meta" markdown>
+<label><input type="checkbox" class="sheet-done" data-id="tr:sorted-array-to-bst" disabled> Done</label>
+[LeetCode 108 ↗](https://leetcode.com/problems/convert-sorted-array-to-binary-search-tree/) <span class="tag">🟢 Easy</span> <span class="tag">divide at the middle</span>
+</div>
+
+**Problem.** Build a **height-balanced** BST from a sorted array.
+
+**Example.** `[-10,-3,0,5,9]` → a balanced BST with root `0`
+
+??? question "Hint 1"
+    Which element should be the root so both sides have about the same size?
+
+??? question "Hint 2"
+    The middle one. Recurse on the left half and the right half.
+
+??? tip "Approach"
+    `build(lo, hi)`: `mid = (lo + hi) / 2`, the root is `a[mid]`, and the children are `build(lo, mid−1)` and `build(mid+1, hi)`. The halves differ in size by at most 1, so it's balanced. Each element is visited once: O(n).
+
+??? success "Java solution · O(n) time"
+    ```java title="SortedArrayToBST.java"
+    class Solution {
+        public TreeNode sortedArrayToBST(int[] nums) { return build(nums, 0, nums.length - 1); }
+        private TreeNode build(int[] a, int lo, int hi) {
+            if (lo > hi) return null;
+            int mid = (lo + hi) >>> 1;
+            TreeNode node = new TreeNode(a[mid]);
+            node.left = build(a, lo, mid - 1);
+            node.right = build(a, mid + 1, hi);
+            return node;
+        }
+    }
+    ```
+
+---
+
+### 20. Range Sum of BST
+
+<div class="sheet-meta" markdown>
+<label><input type="checkbox" class="sheet-done" data-id="tr:range-sum-bst" disabled> Done</label>
+[LeetCode 938 ↗](https://leetcode.com/problems/range-sum-of-bst/) <span class="tag">🟢 Easy</span> <span class="tag">prune with BST order</span> <span class="tag">Meta favorite</span>
+</div>
+
+**Problem.** Sum the values of all BST nodes within `[low, high]`.
+
+**Example.** `[10,5,15,3,7,null,18], low = 7, high = 15` → `32`
+
+??? question "Hint 1"
+    Visiting every node works. Which subtrees can you skip?
+
+??? question "Hint 2"
+    If `node.val < low`, the whole left subtree is too small. If `node.val > high`, the right subtree is too big.
+
+??? tip "Approach"
+    DFS that only goes left when `val > low` and only right when `val < high`. That's O(h + k) where `k` is the number of nodes in range. Meta follow-up: do it iteratively with a stack.
+
+??? success "Java solution · O(h + k) time"
+    ```java title="RangeSumBST.java"
+    class Solution {
+        public int rangeSumBST(TreeNode root, int low, int high) {
+            if (root == null) return 0;
+            int sum = (root.val >= low && root.val <= high) ? root.val : 0;
+            if (root.val > low) sum += rangeSumBST(root.left, low, high);
+            if (root.val < high) sum += rangeSumBST(root.right, low, high);
+            return sum;
+        }
+    }
+    ```
+
+---
+
+### 21. Binary Tree Zigzag Level Order Traversal
+
+<div class="sheet-meta" markdown>
+<label><input type="checkbox" class="sheet-done" data-id="tr:zigzag-level-order" disabled> Done</label>
+[LeetCode 103 ↗](https://leetcode.com/problems/binary-tree-zigzag-level-order-traversal/) <span class="tag">🟡 Medium</span> <span class="tag">BFS + alternate direction</span>
+</div>
+
+**Problem.** Level order traversal, alternating left→right and right→left.
+
+**Example.** `[3,9,20,null,null,15,7]` → `[[3],[20,9],[15,7]]`
+
+??? question "Hint 1"
+    Do a normal BFS by levels ([Level Order](#7-binary-tree-level-order-traversal)). What changes per level?
+
+??? question "Hint 2"
+    Only how you *write* the level: add to the front or to the back of a `LinkedList`, depending on the level's parity.
+
+??? tip "Approach"
+    Keep the BFS itself identical and flip only the insertion side. That's simpler and less error-prone than changing the order children are enqueued in.
+
+??? success "Java solution · O(n) time"
+    ```java title="ZigzagLevelOrder.java"
+    class Solution {
+        public List<List<Integer>> zigzagLevelOrder(TreeNode root) {
+            List<List<Integer>> out = new ArrayList<>();
+            if (root == null) return out;
+            Deque<TreeNode> q = new ArrayDeque<>(List.of(root));
+            boolean leftToRight = true;
+            while (!q.isEmpty()) {
+                LinkedList<Integer> level = new LinkedList<>();
+                for (int i = q.size(); i > 0; i--) {
+                    TreeNode n = q.poll();
+                    if (leftToRight) level.addLast(n.val); else level.addFirst(n.val);
+                    if (n.left != null) q.add(n.left);
+                    if (n.right != null) q.add(n.right);
+                }
+                out.add(level);
+                leftToRight = !leftToRight;
+            }
+            return out;
+        }
+    }
+    ```
+
+---
+
+### 22. Path Sum II
+
+<div class="sheet-meta" markdown>
+<label><input type="checkbox" class="sheet-done" data-id="tr:path-sum-ii" disabled> Done</label>
+[LeetCode 113 ↗](https://leetcode.com/problems/path-sum-ii/) <span class="tag">🟡 Medium</span> <span class="tag">DFS + backtracking</span>
+</div>
+
+**Problem.** Return every root-to-leaf path whose values sum to `targetSum`.
+
+**Example.** `[5,4,8,11,null,13,4,7,2,null,null,5,1], 22` → `[[5,4,11,2],[5,8,4,5]]`
+
+??? question "Hint 1"
+    Carry the current path and the remaining sum down the recursion.
+
+??? question "Hint 2"
+    At a **leaf** with `remaining == 0`, copy the path into the answer. Remove the node from the path on the way back up.
+
+??? tip "Approach"
+    A backtracking DFS: add the node, recurse into the children, remove the node. Copy only at a leaf, since the path list is shared. "Leaf" means both children are null; a node with one child isn't one.
+
+??? success "Java solution · O(n²) worst case (copying paths)"
+    ```java title="PathSumII.java"
+    class Solution {
+        public List<List<Integer>> pathSum(TreeNode root, int targetSum) {
+            List<List<Integer>> out = new ArrayList<>();
+            dfs(root, targetSum, new ArrayList<>(), out);
+            return out;
+        }
+        private void dfs(TreeNode n, int rem, List<Integer> path, List<List<Integer>> out) {
+            if (n == null) return;
+            path.add(n.val);
+            rem -= n.val;
+            if (n.left == null && n.right == null && rem == 0) out.add(new ArrayList<>(path));
+            dfs(n.left, rem, path, out);
+            dfs(n.right, rem, path, out);
+            path.remove(path.size() - 1);
+        }
+    }
+    ```
+
+---
+
+### 23. Path Sum III
+
+<div class="sheet-meta" markdown>
+<label><input type="checkbox" class="sheet-done" data-id="tr:path-sum-iii" disabled> Done</label>
+[LeetCode 437 ↗](https://leetcode.com/problems/path-sum-iii/) <span class="tag">🟡 Medium</span> <span class="tag">prefix sums on a tree path</span>
+</div>
+
+**Problem.** Count downward paths (any start, any end, parent→child direction) that sum to `targetSum`.
+
+**Example.** `[10,5,-3,3,2,null,11,3,-2,null,1], 8` → `3`
+
+??? question "Hint 1"
+    A root-to-node path is just an array. How do you count subarrays with sum `k` in an array?
+
+??? question "Hint 2"
+    [Subarray Sum Equals K](04-prefix-sums.md): a map of prefix-sum counts. On a tree, **undo** the map entry when the DFS leaves a node.
+
+??? tip "Approach"
+    DFS with a running sum `s`. Add `count[s − target]` to the answer, increment `count[s]`, recurse into the children, then decrement `count[s]` (backtrack). Use `long` for the sums. O(n), versus O(n²) for "start a DFS from every node".
+
+??? success "Java solution · O(n) time"
+    ```java title="PathSumIII.java"
+    class Solution {
+        public int pathSum(TreeNode root, int targetSum) {
+            Map<Long, Integer> count = new HashMap<>();
+            count.put(0L, 1);
+            return dfs(root, 0L, targetSum, count);
+        }
+        private int dfs(TreeNode n, long s, int target, Map<Long, Integer> count) {
+            if (n == null) return 0;
+            s += n.val;
+            int total = count.getOrDefault(s - target, 0);
+            count.merge(s, 1, Integer::sum);
+            total += dfs(n.left, s, target, count) + dfs(n.right, s, target, count);
+            count.merge(s, -1, Integer::sum);
+            return total;
+        }
+    }
+    ```
+
+---
+
+### 24. All Nodes Distance K in Binary Tree
+
+<div class="sheet-meta" markdown>
+<label><input type="checkbox" class="sheet-done" data-id="tr:distance-k" disabled> Done</label>
+[LeetCode 863 ↗](https://leetcode.com/problems/all-nodes-distance-k-in-binary-tree/) <span class="tag">🟡 Medium</span> <span class="tag">tree → graph, then BFS</span>
+</div>
+
+**Problem.** Return the values of all nodes exactly `k` edges from `target`.
+
+**Example.** `[3,5,1,6,2,0,8,null,null,7,4], target = 5, k = 2` → `[7,4,1]` (any order)
+
+??? question "Hint 1"
+    Distance can go **up** through a parent. Trees don't have parent pointers. Add them.
+
+??? question "Hint 2"
+    One DFS records each node's parent. Then BFS from `target` over three neighbors (left, right, parent) for `k` levels.
+
+??? tip "Approach"
+    Turning the tree into an undirected graph is the general trick whenever paths can go upward. Keep a `visited` set so the BFS doesn't bounce back. The nodes in the queue after `k` levels are the answer.
+
+??? success "Java solution · O(n) time"
+    ```java title="DistanceK.java"
+    class Solution {
+        public List<Integer> distanceK(TreeNode root, TreeNode target, int k) {
+            Map<TreeNode, TreeNode> parent = new HashMap<>();
+            Deque<TreeNode> st = new ArrayDeque<>(List.of(root));
+            while (!st.isEmpty()) {
+                TreeNode n = st.pop();
+                if (n.left != null) { parent.put(n.left, n); st.push(n.left); }
+                if (n.right != null) { parent.put(n.right, n); st.push(n.right); }
+            }
+            Set<TreeNode> seen = new HashSet<>(List.of(target));
+            Deque<TreeNode> q = new ArrayDeque<>(List.of(target));
+            for (int d = 0; d < k && !q.isEmpty(); d++) {
+                for (int i = q.size(); i > 0; i--) {
+                    TreeNode n = q.poll();
+                    for (TreeNode nb : new TreeNode[]{n.left, n.right, parent.get(n)})
+                        if (nb != null && seen.add(nb)) q.add(nb);
+                }
+            }
+            List<Integer> out = new ArrayList<>();
+            for (TreeNode n : q) out.add(n.val);
+            return out;
+        }
+    }
+    ```
+
+---
+
+### 25. Flatten Binary Tree to Linked List
+
+<div class="sheet-meta" markdown>
+<label><input type="checkbox" class="sheet-done" data-id="tr:flatten-tree" disabled> Done</label>
+[LeetCode 114 ↗](https://leetcode.com/problems/flatten-binary-tree-to-linked-list/) <span class="tag">🟡 Medium</span> <span class="tag">Morris-style rewiring</span>
+</div>
+
+**Problem.** Flatten the tree in place into a "linked list" in **preorder**, using `right` pointers (all `left` set to null).
+
+**Example.** `[1,2,5,3,4,null,6]` → `1→2→3→4→5→6`
+
+??? question "Hint 1"
+    In preorder, the left subtree comes right after the node, and then the right subtree. Where should the old right subtree be attached?
+
+??? question "Hint 2"
+    After the **rightmost** node of the left subtree, which is the last node of the left part in preorder.
+
+??? tip "Approach"
+    For each node with a left child: find the left subtree's rightmost node, attach the node's right subtree there, move the left subtree to the right, and null the left. Then step right. O(n) time and O(1) space. Each edge is walked a constant number of times.
+
+??? success "Java solution · O(n) time · O(1) space"
+    ```java title="FlattenTree.java"
+    class Solution {
+        public void flatten(TreeNode root) {
+            for (TreeNode cur = root; cur != null; cur = cur.right) {
+                if (cur.left != null) {
+                    TreeNode pre = cur.left;
+                    while (pre.right != null) pre = pre.right;
+                    pre.right = cur.right;
+                    cur.right = cur.left;
+                    cur.left = null;
+                }
+            }
+        }
+    }
+    ```
+
+---
+
+### 26. Delete Node in a BST
+
+<div class="sheet-meta" markdown>
+<label><input type="checkbox" class="sheet-done" data-id="tr:delete-node-bst" disabled> Done</label>
+[LeetCode 450 ↗](https://leetcode.com/problems/delete-node-in-a-bst/) <span class="tag">🟡 Medium</span> <span class="tag">three cases</span>
+</div>
+
+**Problem.** Delete the node with value `key` from a BST and return the new root.
+
+**Example.** `[5,3,6,2,4,null,7], key = 3` → `[5,4,6,2,null,null,7]` (one valid answer)
+
+??? question "Hint 1"
+    Find the node by BST search. What are the cases for the node you delete?
+
+??? question "Hint 2"
+    No children: remove it. One child: replace the node with that child. Two children: copy in the **successor** (the smallest node in the right subtree), then delete the successor from the right subtree.
+
+??? tip "Approach"
+    A recursive function returns the new subtree root, so parents relink automatically: `root.left = delete(root.left, key)`. The successor has no left child, so deleting it is always the easy case. O(h).
+
+??? success "Java solution · O(h) time"
+    ```java title="DeleteNodeBST.java"
+    class Solution {
+        public TreeNode deleteNode(TreeNode root, int key) {
+            if (root == null) return null;
+            if (key < root.val) root.left = deleteNode(root.left, key);
+            else if (key > root.val) root.right = deleteNode(root.right, key);
+            else {
+                if (root.left == null) return root.right;
+                if (root.right == null) return root.left;
+                TreeNode succ = root.right;
+                while (succ.left != null) succ = succ.left;
+                root.val = succ.val;
+                root.right = deleteNode(root.right, succ.val);
+            }
+            return root;
+        }
+    }
+    ```
+
+---
+
+### 27. Binary Search Tree Iterator
+
+<div class="sheet-meta" markdown>
+<label><input type="checkbox" class="sheet-done" data-id="tr:bst-iterator" disabled> Done</label>
+[LeetCode 173 ↗](https://leetcode.com/problems/binary-search-tree-iterator/) <span class="tag">🟡 Medium</span> <span class="tag">controlled inorder</span>
+</div>
+
+**Problem.** An iterator over a BST in ascending order: `next()` and `hasNext()` in amortized O(1) time and O(h) memory.
+
+**Example.** `[7,3,15,null,null,9,20]` → `3, 7, 9, 15, 20`
+
+??? question "Hint 1"
+    Flattening the whole tree into a list is O(n) memory. Can you do inorder lazily?
+
+??? question "Hint 2"
+    A stack holding the "left spine". `next()` pops a node, then pushes the left spine of its right child.
+
+??? tip "Approach"
+    This is iterative inorder split across calls. Each node is pushed and popped once, so it's amortized O(1) per `next()`, and the stack never exceeds the height `h`.
+
+??? success "Java solution · amortized O(1) · O(h) space"
+    ```java title="BSTIterator.java"
+    class BSTIterator {
+        private final Deque<TreeNode> stack = new ArrayDeque<>();
+
+        public BSTIterator(TreeNode root) { pushLeft(root); }
+
+        public int next() {
+            TreeNode n = stack.pop();
+            pushLeft(n.right);
+            return n.val;
+        }
+
+        public boolean hasNext() { return !stack.isEmpty(); }
+
+        private void pushLeft(TreeNode n) {
+            for (; n != null; n = n.left) stack.push(n);
+        }
+    }
+    ```
+
 ---
 
 **Next:** [9 · Heaps & Top-K](09-heaps.md)
