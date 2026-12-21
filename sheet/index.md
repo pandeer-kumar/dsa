@@ -2,7 +2,7 @@
 
 **298 problems across 20 topics, every one with a plain-English problem summary, an example, two progressive hints, the key insight, a tested Java solution, and its complexity.** Each topic has a **core set** (the must-dos, 170 in total) followed by a **Round 2** set (128 more) for depth: more variants, more hards, and the problems companies keep asking in 2025–2026 reports.
 
-Targeting a company? The [Company Question Bank](company-bank.md) maps each company's most-reported problems to their full solutions here.
+Targeting a company? The [Company Question Bank](company-bank.md) lists every company-reported problem once, tagged with the companies that ask it, and filters by company.
 
 Every Java solution on these pages is compiled and run against test cases by `scripts/verify_java.py`, so the code you study is known to work.
 
@@ -59,7 +59,7 @@ Do the topics in this order: each one builds on the ones above it. Inside a topi
 | 18 | [Bits, Math & Matrices](18-bits-math.md) | 17 (10 + 7) | 🟢7 🟡10 | <span data-sheet-progress="bm" data-total="17"></span> |
 | 19 | [Design & Practical Builds](19-design.md) | 14 (7 + 7) | 🟢1 🟡10 🔴3 | <span data-sheet-progress="ds" data-total="14"></span> |
 | 20 | [Strings & Parsing](20-strings.md) | 9 (new topic) | 🟢2 🟡6 🔴1 | <span data-sheet-progress="sg" data-total="9"></span> |
-| | **[Company Question Bank](company-bank.md)** | 301 company → problem mappings | Top 50, Google, Meta, Amazon, Microsoft, Apple, Bloomberg, Uber/Airbnb, AI labs | ✅ per problem |
+| | **[Company Question Bank](company-bank.md)** | 139 problems, each listed once | Tagged by company (Google, Meta, Amazon, Microsoft, Apple, Bloomberg, Uber/Airbnb, AI labs), with a company filter | ✅ per problem |
 
 ---
 
@@ -70,7 +70,7 @@ Do the topics in this order: each one builds on the ones above it. Inside a topi
 | Comeback | Core sets only (170) | 2 problems | ~14 weeks with redo days |
 | Standard | Core, then Round 2 for your weakest 6 topics | 3 problems | ~12 weeks |
 | Exhaustive | All 298 | 4 problems | ~12 weeks with redo days |
-| Company sprint | [Company bank](company-bank.md): the Top 50, then your target company's list | 4–5 problems | 2–3 weeks |
+| Company sprint | [Company bank](company-bank.md): the most-asked tier, then filter to your target company | 4–5 problems | 2–3 weeks |
 
 Once you've ticked about 80% of the sheet, move on to:
 
