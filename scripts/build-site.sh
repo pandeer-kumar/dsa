@@ -9,7 +9,7 @@ cd "$(dirname "$0")/.."
 # Top-level guide pages (kept at the repo root so they render on GitHub too).
 PAGES=(index.md bar.md focus.md framework.md complexity.md roadmap.md tracker.md)
 # Section directories.
-DIRS=(java patterns advanced playbook)
+DIRS=(java sheet patterns advanced ai playbook)
 
 rm -rf build/docs
 mkdir -p build/docs

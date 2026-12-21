@@ -31,3 +31,20 @@
   -webkit-mask-image: var(--md-admonition-icon--focus);
           mask-image: var(--md-admonition-icon--focus);
 }
+
+/* ---- DSA Sheet ---- */
+.md-typeset .sheet-meta {
+  display: flex; flex-wrap: wrap; align-items: center; gap: .35rem .9rem;
+  font-size: .72rem; margin: -.4rem 0 .8rem; color: var(--md-default-fg-color--light);
+}
+.md-typeset .sheet-meta .tag {
+  background: var(--md-code-bg-color); border-radius: .2rem; padding: .05rem .4rem;
+}
+.md-typeset .sheet-meta label { cursor: pointer; font-weight: 600; color: var(--md-default-fg-color); }
+.md-typeset .sheet-meta input { vertical-align: middle; margin-right: .25rem; }
+.sheet-bar {
+  display: inline-block; width: 7rem; height: .5rem; border-radius: .25rem;
+  background: var(--md-default-fg-color--lightest); vertical-align: middle; overflow: hidden;
+}
+.sheet-bar > span { display: block; height: 100%; background: #0d9488; }
+.md-typeset [data-sheet-page] { font-size: .75rem; color: var(--md-default-fg-color--light); }

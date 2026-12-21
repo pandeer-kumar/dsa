@@ -24,6 +24,12 @@ jobs:
           python-version: "3.12"
           cache: pip
           cache-dependency-path: requirements-docs.txt
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+      - name: Compile and test every sheet / AI solution
+        run: python3 scripts/verify_java.py
       - run: pip install -r requirements-docs.txt
       - run: ./scripts/build-site.sh
       - uses: actions/upload-pages-artifact@v3

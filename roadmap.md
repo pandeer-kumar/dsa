@@ -8,7 +8,7 @@ From "my brain won't do sorting" to "ready for a top-tier onsite at today's bar"
 
 | Day | What |
 |---|---|
-| Mon–Thu | **New material:** read the pattern page, type the templates, solve 2–3 problems |
+| Mon–Thu | **New material:** read the pattern page, type the templates, then solve 2–3 problems from that topic in the [DSA Sheet](sheet/index.md) |
 | Fri | **Mixed day:** 2 problems from *earlier* patterns, chosen at random |
 | Sat | **Redo day:** redo every 🔴 problem from the [Tracker](tracker.md) that's due. Timed. |
 | Sun | Rest, or one easy problem plus the weekly 3-line reflection |
@@ -109,6 +109,9 @@ From "my brain won't do sorting" to "ready for a top-tier onsite at today's bar"
 | 28 | **Company-specific prep:** see the [Playbook](playbook/companies.md). Company-tagged problems |
 | 29 | Mocks: 3+ this week. Redo every 🔴 in the tracker |
 | 30 | Taper: light review of templates, [Communication](playbook/communication.md), sleep well |
+
+!!! note "AI-era add-on"
+    Targeting AI labs or AI-engineer roles, or expecting an AI-assisted coding round? Run the [4-week AI add-on plan](ai/index.md#a-4-week-add-on-plan) in parallel with Phase 4 or 5.
 
 !!! tip
     Start applying around **week 20–22**. Recruiter screens and online assessments take weeks to schedule, so by the time onsites arrive you'll be in Phase 5.

@@ -9,6 +9,9 @@ Every page follows the same structure, so your brain knows what to expect:
 5. **Traps.** Where people lose points.
 6. **Problem ladder.** 🟢 Warm-up → 🟡 Core → 🔴 Stretch. Do them in order.
 
+!!! tip "Where to practice"
+    These pages teach the pattern. The [DSA Sheet](../sheet/index.md) is where you practice it: the same topics, with hints and a tested Java solution for every problem.
+
 !!! warning "Trap"
     These pages get you to **solid Medium level**. Today's bar at top companies is higher. Once you've done the core ladders, continue to [Level Up (Hard)](../advanced/index.md) and check yourself against [The Bar](../bar.md).
 
