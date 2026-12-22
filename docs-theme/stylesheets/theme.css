@@ -289,7 +289,12 @@ code, kbd, pre { font-family: var(--fg-mono); }
 
 /* ---------- reading column ---------- */
 .md-content { max-width: none; }
-.md-content__inner {
+/* Centred in the space right of the sidebar. The long selector matches
+   Material's own ("[dir=ltr] .md-sidebar--primary:not([hidden]) ~ .md-content
+   > .md-content__inner { margin-left: 1.2rem }"), which would pin it left. */
+.md-content__inner,
+[dir] .md-sidebar--primary:not([hidden]) ~ .md-content > .md-content__inner,
+[dir] .md-sidebar--secondary:not([hidden]) ~ .md-content > .md-content__inner {
   max-width: 980px; box-sizing: content-box;
   margin: 0 auto; padding: 44px clamp(20px, 5vw, 72px) 96px;
 }
