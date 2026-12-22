@@ -2,6 +2,9 @@
 
 **139 problems, each listed once**, with the companies that are reported to ask it. Every link opens the problem in this sheet with hints, an approach and a tested Java solution.
 
+!!! quip "Commentary"
+    Every company says its interview is unique. Then they all ask Number of Islands. There are a lot of islands out there, apparently.
+
 !!! warning "How this list was made"
     Compiled from public company-tag trackers and candidate reports (2025–2026). Frequencies change every quarter, so treat these as *likely*, not guaranteed. A problem asked at many companies is a safer bet than one company's favorite.
 
@@ -127,6 +130,9 @@ Common, but more tied to particular companies.
 
 </div>
 
+!!! quip "Meanwhile"
+    Company-specific favorites: like inside jokes, but with hidden test cases.
+
 <div class="bank-tier" markdown>
 
 ## Company-specific: 1 company
@@ -217,6 +223,9 @@ Favorites of one company. Do these when you're targeting that company.
 | Bloomberg | 24 | Stacks, linked lists, design-lite classes, and finance-flavoured framing (prices, trades, stations). |
 | Uber, Airbnb & marketplaces | 20 | Graph problems framed as maps and routes, and implementation-heavy problems. |
 | AI labs & AI startups (OpenAI, Anthropic and others) | 22 | Practical builds over puzzles: classes that grow level by level, iterators, caches, schedulers and parsers. Pair this list with [Reported Practical Coding Problems](../ai/reported-builds.md) and [Company-by-Company](../ai/company-questions.md). |
+
+!!! quip "Before you go"
+    No companies were harmed in the making of this list. Several problem tags were cross-referenced quite aggressively.
 
 ---
 

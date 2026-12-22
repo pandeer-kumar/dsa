@@ -2,6 +2,9 @@
 
 In an AI-assisted round you code with an AI assistant built into the interview editor. The AI can write most of the code. **That's not what's being graded.** What's graded is what you do around it: understanding the problem, steering the AI, catching its mistakes, and explaining the result.
 
+!!! quip "Commentary"
+    AI-assisted rounds: they hand you an AI and judge how well you supervise it. It's a management interview in disguise.
+
 !!! note "Reported formats (confirm with your recruiter)"
     - **Meta** has reportedly run an AI-enabled coding round since late 2025, replacing one of the two onsite coding rounds, with a classic no-AI round still in the loop. Candidates report a choice of models and the ability to run code.
     - **Google** has reportedly piloted an AI-assisted round in 2026 that emphasizes **reading, debugging and optimizing existing code** rather than writing from scratch.
@@ -110,3 +113,6 @@ Print this and keep it next to you while practicing.
 - [ ] Does it mutate inputs or shared state unexpectedly?
 - [ ] Are AI-written tests' expected values actually correct?
 - [ ] Is there dead code, a duplicated helper, or a confusing name I should clean up?
+
+!!! quip "Before you go"
+    Golden rule: never paste AI output you haven't read. The AI is confident. Confidence is not a test suite.

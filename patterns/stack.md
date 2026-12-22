@@ -2,6 +2,9 @@
 
 ---
 
+!!! quip "Commentary"
+    Stacks are the bouncers of data structures: whoever arrived last leaves first. No exceptions. No guest list.
+
 ## Signals
 
 **Plain stack:**
@@ -211,3 +214,6 @@ The strict/non-strict asymmetry (`>=` on one side, `>` on the other) prevents do
 - [Basic Calculator](https://leetcode.com/problems/basic-calculator/)
 - [Basic Calculator II](https://leetcode.com/problems/basic-calculator-ii/)
 - [Trapping Rain Water](https://leetcode.com/problems/trapping-rain-water/): solve it with a stack this time
+
+!!! quip "Before you go"
+    The monotonic stack in one sentence: "If you're shorter than the newcomer, you're out." Put it on a T-shirt.

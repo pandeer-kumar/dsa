@@ -10,6 +10,9 @@ Small, self-contained tricks that come up as warm-ups or as the key step inside 
 | `(x >> i) & 1` | bit `i` of `x` |
 | `>>>` | unsigned right shift in Java (`>>` copies the sign bit) |
 
+!!! quip "Commentary"
+    There are 10 kinds of people: those who understand binary and those who don't. After this chapter you'll be insufferable at parties.
+
 Theory and templates: [Bits & Math pattern](../patterns/bits-math.md)
 
 <span data-sheet-page></span>
@@ -358,6 +361,9 @@ Theory and templates: [Bits & Math pattern](../patterns/bits-math.md)
 
 ---
 
+!!! quip "Meanwhile"
+    XOR: the only operator that cancels out drama. `a ^ a = 0`. If only meetings worked like that.
+
 ## Round 2: more practice
 
 The problems above are the core. These widen your coverage: more variants of the same patterns, and more company favorites. Do them after the core set, or when a company you're targeting asks them often (see the [Company Question Bank](company-bank.md)).
@@ -633,6 +639,9 @@ The problems above are the core. These widen your coverage: more variants of the
         }
     }
     ```
+
+!!! quip "Before you go"
+    To rotate a matrix: transpose, then reverse each row. To rotate your sleep schedule back: no known algorithm.
 
 ---
 

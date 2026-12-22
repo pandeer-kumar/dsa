@@ -2,6 +2,9 @@
 
 ---
 
+!!! quip "Commentary"
+    A heap is a tree that's only sorted enough to know who's in charge. Like most org charts.
+
 ## Signals
 
 - "K-th largest / smallest", "top K", "K closest"
@@ -154,3 +157,6 @@ public String reorganizeString(String s) {
 - [IPO](https://leetcode.com/problems/ipo/): two heaps, greedy
 - [Sliding Window Median](https://leetcode.com/problems/sliding-window-median/)
 - [Minimum Cost to Hire K Workers](https://leetcode.com/problems/minimum-cost-to-hire-k-workers/)
+
+!!! quip "Before you go"
+    Two heaps for a running median: one for the pessimists, one for the optimists, and the median is whoever is standing in the doorway.

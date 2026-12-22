@@ -2,6 +2,9 @@
 
 Precompute cumulative sums once, then answer any range sum in O(1). Combine with a HashMap to handle **negative numbers** where a sliding window fails.
 
+!!! quip "Commentary"
+    Prefix sums: do a little homework up front so every later question becomes an O(1) flex.
+
 ---
 
 ## Signals
@@ -139,3 +142,6 @@ Used in: Car Pooling, Corporate Flight Bookings, "max overlapping intervals" swe
 - [Number of Submatrices That Sum to Target](https://leetcode.com/problems/number-of-submatrices-that-sum-to-target/)
 - [Shortest Subarray with Sum at Least K](https://leetcode.com/problems/shortest-subarray-with-sum-at-least-k/)
 - [Count of Range Sum](https://leetcode.com/problems/count-of-range-sum/)
+
+!!! quip "Before you go"
+    Difference arrays are prefix sums in reverse, like rewinding a film to find where the plot went wrong.

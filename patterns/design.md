@@ -2,6 +2,9 @@
 
 "Implement a class that supports these operations efficiently." This is **the most important format for Stripe, OpenAI and Anthropic**, and it shows up regularly at FAANG too. It tests whether you can write **clean, working, extensible** code, not just a clever algorithm.
 
+!!! quip "Commentary"
+    The interviewer says "implement a cache" and forty minutes later you're debating doubly linked lists like it's politics.
+
 ---
 
 ## How these interviews differ
@@ -217,3 +220,6 @@ Possible follow-ups: `count(value)` in O(1) (keep a `Map<value, count>` and upda
 5. An LRU cache with TTL expiry
 6. A job scheduler: add jobs with priorities and dependencies, run them in a valid order
 7. A text tokenizer / iterator: `next()` and `hasNext()` over nested lists (Flatten Nested List Iterator)
+
+!!! quip "Before you go"
+    Almost every design problem ends the same way: a HashMap holding hands with something else. Love is real.

@@ -450,6 +450,18 @@ code, kbd, pre { font-family: var(--fg-mono); }
 .md-typeset .focus > p:not(.admonition-title) { font-size: 19px; font-weight: 700; letter-spacing: -0.01em; color: var(--fg-paper); }
 .md-typeset .focus code { background: color-mix(in srgb, var(--fg-paper) 14%, transparent); color: var(--fg-paper); }
 
+/* the joking asides: a scribbled margin note, dashed and a little informal */
+.md-typeset :is(.admonition, details).quip {
+  background: var(--fg-violet-soft); border: 1.5px dashed color-mix(in srgb, var(--fg-violet) 55%, transparent);
+  border-radius: 12px 12px 12px 2px; padding: 0 20px; max-width: 720px;
+}
+.md-typeset :is(.admonition, details).quip > .admonition-title { color: var(--fg-violet); }
+.md-typeset :is(.admonition, details).quip > .admonition-title::after {
+  content: " · not on the exam"; font-weight: 400; letter-spacing: .04em; text-transform: none; opacity: .75;
+}
+.md-typeset .quip > p:not(.admonition-title) { font-style: italic; font-size: 16px; }
+.md-typeset .quip code { font-style: normal; }
+
 /* ---------- buttons ---------- */
 .md-typeset .md-button {
   font-family: var(--fg-mono); font-size: 13px; font-weight: 600; letter-spacing: .02em;

@@ -2,6 +2,9 @@
 
 A **Forward Deployed Engineer** writes production code *inside a customer's problem*. The job sits between software engineering, solutions engineering and product. Palantir started the title. Since 2024 it has spread to AI labs and AI-product companies, where FDEs take a model or an agent platform and make it work on one customer's messy data, systems and constraints.
 
+!!! quip "Commentary"
+    Forward deployed engineer: a software engineer who can also translate "can you make it pop?" into a schema migration.
+
 !!! warning "Reported, not official"
     Companies don't publish their FDE question banks. Everything here comes from **candidate reports and prep-industry write-ups** from 2025–2026 (see [Sources](#sources)). Loops differ by team and change often, so ask your recruiter which rounds you'll get.
 
@@ -233,6 +236,9 @@ A typical take-home is a small agent or RAG app for a described customer, built 
 **In the live defense** they ask "why this approach, and what did you decide against?" Prepare one alternative for every major choice and say why you rejected it.
 
 ---
+
+!!! quip "Meanwhile"
+    Customer data, a field guide: dates in four formats, phone numbers with emoji in them, and one column called `final_FINAL_v2_use_this`.
 
 ## FDE coding exercises
 
@@ -479,6 +485,9 @@ FDE behavioral rounds focus on **customer situations**. Prepare a STAR story (Si
 | 14 | Full mock: 1 decomposition + 1 coding + 1 customer scenario, back to back. |
 
 ---
+
+!!! quip "Before you go"
+    The real FDE superpower: staying calm while the customer says "oh, we also have a second database nobody mentioned".
 
 ## Sources
 

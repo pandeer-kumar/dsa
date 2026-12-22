@@ -2,6 +2,9 @@
 
 ---
 
+!!! quip "Commentary"
+    O(n!) is not a complexity class. It's a cry for help.
+
 ## Growth rates in practice (n = 10⁵)
 
 | Complexity | Ops for n = 10⁵ | Verdict |
@@ -66,3 +69,6 @@
 - `substring()` creates a new string: O(k) time and space.
 - A recursive DFS on a 10⁵-node linked-list-shaped tree → **StackOverflowError**. Use an iterative version or note it to the interviewer.
 - `int` max ≈ 2.1·10⁹. Sums of 10⁵ values up to 10⁹ need `long`.
+
+!!! quip "Before you go"
+    Every interviewer has met someone who called their solution O(1) because "n is at most 10⁵, which is a constant". Don't become a legend for the wrong reasons.

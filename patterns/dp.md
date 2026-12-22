@@ -2,6 +2,9 @@
 
 DP is **recursion + memory**. Don't try to "see" the table. Write the recursion first, then cache it. This page gives you a method that works every time.
 
+!!! quip "Commentary"
+    Richard Bellman reportedly chose the name "dynamic programming" because it sounded impressive and was hard to object to. Seventy years on, it still sounds impressive and still scares people. Mission accomplished.
+
 ---
 
 ## Signals
@@ -337,3 +340,6 @@ public int maxProfit(int[] prices) {
 - [Russian Doll Envelopes](https://leetcode.com/problems/russian-doll-envelopes/): sort + LIS
 - [Minimum Cost to Cut a Stick](https://leetcode.com/problems/minimum-cost-to-cut-a-stick/)
 - [Partition to K Equal Sum Subsets](https://leetcode.com/problems/partition-to-k-equal-sum-subsets/): bitmask DP
+
+!!! quip "Before you go"
+    State, transition, base case, order. Say it four times before bed and DP problems will start appearing in your dreams. Results not guaranteed; nightmares possible.

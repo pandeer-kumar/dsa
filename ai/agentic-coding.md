@@ -2,6 +2,9 @@
 
 AI-engineering coding rounds rarely ask you to call a real model API. They ask you to build the **plumbing around** the model: the loop, the retries, the context budget, retrieval, parsing, validation. These are ordinary data-structure problems in disguise, so your DSA skills transfer directly.
 
+!!! quip "Commentary"
+    These exercises are the unglamorous parts of an agent: loops, retries, budgets and parsers. The model is the exciting bit. Everything else is what pages you at 3 a.m.
+
 Each exercise below is written like a practical round: a spec in levels, hints, a tested Java solution (no libraries), and the follow-ups interviewers ask. **Timebox each one to 30–45 minutes** and build it before opening the solution.
 
 !!! tip "How these are graded"
@@ -221,6 +224,9 @@ Each exercise below is written like a practical round: a spec in levels, hints, 
 **Follow-ups they ask:** replace dropped messages with a **summary** (from a model call) instead of a note; never drop the latest user message (error instead); a real tokenizer instead of the length heuristic; truncating a single huge tool result instead of dropping it; keeping pinned messages (task description, key decisions).
 
 ---
+
+!!! quip "Meanwhile"
+    When an API says "slow down", the correct response is backoff with jitter, not "but what if I asked again immediately, a thousand times?"
 
 ## 4. Retrieval: top-k cosine similarity, BM25, and recall@k
 
@@ -570,3 +576,6 @@ Then `feedback(toolName, errors)` formats one message the agent loop can return 
     ```
 
 **Follow-ups they ask:** nested objects and arrays (recursive validation with JSON-pointer paths like `items[2].qty`); coercion (accept `"5"` for an integer?) and why it's risky; limiting how many times the agent may retry invalid calls; generating the schema from a Java class.
+
+!!! quip "Before you go"
+    If your SSE parser handles split chunks correctly on the first try, buy a lottery ticket. Today is your day.

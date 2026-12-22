@@ -2,6 +2,9 @@
 
 Linked list problems test **pointer discipline**. Draw boxes and arrows on paper every single time.
 
+!!! quip "Commentary"
+    A linked list walks into a bar. It can't jump to stool 7, so it starts at the door and checks every stool on the way.
+
 ---
 
 ## Signals & tools
@@ -219,3 +222,6 @@ class LRUCache {
 - [Merge k Sorted Lists](https://leetcode.com/problems/merge-k-sorted-lists/)
 - [Reverse Nodes in k-Group](https://leetcode.com/problems/reverse-nodes-in-k-group/)
 - [LFU Cache](https://leetcode.com/problems/lfu-cache/)
+
+!!! quip "Before you go"
+    Floyd's cycle detection: the tortoise and the hare, except this time the hare lapping the tortoise is the whole *point*.

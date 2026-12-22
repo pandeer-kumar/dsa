@@ -2,6 +2,9 @@
 
 Hard DP problems are mostly about choosing a **clever state**. This page covers the state designs that show up again and again in Hard problems and online assessments.
 
+!!! quip "Commentary"
+    Advanced DP: bitmasks, intervals, digits and trees. DP's final form. Yes, it has a bitmask.
+
 ---
 
 ## Choosing the state: the questions to ask
@@ -272,3 +275,6 @@ public int jobScheduling(int[] start, int[] end, int[] profit) {
 - [Jump Game VI](https://leetcode.com/problems/jump-game-vi/)
 - [Longest Increasing Subsequence II](https://leetcode.com/problems/longest-increasing-subsequence-ii/)
 - [Cherry Pickup](https://leetcode.com/problems/cherry-pickup/)
+
+!!! quip "Before you go"
+    Solved a bitmask DP? You're now legally allowed to say "it's just 2ⁿ states" as if that's nothing.

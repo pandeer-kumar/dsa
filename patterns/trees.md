@@ -2,6 +2,9 @@
 
 Almost every tree problem is one recursive question: **"What do I need from my left and right children to answer for myself?"**
 
+!!! quip "Commentary"
+    Every tree problem is the same: handle `null`, recurse left, recurse right, combine. The other 90% is remembering in which order.
+
 ---
 
 ## The recursion mindset (read this if recursion scares you)
@@ -230,3 +233,6 @@ This exact shape (*return one thing, track another globally*) solves Max Path Su
 - [Serialize and Deserialize Binary Tree](https://leetcode.com/problems/serialize-and-deserialize-binary-tree/)
 - [Binary Tree Cameras](https://leetcode.com/problems/binary-tree-cameras/)
 - [Vertical Order Traversal of a Binary Tree](https://leetcode.com/problems/vertical-order-traversal-of-a-binary-tree/)
+
+!!! quip "Before you go"
+    BST stands for binary search tree, or "basically sorted, trust me". An inorder traversal will verify the trust.

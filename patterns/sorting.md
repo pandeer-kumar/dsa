@@ -2,6 +2,9 @@
 
 Sorting is less about writing sort algorithms and more about **what becomes easy once data is sorted**. Learn both.
 
+!!! quip "Commentary"
+    Sorting: the first thing you learn, the last thing you think of, and somehow the key to a third of all medium problems.
+
 ---
 
 ## The mental model
@@ -310,3 +313,6 @@ private void sort(int[] nums, int[] idx, int[] tmp, int[] count, int lo, int hi)
 - [Maximum Gap](https://leetcode.com/problems/maximum-gap/): bucket sort (pigeonhole)
 - [Wiggle Sort II](https://leetcode.com/problems/wiggle-sort-ii/): quickselect + virtual indexing
 - [Count of Range Sum](https://leetcode.com/problems/count-of-range-sum/): prefix sums + merge sort
+
+!!! quip "Before you go"
+    Bogosort is technically a sorting algorithm, in the same way that lottery tickets are technically a retirement plan.

@@ -2,6 +2,9 @@
 
 From "my brain won't do sorting" to "ready for a top-tier onsite at today's bar". The plan assumes about **1.5–2 hours a day, 6 days a week**. If you have more time, compress it; if you have less, stretch it. Just don't skip phases.
 
+!!! quip "Commentary"
+    30 weeks: roughly one season of a long TV drama, except at the end of this one the main character gets an offer instead of a cliffhanger.
+
 ---
 
 ## The weekly rhythm
@@ -141,3 +144,6 @@ It will happen. When it does:
 
 !!! focus "Focus rule"
     Never miss twice.
+
+!!! quip "Before you go"
+    Fell off the plan for a week? You haven't failed; you've run a very realistic simulation of every roadmap in history. Pick it back up on Monday.

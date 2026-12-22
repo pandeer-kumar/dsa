@@ -2,6 +2,9 @@
 
 Linked list problems test pointer discipline more than cleverness. Three tools solve nearly all of them: a **dummy head** (no special case for the first node), **fast/slow pointers** (middle, cycles, k-th from end), and **in-place reversal**.
 
+!!! quip "Commentary"
+    Linked lists exist mainly so interviewers can watch you draw boxes and arrows with tremendous concentration.
+
 Theory and templates: [Linked Lists pattern](../patterns/linked-list.md)
 
 <span data-sheet-page></span>
@@ -366,6 +369,9 @@ Theory and templates: [Linked Lists pattern](../patterns/linked-list.md)
 
 ---
 
+!!! quip "Meanwhile"
+    Lost a `next` pointer? It's not gone, it's just... unreachable. Like that one friend from college.
+
 ## Round 2: more practice
 
 The problems above are the core. These widen your coverage: more variants of the same patterns, and more company favorites. Do them after the core set, or when a company you're targeting asks them often (see the [Company Question Bank](company-bank.md)).
@@ -603,6 +609,9 @@ The problems above are the core. These widen your coverage: more variants of the
         }
     }
     ```
+
+!!! quip "Before you go"
+    Linked lists in production: rare. Linked lists in interviews: relentless. Life isn't fair, but at least you have a dummy head.
 
 ---
 

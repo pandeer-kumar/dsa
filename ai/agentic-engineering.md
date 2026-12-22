@@ -2,6 +2,9 @@
 
 45 conceptual questions that come up in AI-engineer, agent-engineer and AI-lab interviews, grouped by topic. Each one has a model answer and a note on what the interviewer is listening for.
 
+!!! quip "Commentary"
+    Agentic engineering: getting an LLM to call tools in a loop until it either finishes the job or confidently orders 400 rubber ducks.
+
 **How to use this page:** read the question, answer it **out loud in under 2 minutes**, then open the answer and compare. Interviewers care much more about trade-offs and failure modes than about definitions.
 
 !!! tip "The pattern behind strong answers"
@@ -297,3 +300,6 @@ Useful for screening calls.
 | Guardrails? | Checks before and after the model: input filters, output validation, policy classifiers, action approvals. |
 | Why stream? | Lower perceived latency; users see progress; you can stop early. |
 | Agent observability? | Traces of every step (prompts, tool calls, results, tokens, latency), linked per task. |
+
+!!! quip "Before you go"
+    An agent loop with no step cap isn't an agent. It's a very expensive infinite loop with opinions.

@@ -2,6 +2,9 @@
 
 A heap gives you the smallest (or largest) element in O(1) and insert/remove in O(log n). Signals: **"k-th largest", "top k", "closest k", "merge k sorted", "running median", "always process the cheapest next"**.
 
+!!! quip "Commentary"
+    Heaps: the data structure that only cares about who's on top. Very corporate.
+
 Theory and templates: [Heaps pattern](../patterns/heaps.md)
 
 <span data-sheet-page></span>
@@ -239,6 +242,9 @@ Theory and templates: [Heaps pattern](../patterns/heaps.md)
 
 ---
 
+!!! quip "Meanwhile"
+    Java's `PriorityQueue` is a min-heap by default, the most passive-aggressive default in the standard library. Pass a comparator and assert yourself.
+
 ## Round 2: more practice
 
 The problems above are the core. These widen your coverage: more variants of the same patterns, and more company favorites. Do them after the core set, or when a company you're targeting asks them often (see the [Company Question Bank](company-bank.md)).
@@ -454,6 +460,9 @@ The problems above are the core. These widen your coverage: more variants of the
         }
     }
     ```
+
+!!! quip "Before you go"
+    Top-K: because sometimes you don't need everything sorted, you just need to know who the K loudest elements are.
 
 ---
 

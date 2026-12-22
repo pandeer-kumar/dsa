@@ -2,6 +2,9 @@
 
 ---
 
+!!! quip "Commentary"
+    Bit manipulation: for when you want your code to look like a cat walked across the keyboard, but in a clever way.
+
 ## Bit tricks you should know cold
 
 ```java
@@ -125,3 +128,6 @@ for (int x : stream) {
 - [Maximum XOR of Two Numbers in an Array](https://leetcode.com/problems/maximum-xor-of-two-numbers-in-an-array/)
 - [Detect Squares](https://leetcode.com/problems/detect-squares/)
 - [Linked List Random Node](https://leetcode.com/problems/linked-list-random-node/): reservoir sampling
+
+!!! quip "Before you go"
+    `n & (n - 1)` clears the lowest set bit. Drop it casually in an interview and watch an eyebrow go up.

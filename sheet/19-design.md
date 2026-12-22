@@ -2,6 +2,9 @@
 
 "Implement a class with these methods" problems. They're common at every company and are **the main format** at Stripe, OpenAI, Anthropic and many startups, often as a multi-level problem where each level adds requirements to your own code. You're graded on correctness *and* on how easily your code absorbs the next requirement.
 
+!!! quip "Commentary"
+    Design problems: build an LRU cache, a hit counter and an in-memory database before lunch, and get paid for none of them.
+
 Theory and templates: [Design pattern](../patterns/design.md) · [Company Guide](../playbook/companies.md)
 
 <span data-sheet-page></span>
@@ -424,6 +427,9 @@ This is the **multi-level online assessment** shape that candidates commonly rep
 
 ---
 
+!!! quip "Meanwhile"
+    An LRU cache evicts things the way you clean your wardrobe: whatever you haven't touched the longest goes first.
+
 ## Round 2: more practice
 
 The problems above are the core. These widen your coverage: more variants of the same patterns, and more company favorites. Do them after the core set, or when a company you're targeting asks them often (see the [Company Question Bank](company-bank.md)).
@@ -768,6 +774,9 @@ The problems above are the core. These widen your coverage: more variants of the
         }
     }
     ```
+
+!!! quip "Before you go"
+    You've built more systems in this chapter than some startups ship in a year. Add a landing page and raise a seed round.
 
 ---
 

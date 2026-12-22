@@ -2,6 +2,9 @@
 
 The bar has risen a lot. Most candidates have ground through the popular problem lists, so companies now separate people with harder problems, follow-ups, and speed. This page gives you **measurable targets**, so you know whether you're ready instead of guessing.
 
+!!! quip "Commentary"
+    Yes, "the bar" keeps moving. No, you can't file a ticket against it. We tried. It was closed as *works as intended*.
+
 ---
 
 ## What changed
@@ -97,3 +100,6 @@ That's a lot. It's also why the [Roadmap](roadmap.md) runs for 24+ weeks and why
 
 !!! focus "Focus rule"
     Don't let this page scare you into paralysis. It's the destination, not today's task. Today's task is one problem.
+
+!!! quip "Before you go"
+    Hit every number on this page and congratulations: you are now the candidate other candidates are nervously googling.

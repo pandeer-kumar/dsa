@@ -2,6 +2,9 @@
 
 The starting point for almost everything else. The tool you're learning is **"trade memory for time"**: a `HashMap`/`HashSet` turns a repeated O(n) scan into an O(1) lookup.
 
+!!! quip "Commentary"
+    Arrays & Hashing: where every answer is "use a HashMap" and every follow-up is "now do it without the HashMap".
+
 Theory and templates: [Arrays & Hashing pattern](../patterns/arrays-hashing.md) · [Java Collections](../java/collections.md)
 
 <span data-sheet-page></span>
@@ -460,6 +463,9 @@ Theory and templates: [Arrays & Hashing pattern](../patterns/arrays-hashing.md) 
 
 ---
 
+!!! quip "Meanwhile"
+    Round 2 already? Look at you. Hydrate, stretch, and remember that Two Sum has more sequels than most film franchises.
+
 ## Round 2: more practice
 
 The problems above are the core. These widen your coverage: more variants of the same patterns, and more company favorites. Do them after the core set, or when a company you're targeting asks them often (see the [Company Question Bank](company-bank.md)).
@@ -815,6 +821,9 @@ The problems above are the core. These widen your coverage: more variants of the
         }
     }
     ```
+
+!!! quip "Before you go"
+    If you dream about `getOrDefault` tonight, that's normal. That's growth.
 
 ---
 

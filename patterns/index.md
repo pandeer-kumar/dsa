@@ -9,6 +9,9 @@ Every page follows the same structure, so your brain knows what to expect:
 5. **Traps.** Where people lose points.
 6. **Problem ladder.** 🟢 Warm-up → 🟡 Core → 🔴 Stretch. Do them in order.
 
+!!! quip "Commentary"
+    Patterns are like dance moves: learn twenty and you can survive almost any wedding. Or interview. Same energy.
+
 !!! tip "Where to practice"
     These pages teach the pattern. The [DSA Sheet](../sheet/index.md) is where you practice it: the same topics, with hints and a tested Java solution for every problem.
 
@@ -69,3 +72,6 @@ When you're stuck, scan this table top to bottom.
 | prefix matching, autocomplete, word dictionary | [Tries](tries.md) |
 | find the unique element, subsets via mask, power of 2 | [Bits](bits-math.md) |
 | "design a ..." / "implement a class with methods ..." | [Design](design.md) |
+
+!!! quip "Before you go"
+    The day you read a problem and think "oh, that's just a monotonic stack", frame that moment. It doesn't come often, and it feels amazing.

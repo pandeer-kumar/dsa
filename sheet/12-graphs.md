@@ -6,6 +6,9 @@ Graphs are the most common topic in today's FAANG rounds, often disguised as gri
 - **BFS** for **shortest path in steps** (unweighted), including **multi-source BFS** (start the queue with every source).
 - **Topological sort** for dependencies ("order", "prerequisites", "is there a cycle").
 
+!!! quip "Commentary"
+    Graphs: for when your data has trust issues and everything is connected to everything else.
+
 Theory and templates: [Graphs pattern](../patterns/graphs.md)
 
 <span data-sheet-page></span>
@@ -534,6 +537,9 @@ Theory and templates: [Graphs pattern](../patterns/graphs.md)
 
 ---
 
+!!! quip "Meanwhile"
+    BFS explores like a careful tourist, block by block. DFS explores like someone who took one wrong turn and is now three towns over.
+
 ## Round 2: more practice
 
 The problems above are the core. These widen your coverage: more variants of the same patterns, and more company favorites. Do them after the core set, or when a company you're targeting asks them often (see the [Company Question Bank](company-bank.md)).
@@ -873,6 +879,9 @@ The problems above are the core. These widen your coverage: more variants of the
         }
     }
     ```
+
+!!! quip "Before you go"
+    Mark nodes as visited and you'll never loop forever. If only that worked for doom-scrolling.
 
 ---
 

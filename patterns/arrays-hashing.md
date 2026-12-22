@@ -2,6 +2,9 @@
 
 The most common first step in interviews: **trade space for time** with a HashMap or HashSet.
 
+!!! quip "Commentary"
+    Hashing turns any problem into "have I seen this before?", which is also how most of us walk into parties.
+
 ---
 
 ## Signals
@@ -161,3 +164,6 @@ public int[] productExceptSelf(int[] nums) {
 - [First Missing Positive](https://leetcode.com/problems/first-missing-positive/)
 - [Longest Duplicate Substring](https://leetcode.com/problems/longest-duplicate-substring/): rolling hash + binary search
 - [Max Points on a Line](https://leetcode.com/problems/max-points-on-a-line/): slope as a reduced fraction key
+
+!!! quip "Before you go"
+    When in doubt, HashMap. When still in doubt, HashMap of HashMaps. When the interviewer frowns, maybe sort instead.

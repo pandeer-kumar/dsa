@@ -2,6 +2,9 @@
 
 Each walkthrough shows the **thinking**, dead ends included, not just the final code. That's what you need to copy: the process. Before reading each solution, **cover it and try for 30 minutes.**
 
+!!! quip "Commentary"
+    Walkthroughs: watching someone else suffer through a hard problem so you suffer slightly less. That's not cheating; that's apprenticeship.
+
 ---
 
 ## 1. Shortest Subarray with Sum at Least K (LC 862)
@@ -249,3 +252,6 @@ public String alienOrder(String[] words) {
 2. Read the walkthrough **up to the insight** and try again.
 3. Code it from memory the next day. Log it in the [Tracker](../tracker.md) as 🔴 and redo it in 3 days.
 4. For each one, write down which **technique** it used. After 30 or so Hards, you'll notice the same 20 techniques keep repeating.
+
+!!! quip "Before you go"
+    If a hard felt easy after the walkthrough, that's hindsight talking. Try it again tomorrow without peeking.

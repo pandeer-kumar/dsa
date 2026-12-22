@@ -2,6 +2,9 @@
 
 `prefix[i]` = sum of the first `i` elements, so any range sum is `prefix[r + 1] - prefix[l]` in O(1). Combined with a hash map of earlier prefixes, this answers "how many subarrays have property X", even with negative numbers, where sliding windows fail.
 
+!!! quip "Commentary"
+    Prefix sums: precompute once, answer forever. It's meal prep, but for subarrays.
+
 Theory and templates: [Prefix Sums pattern](../patterns/prefix-sum.md)
 
 <span data-sheet-page></span>
@@ -281,6 +284,9 @@ Theory and templates: [Prefix Sums pattern](../patterns/prefix-sum.md)
 
 ---
 
+!!! quip "Meanwhile"
+    `count.put(0, 1)` is the most important line in this chapter and also the one everyone forgets. It's the house keys of prefix sums.
+
 ## Round 2: more practice
 
 The problems above are the core. These widen your coverage: more variants of the same patterns, and more company favorites. Do them after the core set, or when a company you're targeting asks them often (see the [Company Question Bank](company-bank.md)).
@@ -476,6 +482,9 @@ The problems above are the core. These widen your coverage: more variants of the
         }
     }
     ```
+
+!!! quip "Before you go"
+    Somewhere an accountant is reading this and nodding: running totals, finally getting the respect they deserve.
 
 ---
 

@@ -2,6 +2,9 @@
 
 A repeatable 7-step process. You'll never again stare at a problem with nothing to do.
 
+!!! quip "Commentary"
+    Step zero of reading a problem: actually read it. Our extensive research (watching mock interviews through our fingers) shows a worrying number of wrong answers solve a problem nobody asked.
+
 ---
 
 ## The 7 steps (memorize this)
@@ -208,3 +211,6 @@ Dry run `[1,1,1], k=2`: prefixes 1, 2, 3. At 2 we look up 0 → 1. At 3 we look 
 RESTATE → CONSTRAINTS → EXAMPLES → PATTERN → BRUTE → OPTIMIZE → CODE → TEST
    "What?"     "How fast?"   "By hand"   "Seen it?"  "Baseline"  "Repeated work?"
 ```
+
+!!! quip "Before you go"
+    Do these steps every time and they become automatic, like blinking, or saying "let me think about edge cases" while thinking about absolutely nothing.

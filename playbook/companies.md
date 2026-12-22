@@ -2,6 +2,9 @@
 
 Interview formats change often. This page describes **commonly reported patterns** (updated late 2026) as a starting point. **Always ask your recruiter** for the current format and any official prep material. Most companies send a prep guide, and they mean it.
 
+!!! quip "Commentary"
+    Stripe wants you to debug real code, Google wants graphs, Meta wants speed, and Amazon wants a story about a time you disagreed and committed.
+
 !!! tip "Company-specific practice"
     - **Which problems each company asks:** [Company Question Bank](../sheet/company-bank.md) (Google, Meta, Amazon, Microsoft, Apple, Bloomberg, Uber/Airbnb, AI labs), each linked to a full solution.
     - **AI, agent and FDE roles:** [Company-by-Company](../ai/company-questions.md), [FDE Interviews](../ai/fde.md) and [Reported Practical Problems](../ai/reported-builds.md).
@@ -102,3 +105,6 @@ You need **both**. The algorithmic base makes practical rounds easier, because y
 | Any AI-assisted round | The [AI-assisted workflow](../ai/ai-assisted-coding.md) and drills, plus strong DSA so you can judge generated code |
 
 Everyone should do **system design** prep in parallel from around week 16 if you have 2+ years of experience. That's outside the scope of this DSA site, but schedule it.
+
+!!! quip "Before you go"
+    Have at least one story where you were wrong. Interviewers trust people who have met failure and lived to write the retro.

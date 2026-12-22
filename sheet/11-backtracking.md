@@ -2,6 +2,9 @@
 
 Backtracking = DFS over a tree of **choices**. At each step: choose, recurse, un-choose. Signals: **"all subsets / permutations / combinations / partitions"**, "generate every valid…", and small inputs (n ≤ 15–20).
 
+!!! quip "Commentary"
+    Backtracking: exploring a maze by walking into every wall politely, saying "sorry", and trying the next door.
+
 Theory and templates: [Backtracking pattern](../patterns/backtracking.md)
 
 <span data-sheet-page></span>
@@ -447,6 +450,9 @@ Theory and templates: [Backtracking pattern](../patterns/backtracking.md)
 
 ---
 
+!!! quip "Meanwhile"
+    Generate all subsets, then all permutations, then question all your choices. The full backtracking experience.
+
 ## Round 2: more practice
 
 The problems above are the core. These widen your coverage: more variants of the same patterns, and more company favorites. Do them after the core set, or when a company you're targeting asks them often (see the [Company Question Bank](company-bank.md)).
@@ -690,6 +696,9 @@ The problems above are the core. These widen your coverage: more variants of the
         }
     }
     ```
+
+!!! quip "Before you go"
+    N-Queens tip: the queens don't actually want to attack each other. They just need personal space. Respect it.
 
 ---
 

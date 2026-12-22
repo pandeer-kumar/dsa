@@ -2,6 +2,9 @@
 
 Not just "find x in a sorted array": binary search works on **any monotonic yes/no question**. That's what makes it a FAANG favorite.
 
+!!! quip "Commentary"
+    Binary search on the answer: guess, check, guess better. The scientific method, but with less funding.
+
 ---
 
 ## Signals
@@ -205,3 +208,6 @@ treeSet.ceiling(x); treeMap.floorKey(x);    // often replaces hand-written binar
 - [Find K-th Smallest Pair Distance](https://leetcode.com/problems/find-k-th-smallest-pair-distance/)
 - [Kth Smallest Element in a Sorted Matrix](https://leetcode.com/problems/kth-smallest-element-in-a-sorted-matrix/)
 - [Minimize Max Distance to Gas Station](https://leetcode.com/problems/minimize-max-distance-to-gas-station/) (premium; binary search on doubles)
+
+!!! quip "Before you go"
+    If your loop never ends, you wrote `lo = mid` somewhere. Every binary searcher has that scar.

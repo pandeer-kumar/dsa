@@ -2,6 +2,9 @@
 
 ---
 
+!!! quip "Commentary"
+    A trie is a tree where every path spells something. Unlike most family trees, which mostly spell trouble.
+
 ## Signals
 
 - "Starts with", "prefix", "autocomplete", "search suggestions"
@@ -119,3 +122,6 @@ private void dfs(char[][] b, int r, int c, TNode parent, List<String> res) {
 - [Maximum XOR of Two Numbers in an Array](https://leetcode.com/problems/maximum-xor-of-two-numbers-in-an-array/)
 - [Palindrome Pairs](https://leetcode.com/problems/palindrome-pairs/)
 - [Design Search Autocomplete System](https://leetcode.com/problems/design-search-autocomplete-system/) (premium)
+
+!!! quip "Before you go"
+    Store `isEnd` or regret it. Many a trie has confidently claimed "app" was a word just because "apple" was.

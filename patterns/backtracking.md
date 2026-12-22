@@ -2,6 +2,9 @@
 
 Explore a decision tree: **choose → explore → un-choose**. One template covers subsets, permutations, combinations, and constraint puzzles.
 
+!!! quip "Commentary"
+    Backtracking: choose, explore, un-choose. Like online shopping with a very generous return policy.
+
 ---
 
 ## Signals
@@ -204,3 +207,6 @@ private void place(int r, int n, char[][] board, boolean[] cols, boolean[] d1, b
 - [Partition to K Equal Sum Subsets](https://leetcode.com/problems/partition-to-k-equal-sum-subsets/)
 - [Expression Add Operators](https://leetcode.com/problems/expression-add-operators/)
 - [Remove Invalid Parentheses](https://leetcode.com/problems/remove-invalid-parentheses/)
+
+!!! quip "Before you go"
+    Pruning makes backtracking fast. Pruning your watch list makes weekends productive. Same principle.

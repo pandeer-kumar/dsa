@@ -2,6 +2,9 @@
 
 `indexOf` is O(n·m) in the worst case. When a Hard asks about **repeated patterns, prefixes that are also suffixes, or longest palindromes**, it wants a linear-time string algorithm.
 
+!!! quip "Commentary"
+    KMP, Z-function, rolling hashes: the string algorithms that make `indexOf` look like it's still learning to read.
+
 ---
 
 ## Which algorithm?
@@ -174,3 +177,6 @@ Reuse palindromes you've already found: inside a known palindrome `[l, r]` cente
 - [Distinct Echo Substrings](https://leetcode.com/problems/distinct-echo-substrings/)
 - [Palindrome Pairs](https://leetcode.com/problems/palindrome-pairs/)
 - [Minimum Time to Revert Word to Initial State II](https://leetcode.com/problems/minimum-time-to-revert-word-to-initial-state-ii/): Z-function
+
+!!! quip "Before you go"
+    Rolling-hash collisions are rare, which is exactly what someone said right before theirs collided in a contest.

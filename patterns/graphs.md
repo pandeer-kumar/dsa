@@ -2,6 +2,9 @@
 
 Many problems are graphs in disguise: grids, word ladders, dependencies, states of a puzzle. **Step one is always: what are the nodes, and what are the edges?**
 
+!!! quip "Commentary"
+    Grids, word ladders, course schedules, flights: graphs are the masters of disguise of interview land.
+
 ---
 
 ## Signals
@@ -255,3 +258,6 @@ public int ladderLength(String begin, String end, List<String> wordList) {
 - [Shortest Path in a Grid with Obstacles Elimination](https://leetcode.com/problems/shortest-path-in-a-grid-with-obstacles-elimination/): BFS over (r, c, k) states
 - [Bus Routes](https://leetcode.com/problems/bus-routes/)
 - [Sliding Puzzle](https://leetcode.com/problems/sliding-puzzle/)
+
+!!! quip "Before you go"
+    Topological sort: the algorithm that tells you to put on socks before shoes. Peer review is ongoing.

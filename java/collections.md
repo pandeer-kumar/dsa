@@ -2,6 +2,9 @@
 
 ---
 
+!!! quip "Commentary"
+    `HashMap`, `TreeMap`, `LinkedHashMap`, `ConcurrentHashMap`: Java never met a map it didn't want to give three cousins.
+
 ## Which structure do I need?
 
 | I need... | Use |
@@ -243,3 +246,6 @@ seen.contains(new Point(1, 2));       // true
 ```
 
 Records are great for BFS states and memo keys. Check whether your interview platform supports Java 17+ (most do).
+
+!!! quip "Before you go"
+    `Deque` is pronounced "deck". If your interviewer says "dee-queue", smile kindly; they're nervous too.

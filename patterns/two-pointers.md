@@ -2,6 +2,9 @@
 
 Two indices that move **towards each other** or **in the same direction**, removing a whole inner loop.
 
+!!! quip "Commentary"
+    Two pointers walk into a sorted array. One says "too big", the other says "too small". They meet in the middle and find the answer. Romantic.
+
 ---
 
 ## Signals
@@ -173,3 +176,6 @@ public int trap(int[] h) {
 - [Trapping Rain Water](https://leetcode.com/problems/trapping-rain-water/)
 - [Number of Subsequences That Satisfy the Given Sum Condition](https://leetcode.com/problems/number-of-subsequences-that-satisfy-the-given-sum-condition/): sort + two pointers + powers of 2
 - [Shortest Unsorted Continuous Subarray](https://leetcode.com/problems/shortest-unsorted-continuous-subarray/)
+
+!!! quip "Before you go"
+    Not sure whether to move left or right? Ask the sorted order. Sorted arrays are very chatty.
