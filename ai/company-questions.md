@@ -21,7 +21,7 @@ These are the questions candidates report for **AI engineer, agent engineer and 
 | [Palantir](#palantir) | FDSE, Deployment Strategist | Decomposition; practical coding; learning round | 🟢 | [FDE: decomposition](fde.md#decomposition-rounds) |
 | [Sierra](#sierra) | Agent Engineer | Take-home support agent; TS/React debugging; plan/build/review onsite with AI | 🟡 | [Agentic system design](agentic-system-design.md), [AI-assisted rounds](ai-assisted-coding.md) |
 | [Scale AI](#scale-ai) | FDE, AI Engineer | Project coding; multi-file debugging; enterprise RAG / eval design; credos round | 🟡 | [FDE](fde.md), [Agentic Q&A](agentic-engineering.md) |
-| [Databricks](#databricks) | FDE | Coding (often data-heavy); system design; customer scenario | 🟡 | [FDE coding](fde.md#fde-coding-exercises) |
+| [Databricks](#databricks) | FDE, SWE | Coding (often data-heavy); system design; customer scenario; concurrency round (SWE) | 🟡 | [FDE coding](fde.md#fde-coding-exercises), [All Databricks DSA](../sheet/21-databricks-replit.md) |
 | [Cursor](#cursor-anysphere) | SWE / AI | Project onsite; agent harness design; eval design for code edits | 🟡 | [Agentic coding](agentic-coding.md), [System design #2](agentic-system-design.md) |
 | [Perplexity](#perplexity) | AI / SWE | Agent memory design; claim-level citation; long-running queries | 🟡 | [Agentic Q&A §3–4](agentic-engineering.md) |
 | [Cognition](#cognition) | SWE / AI | Build a coding agent in a day | 🟡 | [Agentic coding #1](agentic-coding.md) |
@@ -133,6 +133,8 @@ These are the questions candidates report for **AI engineer, agent engineer and 
 - "What do you know about Databricks?" (Know the lakehouse, Spark, Delta, Unity Catalog, and their agent and AI tooling at a high level.)
 - Customer scenario: build an internal-docs search assistant. [RAG design](agentic-system-design.md)
 - A customer wants to fine-tune a model instead of using RAG. [Answer outline](fde.md#customer-scenario-questions)
+
+**DSA and practical coding (SWE and FDE):** all 39 LeetCode-tagged Databricks problems plus the reported custom rounds (KV store with load metrics, snapshot set iterator, CIDR firewall, shift-only division, buffered logger) are in [chapter 21 of the sheet](../sheet/21-databricks-replit.md), with tested Java solutions.
 
 ---
 

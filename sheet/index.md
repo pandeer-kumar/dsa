@@ -1,16 +1,16 @@
 # The DSA Sheet
 
-**298 problems across 20 topics, every one with a plain-English problem summary, an example, two progressive hints, the key insight, a tested Java solution, and its complexity.** Each topic has a **core set** (the must-dos, 170 in total) followed by a **Round 2** set (128 more) for depth: more variants, more hards, and the problems companies keep asking in 2025–2026 reports.
+**328 problems across 20 topics plus a Databricks & Replit chapter, every one with a plain-English problem summary, an example, two progressive hints, the key insight, a tested Java solution, and its complexity.** Each topic has a **core set** (the must-dos, 170 in total) followed by a **Round 2** set (128 more) for depth: more variants, more hards, and the problems companies keep asking in 2025–2026 reports.
 
 !!! quip "Commentary"
-    298 problems. Don't panic: nobody eats an elephant in one bite, and nobody solves the elephant problem without Hint 1 either.
+    328 problems. Don't panic: nobody eats an elephant in one bite, and nobody solves the elephant problem without Hint 1 either.
 
 Targeting a company? The [Company Question Bank](company-bank.md) lists every company-reported problem once, tagged with the companies that ask it, and filters by company.
 
 Every Java solution on these pages is compiled and run against test cases by `scripts/verify_java.py`, so the code you study is known to work.
 
 <div class="sheet-meta" markdown>
-**Your progress:** <span data-sheet-progress="*" data-total="298"></span>
+**Your progress:** <span data-sheet-progress="*" data-total="328"></span>
 <button class="md-button" onclick="sheetReset()" style="font-size:.65rem;padding:.2rem .6rem">Reset</button>
 </div>
 
@@ -62,7 +62,8 @@ Do the topics in this order: each one builds on the ones above it. Inside a topi
 | 18 | [Bits, Math & Matrices](18-bits-math.md) | 17 (10 + 7) | 🟢7 🟡10 | <span data-sheet-progress="bm" data-total="17"></span> |
 | 19 | [Design & Practical Builds](19-design.md) | 14 (7 + 7) | 🟢1 🟡10 🔴3 | <span data-sheet-progress="ds" data-total="14"></span> |
 | 20 | [Strings & Parsing](20-strings.md) | 9 (new topic) | 🟢2 🟡6 🔴1 | <span data-sheet-progress="sg" data-total="9"></span> |
-| | **[Company Question Bank](company-bank.md)** | 139 problems, each listed once | Tagged by company (Google, Meta, Amazon, Microsoft, Apple, Bloomberg, Uber/Airbnb, AI labs), with a company filter | ✅ per problem |
+| 21 | [Databricks & Replit](21-databricks-replit.md) | 30 (19 tagged + 5 Databricks rounds + 6 Replit) | 🟢2 🟡18 🔴10 | <span data-sheet-progress="dr" data-total="30"></span> |
+| | **[Company Question Bank](company-bank.md)** | 176 problems, each listed once | Tagged by company (Google, Meta, Amazon, Microsoft, Apple, Bloomberg, Uber/Airbnb, AI labs, Databricks, Replit), with a company filter | ✅ per problem |
 
 ---
 
@@ -72,7 +73,7 @@ Do the topics in this order: each one builds on the ones above it. Inside a topi
 |---|---|---|---|
 | Comeback | Core sets only (170) | 2 problems | ~14 weeks with redo days |
 | Standard | Core, then Round 2 for your weakest 6 topics | 3 problems | ~12 weeks |
-| Exhaustive | All 298 | 4 problems | ~12 weeks with redo days |
+| Exhaustive | All 328 | 4 problems | ~12 weeks with redo days |
 | Company sprint | [Company bank](company-bank.md): the most-asked tier, then filter to your target company | 4–5 problems | 2–3 weeks |
 
 Once you've ticked about 80% of the sheet, move on to:

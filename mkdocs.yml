@@ -117,6 +117,7 @@ nav:
     - Bits & math: sheet/18-bits-math.md
     - Design: sheet/19-design.md
     - Strings & parsing: sheet/20-strings.md
+    - Databricks & Replit: sheet/21-databricks-replit.md
     - Company question bank: sheet/company-bank.md
   - "Patterns":
     - Overview: patterns/index.md

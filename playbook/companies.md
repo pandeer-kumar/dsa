@@ -102,6 +102,8 @@ You need **both**. The algorithmic base makes practical rounds easier, because y
 | Amazon | LP stories + OOD |
 | Stripe | Build exercises, debugging unfamiliar code, API-doc integration |
 | OpenAI / Anthropic | Multi-part build exercises with timers, extensible design, concurrency basics, [agentic coding exercises](../ai/agentic-coding.md) |
+| Databricks | Design classes with follow-ups, BFS with extra state, a concurrency round: [chapter 21](../sheet/21-databricks-replit.md) |
+| Replit | Editor builds (operational transforms, cursors), allocator, rate limiter; clarify vague specs first: [chapter 21](../sheet/21-databricks-replit.md#replit-reported-problems) |
 | Any AI-assisted round | The [AI-assisted workflow](../ai/ai-assisted-coding.md) and drills, plus strong DSA so you can judge generated code |
 
 Everyone should do **system design** prep in parallel from around week 16 if you have 2+ years of experience. That's outside the scope of this DSA site, but schedule it.

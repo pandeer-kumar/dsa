@@ -15,7 +15,7 @@ class ListNode {
 }
 /** LeetCode reuses the name Node: graph node (neighbors) and random-pointer list node (next, random). */
 class Node {
-    int val; Node next, random; List<Node> neighbors = new ArrayList<>();
+    int val; Node next, random, left, right; List<Node> neighbors = new ArrayList<>();
     Node() {}
     Node(int val) { this.val = val; }
     Node(int val, List<Node> neighbors) { this.val = val; this.neighbors = neighbors; }
@@ -25,4 +25,8 @@ interface NestedInteger {
     boolean isInteger();
     Integer getInteger();
     List<NestedInteger> getList();
+}
+/** LeetCode's HtmlParser (Web Crawler Multithreaded). */
+interface HtmlParser {
+    List<String> getUrls(String url);
 }
