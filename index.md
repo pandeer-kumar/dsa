@@ -1,12 +1,17 @@
-# DSA Comeback
+<div class="fg-hero" markdown>
+<p class="fg-kicker">A Java field guide · 298 problems · 30 weeks</p>
 
-A guide for getting your brain back to solving problems and then pushing it to the level FAANG, OpenAI, Anthropic and Stripe expect. Every code sample is in Java.
+# Get your problem-solving brain *back*, then take it to the bar.
+
+<p class="fg-lede">A guide for getting back to solving problems after a break, and then pushing to the level FAANG, OpenAI, Anthropic and Stripe expect. Every problem has two hints, the key insight and a tested Java solution, so you learn from it instead of just reading an answer.</p>
+
+<p class="fg-meta"><span>Every solution compiled and tested</span><span>Hints before answers</span><span>Progress saved in your browser</span></p>
 
 [Do today's session](#your-first-session-today){ .md-button .md-button--primary }
 [Open the DSA Sheet](sheet/index.md){ .md-button }
 [See the roadmap](roadmap.md){ .md-button }
 
----
+</div>
 
 ## Be honest about where you are
 
@@ -21,35 +26,96 @@ This guide is built around three rules:
 !!! focus "Focus rule"
     You don't need motivation. You need to start the timer.
 
----
-
 ## How this site is organized
 
-| Section | What it's for | When to use it |
-|---|---|---|
-| [The Bar](bar.md) | What "ready" means at today's level: speed targets, contest rating, the knowledge checklist. | Read once now; re-test yourself monthly. |
-| [Focus Protocol](focus.md) | Rebuilding your attention span. The session structure. | **Read first.** Re-read whenever you're slipping. |
-| [How to Read a Problem](framework.md) | The step-by-step method from problem statement to solution. Constraints → complexity. Keywords → pattern. | Before every problem until it's automatic. |
-| [Complexity Cheatsheet](complexity.md) | Big-O of everything, and what fits inside the time limit. | Reference. |
-| [Java Toolkit](java/index.md) | Every built-in you need: Collections, comparators, `TreeMap`, `PriorityQueue`, and the gotchas. | Week 1, then as reference. |
-| [DSA Sheet](sheet/index.md) | **298 problems you can learn from:** a problem summary, two hints, the key insight and a tested Java solution for each, with progress tracking. A [Company Question Bank](sheet/company-bank.md) maps what Google, Meta, Amazon, Microsoft, AI labs and others ask to those solutions. | Daily: this is where you practice. |
-| [Patterns](patterns/index.md) | The theory: each pattern with its recognition signals, template, worked examples and an extra problem ladder. | Read the pattern before its sheet topic. |
-| [Level Up (Hard)](advanced/index.md) | Hard-problem techniques, worked walkthroughs of hard problems, Fenwick/segment trees, string algorithms, advanced DP & graphs, contest + OA training. | From week ~15. This is what separates strong candidates. |
-| [Roadmap](roadmap.md) | A 30-week plan from "can't do sorting" to "ready for onsite at today's bar". | Weekly check-in. |
-| [AI-Era Interviews](ai/index.md) | AI-assisted coding rounds, agentic engineering Q&A, agent coding exercises and agentic system design. | From week ~15, or now if you target AI roles. |
-| [Interview Playbook](playbook/index.md) | How to communicate, plus what each company actually tests (Stripe and the AI labs are *different*). | From week 8 on. |
-| [Tracker](tracker.md) | Spaced repetition log template. | After every problem. |
+<div class="fg-grid" markdown>
 
----
+<div class="fg-card" data-lbl="Read first" markdown>
+[Focus Protocol](focus.md){ .fg-card__link }
+
+Rebuilding your attention span, and the structure of a study session. Re-read whenever you're slipping.
+</div>
+
+<div class="fg-card" data-lbl="Read once" markdown>
+[The Bar](bar.md){ .fg-card__link }
+
+What "ready" means at today's level: speed targets, contest rating and the knowledge checklist. Re-test monthly.
+</div>
+
+<div class="fg-card" data-lbl="Before every problem" markdown>
+[How to Read a Problem](framework.md){ .fg-card__link }
+
+From problem statement to solution, step by step. Constraints → complexity, keywords → pattern.
+</div>
+
+<div class="fg-card" data-lbl="Daily practice" markdown>
+[DSA Sheet](sheet/index.md){ .fg-card__link }
+
+**298 problems** with a summary, two hints, the key insight and a tested Java solution, plus a [company question bank](sheet/company-bank.md).
+</div>
+
+<div class="fg-card" data-lbl="Theory" markdown>
+[Patterns](patterns/index.md){ .fg-card__link }
+
+Each pattern with its recognition signals, template, worked examples and an extra problem ladder. Read it before its sheet topic.
+</div>
+
+<div class="fg-card" data-lbl="Week 1, then reference" markdown>
+[Java Toolkit](java/index.md){ .fg-card__link }
+
+Every built-in you need: Collections, comparators, `TreeMap`, `PriorityQueue`, and the gotchas.
+</div>
+
+<div class="fg-card" data-lbl="From week ~15" markdown>
+[Level Up (Hard)](advanced/index.md){ .fg-card__link }
+
+Hard-problem techniques and walkthroughs, Fenwick and segment trees, string algorithms, advanced DP and graphs, contests and OAs.
+</div>
+
+<div class="fg-card" data-lbl="AI roles" markdown>
+[AI-Era Interviews](ai/index.md){ .fg-card__link }
+
+AI-assisted rounds, agentic engineering Q&A, agent coding exercises, system design, FDE loops and company-by-company questions.
+</div>
+
+<div class="fg-card" data-lbl="From week 8" markdown>
+[Interview Playbook](playbook/index.md){ .fg-card__link }
+
+How to communicate, and what each company actually tests (Stripe and the AI labs are *different*).
+</div>
+
+<div class="fg-card" data-lbl="Weekly check-in" markdown>
+[Roadmap](roadmap.md){ .fg-card__link }
+
+A 30-week plan from "can't do sorting" to "ready for an onsite at today's bar".
+</div>
+
+<div class="fg-card" data-lbl="Reference" markdown>
+[Complexity Cheatsheet](complexity.md){ .fg-card__link }
+
+Big-O of everything, and what fits inside the time limit.
+</div>
+
+<div class="fg-card" data-lbl="After every problem" markdown>
+[Tracker](tracker.md){ .fg-card__link }
+
+A spaced-repetition log template, so problems you solved stay solved.
+</div>
+
+</div>
 
 ## Your first session today
 
 Don't read the whole site. Do this, **today**, in 45 minutes:
 
+<div class="fg-steps" markdown>
+
 1. **5 min.** Read the [Focus Protocol](focus.md) and put your phone in another room.
 2. **10 min.** Read [Sorting → the mental model](patterns/sorting.md#the-mental-model) (just that section).
 3. **25 min.** Solve [Contains Duplicate](sheet/01-arrays-hashing.md#1-contains-duplicate) **two ways**: by sorting and by `HashSet`. Write both in Java. Say the time complexity of each out loud. Tick **Done** on the sheet.
 4. **5 min.** Log it in the [Tracker](tracker.md).
+
+</div>
 
 That's it. You're back. Tomorrow, follow [Week 1 of the roadmap](roadmap.md#phase-0-reboot-weeks-12).
 
