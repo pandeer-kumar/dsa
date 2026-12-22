@@ -1,0 +1,46 @@
+{#-
+  Header for the "field guide" layout. On wide screens the brand block sits
+  exactly above the left sidebar, so brand + navigation read as one column;
+  search, the theme toggle and the repository link sit on the right.
+  Based on Material's partials/header.html (9.x).
+-#}
+<header class="md-header fg-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="{{ lang.t('header') }}">
+    <label class="md-header__button md-icon fg-menu" for="__drawer" aria-label="Open contents">
+      {% include ".icons/material/menu.svg" %}
+    </label>
+    <a href="{{ config.extra.homepage | d(nav.homepage.url, true) | url }}" class="fg-brand" title="{{ config.site_name | e }}" data-md-component="logo">
+      <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true">
+        <rect x="1" y="1" width="32" height="32" rx="8" class="fg-brand__tile"/>
+        <path d="M17 11.5 L11 21.5 M17 11.5 L23 21.5" class="fg-brand__edge"/>
+        <circle cx="17" cy="11" r="3.2" class="fg-brand__root"/>
+        <circle cx="11" cy="22.5" r="2.7" class="fg-brand__leaf"/>
+        <circle cx="23" cy="22.5" r="2.7" class="fg-brand__leaf"/>
+      </svg>
+      <span><b>{{ config.site_name }}</b><small>{{ config.extra.tagline | d("interview field guide") }}</small></span>
+    </a>
+    <div class="md-header__title fg-spacer" data-md-component="header-title"></div>
+    {% if config.theme.palette %}
+      {% if not config.theme.palette is mapping %}
+        {% include "partials/palette.html" %}
+      {% endif %}
+    {% endif %}
+    {% if not config.theme.palette is mapping %}
+      {% include "partials/javascripts/palette.html" %}
+    {% endif %}
+    {% if "material/search" in config.plugins %}
+      {% set search = config.plugins["material/search"] | attr("config") %}
+      {% if search.enabled %}
+        <label class="md-header__button md-icon" for="__search">
+          {% include ".icons/material/magnify.svg" %}
+        </label>
+        {% include "partials/search.html" %}
+      {% endif %}
+    {% endif %}
+    {% if config.repo_url %}
+      <div class="md-header__source">
+        {% include "partials/source.html" %}
+      </div>
+    {% endif %}
+  </nav>
+</header>

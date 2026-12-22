@@ -12,26 +12,27 @@ site_dir: build/site
 
 theme:
   name: material
+  custom_dir: overrides
   language: en
+  font: false          # fonts are self-hosted, see docs-theme/stylesheets/theme.css
   palette:
     - media: "(prefers-color-scheme: light)"
       scheme: default
-      primary: teal
-      accent: teal
+      primary: custom
+      accent: custom
       toggle:
         icon: material/brightness-7
         name: Switch to dark mode
     - media: "(prefers-color-scheme: dark)"
       scheme: slate
-      primary: teal
-      accent: teal
+      primary: custom
+      accent: custom
       toggle:
         icon: material/brightness-4
         name: Switch to light mode
   features:
     - toc.integrate
-    - navigation.indexes
-    - navigation.path
+    - navigation.sections
     - navigation.top
     - navigation.footer
     - navigation.instant
@@ -42,7 +43,11 @@ theme:
   icon:
     repo: fontawesome/brands/github
 
+extra:
+  tagline: java interview field guide
+
 extra_css:
+  - stylesheets/theme.css
   - stylesheets/layout.css
 
 extra_javascript:
@@ -77,82 +82,83 @@ validation:
     anchors: warn
 
 nav:
-  - Start Here: index.md
-  - The Bar: bar.md
-  - Focus Protocol: focus.md
-  - Read a Problem: framework.md
-  - Complexity: complexity.md
+  - "Orientation":
+    - Start here: index.md
+    - The bar: bar.md
+    - Focus protocol: focus.md
+    - Read a problem: framework.md
+    - Complexity: complexity.md
+    - Roadmap: roadmap.md
+    - Tracker: tracker.md
   - "Java Toolkit":
-    - java/index.md
+    - Overview: java/index.md
     - Collections: java/collections.md
-    - Arrays & Strings: java/arrays-strings.md
+    - Arrays & strings: java/arrays-strings.md
     - Gotchas: java/gotchas.md
   - "DSA Sheet":
-    - sheet/index.md
-    - 1 Arrays & Hashing: sheet/01-arrays-hashing.md
-    - 2 Two Pointers: sheet/02-two-pointers.md
-    - 3 Sliding Window: sheet/03-sliding-window.md
-    - 4 Prefix Sums: sheet/04-prefix-sums.md
-    - 5 Stack: sheet/05-stack.md
-    - 6 Binary Search: sheet/06-binary-search.md
-    - 7 Linked Lists: sheet/07-linked-list.md
-    - 8 Trees: sheet/08-trees.md
-    - 9 Heaps & Top-K: sheet/09-heaps.md
-    - 10 Intervals: sheet/10-intervals.md
-    - 11 Backtracking: sheet/11-backtracking.md
-    - 12 Graphs: sheet/12-graphs.md
-    - 13 Advanced Graphs: sheet/13-advanced-graphs.md
-    - 14 DP 1D: sheet/14-dp-1d.md
-    - 15 DP 2D: sheet/15-dp-2d.md
-    - 16 Greedy: sheet/16-greedy.md
-    - 17 Tries: sheet/17-tries.md
-    - 18 Bits & Math: sheet/18-bits-math.md
-    - 19 Design: sheet/19-design.md
-    - 20 Strings: sheet/20-strings.md
-    - Company Question Bank: sheet/company-bank.md
+    - Overview: sheet/index.md
+    - Arrays & hashing: sheet/01-arrays-hashing.md
+    - Two pointers: sheet/02-two-pointers.md
+    - Sliding window: sheet/03-sliding-window.md
+    - Prefix sums: sheet/04-prefix-sums.md
+    - Stack: sheet/05-stack.md
+    - Binary search: sheet/06-binary-search.md
+    - Linked lists: sheet/07-linked-list.md
+    - Trees: sheet/08-trees.md
+    - Heaps & top-K: sheet/09-heaps.md
+    - Intervals: sheet/10-intervals.md
+    - Backtracking: sheet/11-backtracking.md
+    - Graphs: sheet/12-graphs.md
+    - Advanced graphs: sheet/13-advanced-graphs.md
+    - DP 1D: sheet/14-dp-1d.md
+    - DP 2D: sheet/15-dp-2d.md
+    - Greedy: sheet/16-greedy.md
+    - Tries: sheet/17-tries.md
+    - Bits & math: sheet/18-bits-math.md
+    - Design: sheet/19-design.md
+    - Strings & parsing: sheet/20-strings.md
+    - Company question bank: sheet/company-bank.md
   - "Patterns":
-    - patterns/index.md
+    - Overview: patterns/index.md
     - Sorting: patterns/sorting.md
-    - Two Pointers: patterns/two-pointers.md
-    - Sliding Window: patterns/sliding-window.md
-    - Prefix Sums: patterns/prefix-sum.md
+    - Two pointers: patterns/two-pointers.md
+    - Sliding window: patterns/sliding-window.md
+    - Prefix sums: patterns/prefix-sum.md
     - Stacks: patterns/stack.md
     - Hashing: patterns/arrays-hashing.md
-    - Binary Search: patterns/binary-search.md
-    - Linked Lists: patterns/linked-list.md
+    - Binary search: patterns/binary-search.md
+    - Linked lists: patterns/linked-list.md
     - Trees: patterns/trees.md
-    - Heaps & Top-K: patterns/heaps.md
+    - Heaps & top-K: patterns/heaps.md
     - Intervals: patterns/intervals.md
     - Backtracking: patterns/backtracking.md
     - Graphs: patterns/graphs.md
-    - Advanced Graphs: patterns/graphs-advanced.md
+    - Advanced graphs: patterns/graphs-advanced.md
     - DP: patterns/dp.md
     - Greedy: patterns/greedy.md
     - Tries: patterns/tries.md
-    - Bit Manipulation & Math: patterns/bits-math.md
+    - Bits & math: patterns/bits-math.md
     - Design: patterns/design.md
   - "Level Up (Hard)":
-    - advanced/index.md
+    - Overview: advanced/index.md
     - Techniques: advanced/techniques.md
     - Walkthroughs: advanced/walkthroughs.md
-    - Data Structures: advanced/data-structures.md
+    - Data structures: advanced/data-structures.md
     - Strings: advanced/strings.md
     - Advanced DP: advanced/dp-advanced.md
-    - Graph Methods: advanced/graph-techniques.md
+    - Graph methods: advanced/graph-techniques.md
     - Contests & OA: advanced/contests.md
   - "AI-Era Interviews":
-    - ai/index.md
-    - AI-Assisted Rounds: ai/ai-assisted-coding.md
+    - Overview: ai/index.md
+    - AI-assisted rounds: ai/ai-assisted-coding.md
     - Agentic Q&A: ai/agentic-engineering.md
-    - Agentic Coding: ai/agentic-coding.md
-    - Agentic System Design: ai/agentic-system-design.md
-    - FDE Interviews: ai/fde.md
-    - Company-by-Company: ai/company-questions.md
-    - Reported Practical Problems: ai/reported-builds.md
-  - Roadmap: roadmap.md
+    - Agentic coding: ai/agentic-coding.md
+    - Agentic system design: ai/agentic-system-design.md
+    - FDE interviews: ai/fde.md
+    - Company-by-company: ai/company-questions.md
+    - Reported practical problems: ai/reported-builds.md
   - "Interview Playbook":
-    - playbook/index.md
+    - Overview: playbook/index.md
     - Communication: playbook/communication.md
-    - Company Guide: playbook/companies.md
-    - Mock Checklist: playbook/mock-checklist.md
-  - Tracker: tracker.md
+    - Company guide: playbook/companies.md
+    - Mock checklist: playbook/mock-checklist.md

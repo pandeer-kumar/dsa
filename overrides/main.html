@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+
+{#- A mono kicker above each page title: its group and its number in that
+    group, matching the numbers in the left column ("DSA SHEET · 01 / 21"). -#}
+{% block content %}
+  {% set sec = page.parent %}
+  {% if sec and page.file.src_uri != "index.md" %}
+    {% set ns = namespace(i=0, n=0) %}
+    {% for c in sec.children %}
+      {% if c == page %}{% set ns.i = loop.index0 %}{% endif %}
+      {% set ns.n = loop.length - 1 %}
+    {% endfor %}
+    <p class="fg-kicker fg-page-kicker">{{ sec.title }} · {{ "%02d" | format(ns.i) }} / {{ "%02d" | format(ns.n) }}</p>
+  {% endif %}
+  {{ super() }}
+{% endblock %}
