@@ -7,6 +7,9 @@ Nearly every tree problem is one of two shapes:
 
 Plus **BFS by level** for anything that mentions levels, layers, or the "view" of a tree.
 
+!!! quip "Commentary"
+    In nature, trees grow up. In computer science they grow down. Nobody has ever explained why, and nobody ever will.
+
 Theory and templates: [Trees pattern](../patterns/trees.md)
 
 <span data-sheet-page></span>
@@ -657,6 +660,9 @@ Theory and templates: [Trees pattern](../patterns/trees.md)
 
 ---
 
+!!! quip "Meanwhile"
+    Recursion mantra: trust the function, handle the base case, and never trace more than three levels deep by hand. That way lies madness.
+
 ## Round 2: more practice
 
 The problems above are the core. These widen your coverage: more variants of the same patterns, and more company favorites. Do them after the core set, or when a company you're targeting asks them often (see the [Company Question Bank](company-bank.md)).
@@ -1068,6 +1074,9 @@ The problems above are the core. These widen your coverage: more variants of the
         }
     }
     ```
+
+!!! quip "Before you go"
+    You've now traversed more trees than a squirrel on espresso. Preorder, inorder, postorder, level order: the squirrel is impressed.
 
 ---
 

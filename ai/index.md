@@ -2,6 +2,9 @@
 
 Coding interviews changed in 2025–2026. DSA rounds didn't go away, but new round types now sit next to them, and AI/agent engineering became its own interview track. This section covers what's being asked now and how to prepare.
 
+!!! quip "Commentary"
+    AI-era interviews: build an agent, explain why it hallucinated, then do it all again without any AI. Character development.
+
 !!! warning "Formats change fast"
     Everything below is based on **candidate reports and prep-industry write-ups** from 2025–2026 (sources at the bottom), not official company statements. Details differ by team and change often. **Always ask your recruiter** which round types you'll get and whether AI tools are allowed.
 
@@ -59,6 +62,9 @@ Run this alongside the main [Roadmap](../roadmap.md) once you're in Phase 3 or l
 Swap week 4 for the [2-week FDE plan](fde.md#a-2-week-fde-prep-plan), and look up your target company in [Company-by-Company](company-questions.md) before each loop.
 
 ---
+
+!!! quip "Before you go"
+    Yes, the AI can write the code. No, it can't sit the interview for you. Not yet. Probably. Prepare anyway.
 
 ## Sources
 

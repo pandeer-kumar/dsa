@@ -2,6 +2,9 @@
 
 String problems test **careful implementation**: indexes, edge cases, overflow, and building output efficiently. They're over-represented in phone screens and in AI-assisted rounds, where "the code looks right but misses an edge case" is exactly what interviewers check.
 
+!!! quip "Commentary"
+    String parsing: 10% algorithm, 90% arguing with whitespace.
+
 Theory: [Advanced strings](../advanced/strings.md) (KMP, Z-function, rolling hash) · Related: [Sliding Window](03-sliding-window.md) for substring problems
 
 <span data-sheet-page></span>
@@ -217,6 +220,9 @@ Theory: [Advanced strings](../advanced/strings.md) (KMP, Z-function, rolling has
 
 ---
 
+!!! quip "Meanwhile"
+    `atoi` has more edge cases than a hedgehog: leading spaces, signs, overflow, and someone typing "42 is the answer" anyway.
+
 ### 6. String to Integer (atoi)
 
 <div class="sheet-meta" markdown>
@@ -388,6 +394,9 @@ Theory: [Advanced strings](../advanced/strings.md) (KMP, Z-function, rolling has
         }
     }
     ```
+
+!!! quip "Before you go"
+    Text Justification is the final boss because it asks the hardest question in computing: how many spaces go where?
 
 ---
 

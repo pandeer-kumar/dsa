@@ -2,6 +2,9 @@
 
 A contiguous range `[l, r]` that **grows on the right** and **shrinks on the left**, so each element enters and leaves once: O(n).
 
+!!! quip "Commentary"
+    The sliding window pattern: expand when things are good, shrink when they're not. Honestly decent life advice.
+
 ---
 
 ## Signals
@@ -195,3 +198,6 @@ Subtle point: `maxFreq` is never decreased when shrinking. That's fine, because 
 - [Subarrays with K Different Integers](https://leetcode.com/problems/subarrays-with-k-different-integers/)
 - [Shortest Subarray with Sum at Least K](https://leetcode.com/problems/shortest-subarray-with-sum-at-least-k/): negatives → prefix sums + monotonic deque
 - [Sliding Window Median](https://leetcode.com/problems/sliding-window-median/): two heaps or TreeMap
+
+!!! quip "Before you go"
+    Variable windows are like elastic waistbands: they grow when needed and shrink when you've had enough.

@@ -2,6 +2,9 @@
 
 Greedy = make the locally best choice and never look back. It's fast and short, but **only correct when you can argue why**. The standard arguments are an *exchange argument* ("any optimal solution can be changed to include my choice without getting worse") or an *invariant* ("after each step, X still holds").
 
+!!! quip "Commentary"
+    Greedy algorithms: take the best thing right now and hope it works out. Also known as the vending-machine strategy.
+
 Theory and templates: [Greedy pattern](../patterns/greedy.md)
 
 <span data-sheet-page></span>
@@ -274,6 +277,9 @@ Theory and templates: [Greedy pattern](../patterns/greedy.md)
 
 ---
 
+!!! quip "Meanwhile"
+    Greedy is right when you can prove it's right. When you can't, it's called vibes, and vibes don't pass hidden test cases.
+
 ## Round 2: more practice
 
 The problems above are the core. These widen your coverage: more variants of the same patterns, and more company favorites. Do them after the core set, or when a company you're targeting asks them often (see the [Company Question Bank](company-bank.md)).
@@ -484,6 +490,9 @@ The problems above are the core. These widen your coverage: more variants of the
         }
     }
     ```
+
+!!! quip "Before you go"
+    Greed is frowned upon in life but rewarded in Jump Game. Choose your arenas wisely.
 
 ---
 

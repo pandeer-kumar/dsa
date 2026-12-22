@@ -2,6 +2,9 @@
 
 Beyond BFS/DFS/Dijkstra: the graph tools that appear in Hard problems.
 
+!!! quip "Commentary"
+    Bridges, articulation points, strongly connected components: graph theory's equivalent of reading the terms and conditions.
+
 ---
 
 ## Binary lifting: k-th ancestor and LCA in O(log n)
@@ -215,3 +218,6 @@ public List<String> findItinerary(List<List<String>> tickets) {
 - [Maximum Employees to Be Invited to a Meeting](https://leetcode.com/problems/maximum-employees-to-be-invited-to-a-meeting/): functional graph cycles
 - [Second Minimum Time to Reach Destination](https://leetcode.com/problems/second-minimum-time-to-reach-destination/)
 - [Checking Existence of Edge Length Limited Paths](https://leetcode.com/problems/checking-existence-of-edge-length-limited-paths/): offline + DSU
+
+!!! quip "Before you go"
+    Tarjan invented so many graph algorithms that if you don't know who came up with one, guessing "Tarjan" is right more often than it should be.

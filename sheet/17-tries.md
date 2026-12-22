@@ -2,6 +2,9 @@
 
 A trie stores strings character by character in a tree, so all words sharing a prefix share a path. Signals: **prefix queries, autocomplete, "words in a grid", wildcard search, XOR maximization (binary trie)**.
 
+!!! quip "Commentary"
+    Tries: pronounced "tree", spelled like "try", designed to confuse everyone who hears the word in a meeting.
+
 Theory and templates: [Tries pattern](../patterns/tries.md)
 
 <span data-sheet-page></span>
@@ -159,6 +162,9 @@ Theory and templates: [Tries pattern](../patterns/tries.md)
 
 
 ---
+
+!!! quip "Meanwhile"
+    Every autocomplete you've ever shouted at was probably a trie doing its best.
 
 ## Round 2: more practice
 
@@ -356,6 +362,9 @@ The problems above are the core. These widen your coverage: more variants of the
         }
     }
     ```
+
+!!! quip "Before you go"
+    You now understand exactly how your phone keeps suggesting "ducking". You're welcome. Sort of.
 
 ---
 

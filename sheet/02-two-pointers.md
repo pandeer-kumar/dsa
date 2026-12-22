@@ -2,6 +2,9 @@
 
 Two indices that move toward each other, or in the same direction, so that one O(n) pass replaces a nested loop. The skill to learn: **prove that each pointer move throws away only candidates that can't be the answer.**
 
+!!! quip "Commentary"
+    Two pointers: because one pointer gets lonely and three is a crowd (except in 3Sum, where it's a party).
+
 Theory and templates: [Two Pointers pattern](../patterns/two-pointers.md)
 
 <span data-sheet-page></span>
@@ -370,6 +373,9 @@ Theory and templates: [Two Pointers pattern](../patterns/two-pointers.md)
 
 ---
 
+!!! quip "Meanwhile"
+    `left` and `right` have met in the middle more times on this page than in any political debate.
+
 ## Round 2: more practice
 
 The problems above are the core. These widen your coverage: more variants of the same patterns, and more company favorites. Do them after the core set, or when a company you're targeting asks them often (see the [Company Question Bank](company-bank.md)).
@@ -660,6 +666,9 @@ The problems above are the core. These widen your coverage: more variants of the
         }
     }
     ```
+
+!!! quip "Before you go"
+    Off-by-one errors are the only bugs that come in pairs, which feels fitting for this chapter.
 
 ---
 

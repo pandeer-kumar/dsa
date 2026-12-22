@@ -2,6 +2,9 @@
 
 Patterns tell you *which tool*. Techniques tell you *how to transform a problem you don't recognize into one you do*. Strong problem solvers carry roughly these 20 moves. When stuck, **go through the list**.
 
+!!! quip "Commentary"
+    Hard problems aren't hard because the code is longer. They're hard because the trick is hiding behind sunglasses and a fake moustache.
+
 ---
 
 ## The meta-process for an unseen Hard
@@ -226,3 +229,6 @@ Solve the easier version first and keep it in your notes:
 | 17 | Bitmask | [Smallest Sufficient Team](https://leetcode.com/problems/smallest-sufficient-team/) |
 | 19 | Complement | [Number of Substrings Containing All Three Characters](https://leetcode.com/problems/number-of-substrings-containing-all-three-characters/) |
 | 20 | Simplify→generalize | [Max Sum of Rectangle No Larger Than K](https://leetcode.com/problems/max-sum-of-rectangle-no-larger-than-k/) |
+
+!!! quip "Before you go"
+    Stuck on a hard? Reverse the problem, fix one variable, binary search the answer, or go for a walk. The walk is underrated.

@@ -2,6 +2,9 @@
 
 Solving a problem once doesn't mean you know it. **Re-solving it from scratch a few days later** is what builds pattern recognition.
 
+!!! quip "Commentary"
+    Spaced repetition: the scientifically proven way to meet the same problem again exactly when you've convinced yourself you've never seen it before.
+
 ---
 
 ## The rating system
@@ -79,3 +82,6 @@ Every Sunday, append to `tracker/weekly.md`:
 - Still shaky: ...
 - Next week: ...
 ```
+
+!!! quip "Before you go"
+    "I'll remember this one, no need to log it." Famous last words, engraved on the tombstone of many a Two Sum.

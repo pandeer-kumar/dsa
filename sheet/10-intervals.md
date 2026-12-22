@@ -2,6 +2,9 @@
 
 Almost every interval problem starts the same way: **sort by start** (or by end, for greedy selection). After sorting, overlaps can only happen between neighbors. For "how many at the same time", use a sweep line of start/end events or a min-heap of end times.
 
+!!! quip "Commentary"
+    You've been solving interval problems your whole life, every time you tried to find a meeting slot that works for five people.
+
 Theory and templates: [Intervals pattern](../patterns/intervals.md)
 
 <span data-sheet-page></span>
@@ -253,6 +256,9 @@ Theory and templates: [Intervals pattern](../patterns/intervals.md)
 
 ---
 
+!!! quip "Meanwhile"
+    Meeting Rooms II, real-world edition: "this could have been an email". Rooms required: 0.
+
 ## Round 2: more practice
 
 The problems above are the core. These widen your coverage: more variants of the same patterns, and more company favorites. Do them after the core set, or when a company you're targeting asks them often (see the [Company Question Bank](company-bank.md)).
@@ -407,6 +413,9 @@ The problems above are the core. These widen your coverage: more variants of the
         }
     }
     ```
+
+!!! quip "Before you go"
+    Sort by start time and the rest is bookkeeping. If only calendars worked the same way.
 
 ---
 

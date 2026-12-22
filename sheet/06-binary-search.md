@@ -2,6 +2,9 @@
 
 Binary search works on any **monotonic yes/no question**, not just sorted arrays: false, false, …, false, true, true, …. Find the first `true`. Combined with "binary search on the answer", this is one of the most valuable patterns at FAANG.
 
+!!! quip "Commentary"
+    Binary search: ten lines of code, three off-by-one errors, one existential crisis about `<` versus `<=`.
+
 Theory and templates: [Binary Search pattern](../patterns/binary-search.md)
 
 <span data-sheet-page></span>
@@ -378,6 +381,9 @@ Theory and templates: [Binary Search pattern](../patterns/binary-search.md)
 
 ---
 
+!!! quip "Meanwhile"
+    Halfway through, which in binary-search terms means you've already eliminated half your problems. Optimism!
+
 ## Round 2: more practice
 
 The problems above are the core. These widen your coverage: more variants of the same patterns, and more company favorites. Do them after the core set, or when a company you're targeting asks them often (see the [Company Question Bank](company-bank.md)).
@@ -627,6 +633,9 @@ The problems above are the core. These widen your coverage: more variants of the
         }
     }
     ```
+
+!!! quip "Before you go"
+    The JDK's own binary search hid an integer-overflow bug for years. That's why we write `lo + (hi - lo) / 2`, and why you're allowed to feel smug about it.
 
 ---
 

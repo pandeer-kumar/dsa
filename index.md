@@ -17,6 +17,9 @@
 
 If you sit down with a sorting problem and your mind goes blank, you don't lack intelligence. You have a **tolerance problem**: your brain is used to rewards every few seconds, and a DSA problem gives you nothing for 20 minutes. That can be trained, the same way you train a muscle.
 
+!!! quip "Commentary"
+    You opened this site with a coffee and a strong sense of purpose. Eleven minutes from now you will be reorganising your desk drawer. The site knows. Start the timer anyway.
+
 This guide is built around three rules:
 
 1. **Small, finishable units.** Each page and each problem should be something you can finish in one sitting.
@@ -121,3 +124,6 @@ That's it. You're back. Tomorrow, follow [Week 1 of the roadmap](roadmap.md#phas
 
 !!! tip
     Coming back after a break? Skip theory and start with the "Warm-up" problems on any pattern page. Easy wins rebuild momentum.
+
+!!! quip "Before you go"
+    Day 1 of the comeback arc. Every anime hero gets a training montage; yours just happens to involve `HashSet`.

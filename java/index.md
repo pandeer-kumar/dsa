@@ -2,6 +2,9 @@
 
 Java is verbose, but its standard library is **excellent** for interviews: `TreeMap`, `PriorityQueue` with comparators, and `ArrayDeque` cover what other languages need third-party libraries for. Know these cold.
 
+!!! quip "Commentary"
+    Java: the language where `public static void main(String[] args)` is the warm-up lap.
+
 | Page | Contents |
 |---|---|
 | [Collections Cheatsheet](collections.md) | `List`, `Map`, `Set`, `Deque`, `PriorityQueue`, `TreeMap`: every method you'll use |
@@ -17,3 +20,6 @@ Java is verbose, but its standard library is **excellent** for interviews: `Tree
 import java.util.*;
 import java.util.stream.*;   // occasionally
 ```
+
+!!! quip "Before you go"
+    In an interview, verbosity is a feature: typing `Map<Integer, List<Integer>>` buys you three free seconds of thinking time.

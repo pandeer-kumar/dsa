@@ -2,6 +2,9 @@
 
 These come up in Hards and online assessments whenever the problem needs **range queries with updates** or **order statistics**. Each template here is short enough to write in an interview.
 
+!!! quip "Commentary"
+    Segment trees and Fenwick trees: for when a plain array has commitment issues with range queries.
+
 ---
 
 ## When do I need these?
@@ -240,3 +243,6 @@ public int constrainedSubsetSum(int[] nums, int k) {
 - [Longest Increasing Subsequence II](https://leetcode.com/problems/longest-increasing-subsequence-ii/): segment tree over values
 - [Rectangle Area II](https://leetcode.com/problems/rectangle-area-ii/)
 - [Booking Concert Tickets in Groups](https://leetcode.com/problems/booking-concert-tickets-in-groups/): segment tree with max + sum
+
+!!! quip "Before you go"
+    Fenwick trees run on `i & -i`, and nobody fully trusts it the first time. It works. It has always worked. Don't ask questions.

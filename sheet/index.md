@@ -2,6 +2,9 @@
 
 **298 problems across 20 topics, every one with a plain-English problem summary, an example, two progressive hints, the key insight, a tested Java solution, and its complexity.** Each topic has a **core set** (the must-dos, 170 in total) followed by a **Round 2** set (128 more) for depth: more variants, more hards, and the problems companies keep asking in 2025–2026 reports.
 
+!!! quip "Commentary"
+    298 problems. Don't panic: nobody eats an elephant in one bite, and nobody solves the elephant problem without Hint 1 either.
+
 Targeting a company? The [Company Question Bank](company-bank.md) lists every company-reported problem once, tagged with the companies that ask it, and filters by company.
 
 Every Java solution on these pages is compiled and run against test cases by `scripts/verify_java.py`, so the code you study is known to work.
@@ -92,3 +95,6 @@ Once you've ticked about 80% of the sheet, move on to:
 | You know your target company | [Company Question Bank](company-bank.md): its most-reported problems, linked to full solutions |
 | AI labs ask **practical, multi-part builds** (iterators, spreadsheets, bank systems, crawlers) | [Reported Practical Problems](../ai/reported-builds.md) |
 | **Forward Deployed Engineer** loops (decomposition, customer cases, take-homes) | [FDE Interviews](../ai/fde.md) |
+
+!!! quip "Before you go"
+    The Done checkbox is very satisfying. Please don't tick it for problems you have merely *looked at with intent*.

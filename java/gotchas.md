@@ -2,6 +2,9 @@
 
 The bugs that cost people offers. Each one has happened in a real interview.
 
+!!! quip "Commentary"
+    Every gotcha on this page was discovered the traditional way: at 2 a.m., by someone printing `here`, `here2` and `here3`.
+
 ---
 
 ## 1. `Integer == Integer` is broken above 127
@@ -155,3 +158,6 @@ public class Main {
 }
 class Solution { int solve(int[] a) { return a.length; } }
 ```
+
+!!! quip "Before you go"
+    `Integer` comparison with `==` works up to 127 and then quietly betrays you. Java's cache is like a friend who only remembers you up to a point.

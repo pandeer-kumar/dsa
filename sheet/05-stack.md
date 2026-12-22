@@ -2,6 +2,9 @@
 
 Use a stack when the most recent unfinished thing has to be dealt with first: brackets, nested expressions, undo. A **monotonic** stack keeps elements in sorted order and answers "next greater / smaller element" for every index in O(n).
 
+!!! quip "Commentary"
+    The stack: last in, first out. Exactly like your to-do list, where the newest panic always gets handled first.
+
 Theory and templates: [Stack pattern](../patterns/stack.md)
 
 <span data-sheet-page></span>
@@ -426,6 +429,9 @@ Theory and templates: [Stack pattern](../patterns/stack.md)
 
 ---
 
+!!! quip "Meanwhile"
+    A monotonic stack is just a stack with very strong opinions about who gets to stay.
+
 ## Round 2: more practice
 
 The problems above are the core. These widen your coverage: more variants of the same patterns, and more company favorites. Do them after the core set, or when a company you're targeting asks them often (see the [Company Question Bank](company-bank.md)).
@@ -764,6 +770,9 @@ The problems above are the core. These widen your coverage: more variants of the
         }
     }
     ```
+
+!!! quip "Before you go"
+    If an interviewer says "maybe a stack?" out loud, they've basically handed you the answer. Accept the gift gracefully.
 
 ---
 

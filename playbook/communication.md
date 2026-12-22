@@ -2,6 +2,9 @@
 
 ---
 
+!!! quip "Commentary"
+    Thinking out loud is a skill. Typing silently for twelve minutes and then announcing "done" is also a skill, just not one that gets offers.
+
 ## What interviewers actually score
 
 Most top companies grade on roughly these axes:
@@ -73,3 +76,6 @@ Every company has at least one behavioral round, and **Amazon weighs it heavily*
 - A time you went beyond scope / took ownership
 - A tight deadline and a trade-off you made
 - Why this company (be specific, especially for OpenAI/Anthropic: know their mission and products)
+
+!!! quip "Before you go"
+    Stuck? Say so, and say what you're trying. "Hmmm" nine times in a row is not a strategy; it's a podcast intro.

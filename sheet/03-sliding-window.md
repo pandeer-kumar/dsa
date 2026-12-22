@@ -2,6 +2,9 @@
 
 A window `[l, r]` over a contiguous subarray or substring. `r` grows the window, and `l` shrinks it whenever the window becomes invalid. Each index enters and leaves at most once, so the pass is O(n).
 
+!!! quip "Commentary"
+    Sliding window: the only window in tech you're *allowed* to shrink while people are still looking through it.
+
 Theory and templates: [Sliding Window pattern](../patterns/sliding-window.md)
 
 <span data-sheet-page></span>
@@ -339,6 +342,9 @@ Theory and templates: [Sliding Window pattern](../patterns/sliding-window.md)
 
 ---
 
+!!! quip "Meanwhile"
+    If your window keeps growing and never shrinks, it's not a sliding window any more. It's a lifestyle.
+
 ## Round 2: more practice
 
 The problems above are the core. These widen your coverage: more variants of the same patterns, and more company favorites. Do them after the core set, or when a company you're targeting asks them often (see the [Company Question Bank](company-bank.md)).
@@ -548,6 +554,9 @@ The problems above are the core. These widen your coverage: more variants of the
         }
     }
     ```
+
+!!! quip "Before you go"
+    You will now see sliding windows everywhere: the bus queue, the coffee line, your inbox. There is no cure.
 
 ---
 

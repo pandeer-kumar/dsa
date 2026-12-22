@@ -2,6 +2,9 @@
 
 Use this after every timed practice or mock. Score yourself honestly from 1 to 4.
 
+!!! quip "Commentary"
+    Mock interviews: the safe place to blank out completely, so the real interview only gets your second-best blank.
+
 ## Self-grading rubric
 
 | Area | 1 (No hire) | 2 (Lean no) | 3 (Lean hire) | 4 (Strong hire) |
@@ -33,3 +36,6 @@ Use this after every timed practice or mock. Score yourself honestly from 1 to 4
 - A friend or peer preparing for the same companies (swap roles: being the interviewer teaches you a lot)
 - Peer mock platforms (Pramp-style) and paid platforms with engineers from the target companies
 - Solo: pick a random Medium, set a 35-minute timer, **talk out loud to an empty room**, and record yourself. Watching the recording is painful and very effective.
+
+!!! quip "Before you go"
+    Record your mock. Watch it once. Cringe. Improve. That cringe is worth about two weeks of solo practice.

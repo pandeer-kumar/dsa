@@ -2,6 +2,9 @@
 
 When edges have **weights**, BFS no longer finds shortest paths: use **Dijkstra** (non-negative weights) or **Bellman-Ford** (a limited number of edges, or negative weights). When you need to merge groups and ask "same group?", use **Union-Find**. To connect everything at minimum cost, build a **minimum spanning tree**.
 
+!!! quip "Commentary"
+    Dijkstra, Union-Find and MST: the superhero team of graph algorithms. Dijkstra is the one who refuses to work with negative people.
+
 Theory and templates: [Advanced Graphs pattern](../patterns/graphs-advanced.md) · [Graph Methods (hard)](../advanced/graph-techniques.md)
 
 <span data-sheet-page></span>
@@ -344,6 +347,9 @@ Theory and templates: [Advanced Graphs pattern](../patterns/graphs-advanced.md) 
 
 ---
 
+!!! quip "Meanwhile"
+    Union-Find with path compression is a family tree where everyone eventually just calls the great-grandparent directly.
+
 ## Round 2: more practice
 
 The problems above are the core. These widen your coverage: more variants of the same patterns, and more company favorites. Do them after the core set, or when a company you're targeting asks them often (see the [Company Question Bank](company-bank.md)).
@@ -584,6 +590,9 @@ The problems above are the core. These widen your coverage: more variants of the
         }
     }
     ```
+
+!!! quip "Before you go"
+    Bellman-Ford handles negative weights, Dijkstra doesn't, and Floyd-Warshall just checks on everybody. Every group project has these three.
 
 ---
 

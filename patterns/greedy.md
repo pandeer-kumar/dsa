@@ -2,6 +2,9 @@
 
 Make the locally best choice and never look back. Greedy is **easy to code and hard to prove**. The interview skill is knowing *why* it works.
 
+!!! quip "Commentary"
+    Greedy works when the local best is the global best. Like taking the biggest slice of pizza first: optimal, until someone proves otherwise with an exchange argument.
+
 ---
 
 ## Signals
@@ -124,3 +127,6 @@ public int candy(int[] r) {
 - [Minimum Number of Refueling Stops](https://leetcode.com/problems/minimum-number-of-refueling-stops/): greedy + heap
 - [Course Schedule III](https://leetcode.com/problems/course-schedule-iii/): greedy + heap
 - [Patching Array](https://leetcode.com/problems/patching-array/)
+
+!!! quip "Before you go"
+    If your greedy solution fails, that's not a bug, it's a counterexample. Write it down; interviewers love those.

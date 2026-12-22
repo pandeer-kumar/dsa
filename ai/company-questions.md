@@ -2,6 +2,9 @@
 
 These are the questions candidates report for **AI engineer, agent engineer and FDE roles**, company by company, with links to where you practice each one on this site.
 
+!!! quip "Commentary"
+    Every company says its interview is "different". Then they ask you to design a rate limiter. A different rate limiter, though. Very different.
+
 !!! warning "How to read this page"
     - Everything here is **candidate-reported** through prep sites, forums and guides ([sources](#sources)). Companies don't publish their banks. Reports conflict on details, and loops change by team and quarter.
     - **Confidence** column: 🟢 several independent reports agree · 🟡 one or two reports · ⚪ no specific reports found, so this is general prep for that kind of company.
@@ -202,6 +205,9 @@ Generic questions these startups commonly ask:
 For agent-focused roles at big companies, add the [Agentic Q&A](agentic-engineering.md) and the [system design](agentic-system-design.md) page.
 
 ---
+
+!!! quip "Before you go"
+    Interview loops change faster than JavaScript frameworks. Check this page, then your recruiter, then check again.
 
 ## Sources
 

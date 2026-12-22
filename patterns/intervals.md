@@ -2,6 +2,9 @@
 
 Almost every interval problem starts with **sort by start** (or by end) and then sweeps left to right.
 
+!!! quip "Commentary"
+    Intervals: the only place where "overlapping commitments" is a solvable condition.
+
 ---
 
 ## Signals
@@ -137,3 +140,6 @@ The TreeMap version handles **online** bookings too (*My Calendar II/III*).
 - [My Calendar III](https://leetcode.com/problems/my-calendar-iii/)
 - [The Skyline Problem](https://leetcode.com/problems/the-skyline-problem/)
 - [Data Stream as Disjoint Intervals](https://leetcode.com/problems/data-stream-as-disjoint-intervals/)
+
+!!! quip "Before you go"
+    Sort by start, merge if the next one starts before the current one ends. If only double-booked weekends merged that cleanly.

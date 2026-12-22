@@ -2,6 +2,9 @@
 
 Agentic system design rounds look like classic system design (requirements, components, scale), plus questions specific to LLMs: **should this be an agent at all? what's in the context? how do you evaluate it? what stops it from doing damage?** Candidates who skip evaluation and safety lose points even with a clean architecture.
 
+!!! quip "Commentary"
+    Agentic system design: like normal system design, except one of your services occasionally gets creative.
+
 ---
 
 ## The answer framework (45 minutes)
@@ -146,3 +149,6 @@ Agentic system design rounds look like classic system design (requirements, comp
 | "It's too slow / too expensive." | Smaller models for easy steps, caching, parallel tool calls, fewer steps via better tools, streaming |
 | "Why not just one big prompt?" | Fine if it works and passes evals; agents only where steps can't be fixed in advance |
 | "What breaks at 10× scale?" | Provider rate limits, cost, index size, trace volume, human-review capacity |
+
+!!! quip "Before you go"
+    Every agent architecture diagram eventually grows a box labelled "human in the loop". That box is load-bearing.

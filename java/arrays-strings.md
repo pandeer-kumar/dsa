@@ -2,6 +2,9 @@
 
 ---
 
+!!! quip "Commentary"
+    Strings in Java are immutable, a lot like your opinions after a code review: you can't change them, you can only make new ones.
+
 ## `java.util.Arrays`
 
 ```java
@@ -161,3 +164,6 @@ for (int[] d : DIRS) {
 // Encode cell as single int (for visited sets / union-find)
 int id = r * n + c;   int r2 = id / n, c2 = id % n;
 ```
+
+!!! quip "Before you go"
+    `Arrays.sort` on `int[]` and on `Integer[]` uses different algorithms. Java hides its plot twists in the primitive types.

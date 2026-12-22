@@ -2,6 +2,9 @@
 
 Contests are the best simulation of a hard interview: **unseen problems, a clock, no hints.** Online assessments (OAs) are usually the first filter at top companies, and they often look like contest problems.
 
+!!! quip "Commentary"
+    Contests: 90 minutes of adrenaline, four problems, and one wrong answer on test 47 that will haunt you for a week.
+
 ---
 
 ## Why contests
@@ -112,3 +115,6 @@ public class Main {
 - **Codeforces** Div. 2 / Div. 3 for harder algorithmic thinking (optional, for 2000+ goals)
 - **AtCoder Beginner Contest** problems are clean, well-designed and great for building technique
 - Company-tagged problem lists on LeetCode, for the 2–3 weeks before a specific company's interview
+
+!!! quip "Before you go"
+    Your rating will go down sometimes. That's not failure; that's the rating system keeping you humble.

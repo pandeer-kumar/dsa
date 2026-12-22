@@ -2,6 +2,9 @@
 
 ---
 
+!!! quip "Commentary"
+    Advanced graphs: for when BFS isn't enough and you need algorithms named after people.
+
 ## Union-Find
 
 ### Signals
@@ -155,3 +158,6 @@ Start from any node and repeatedly add the cheapest edge leading to an unvisited
 - [Making A Large Island](https://leetcode.com/problems/making-a-large-island/)
 - [Minimum Cost to Make at Least One Valid Path in a Grid](https://leetcode.com/problems/minimum-cost-to-make-at-least-one-valid-path-in-a-grid/): 0-1 BFS
 - [Number of Islands II](https://leetcode.com/problems/number-of-islands-ii/) (premium)
+
+!!! quip "Before you go"
+    Kruskal and Prim both build the minimum spanning tree; they just argue about whether to start with the cheapest road or the nearest town. Classic flatmates.

@@ -2,6 +2,9 @@
 
 AI labs and AI-product companies lean on **practical, multi-part coding problems** rather than pure puzzles: build a class, then extend it as new requirements arrive. This page collects the ones candidates report most often in 2025–2026, each with a tested Java solution.
 
+!!! quip "Commentary"
+    Practical builds: the requirements arrive in levels like a video game, and the final boss is always "now make it thread-safe".
+
 !!! warning "Candidate-reported"
     These come from third-party trackers and candidate write-ups ([sources](#sources)), not from the companies themselves. The exact wording and levels differ between reports. Practice the **shape** of the problem, not a memorized answer.
 
@@ -327,6 +330,9 @@ Also asked, and already on this site: [In-Memory Database, 4 levels](../sheet/19
 
 ---
 
+!!! quip "Meanwhile"
+    Spreadsheet engine, done. Banking system, done. At this rate you'll have rebuilt half of enterprise software before the onsite.
+
 ## 4. Concurrent web crawler
 
 **Problem.** Given a start URL and an `HtmlParser` whose `getUrls(url)` is slow (a network call), return every URL reachable from the start that has the **same hostname**. Use multiple threads. Each URL is fetched once.
@@ -569,6 +575,9 @@ Also asked, and already on this site: [In-Memory Database, 4 levels](../sheet/19
     ```
 
 ---
+
+!!! quip "Before you go"
+    Level 4 always adds a requirement that breaks your level-1 design. That isn't the interviewer being cruel; it's realistic product management.
 
 ## Sources
 

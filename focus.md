@@ -2,6 +2,9 @@
 
 How to rebuild the attention span DSA needs.
 
+!!! quip "Commentary"
+    This page was going to be written yesterday, but the author got distracted by a video about how not to get distracted. Read it in one sitting, out of solidarity.
+
 ---
 
 ## Why DSA feels impossible right now
@@ -92,3 +95,6 @@ Your brain wants a reward, so give it one that pays off:
 
 !!! tip
     Motivation follows action, not the other way around. Starting the first problem is the hardest part of the day. The second one is easier.
+
+!!! quip "Before you go"
+    Your phone is in another room, right? ...Right? It says hi, by the way. It misses you. Ignore it.
