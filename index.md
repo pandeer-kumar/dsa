@@ -1,5 +1,5 @@
 <div class="fg-hero" markdown>
-<p class="fg-kicker">A Java field guide · 298 problems · 30 weeks</p>
+<p class="fg-kicker">A Java field guide · 328 problems · 30 weeks</p>
 
 # Get your problem-solving brain *back*, then take it to the bar.
 
@@ -54,7 +54,7 @@ From problem statement to solution, step by step. Constraints → complexity, ke
 <div class="fg-card" data-lbl="Daily practice" markdown>
 [DSA Sheet](sheet/index.md){ .fg-card__link }
 
-**298 problems** with a summary, two hints, the key insight and a tested Java solution, plus a [company question bank](sheet/company-bank.md).
+**328 problems** with a summary, two hints, the key insight and a tested Java solution, plus a [company question bank](sheet/company-bank.md).
 </div>
 
 <div class="fg-card" data-lbl="Theory" markdown>
